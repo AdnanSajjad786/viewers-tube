@@ -30,7 +30,7 @@ export async function POST() {
     return NextResponse.json({ error: "Local diagnostic agent is not configured." }, { status: 503 });
   }
 
-  const expires = Date.now() + 30_000;
+  const expires = Date.now() + 60_000;
   const message = `${expires}.${origin}`;
   const key = await crypto.subtle.importKey(
     "raw",

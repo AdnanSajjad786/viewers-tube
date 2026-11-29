@@ -55,6 +55,10 @@ export const ModelName = {
   Verification: 'Verification',
   Channel: 'Channel',
   StorageConnection: 'StorageConnection',
+  AIProviderProfile: 'AIProviderProfile',
+  AIConversation: 'AIConversation',
+  AIMessage: 'AIMessage',
+  AIChatAttachment: 'AIChatAttachment',
   Video: 'Video',
   ExternalVideo: 'ExternalVideo',
   VideoLike: 'VideoLike',
@@ -76,7 +80,16 @@ export const ModelName = {
   PromotionCreativeUpload: 'PromotionCreativeUpload',
   RepairAuditEvent: 'RepairAuditEvent',
   WorkerHeartbeat: 'WorkerHeartbeat',
-  PlatformIncident: 'PlatformIncident'
+  PlatformIncident: 'PlatformIncident',
+  IdentityRecoveryCode: 'IdentityRecoveryCode',
+  IdentityRecoverySession: 'IdentityRecoverySession',
+  IdentityRecoveryChallenge: 'IdentityRecoveryChallenge',
+  IdentityUpdateChallenge: 'IdentityUpdateChallenge',
+  IdentityRecoveryAudit: 'IdentityRecoveryAudit',
+  IdentityRecoveryAttempt: 'IdentityRecoveryAttempt',
+  EngineeringRelease: 'EngineeringRelease',
+  EngineeringReleaseGate: 'EngineeringReleaseGate',
+  EngineeringGateAttempt: 'EngineeringGateAttempt'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -206,6 +219,60 @@ export const StorageConnectionScalarFieldEnum = {
 } as const
 
 export type StorageConnectionScalarFieldEnum = (typeof StorageConnectionScalarFieldEnum)[keyof typeof StorageConnectionScalarFieldEnum]
+
+
+export const AIProviderProfileScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  provider: 'provider',
+  label: 'label',
+  accountHint: 'accountHint',
+  isDefault: 'isDefault',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AIProviderProfileScalarFieldEnum = (typeof AIProviderProfileScalarFieldEnum)[keyof typeof AIProviderProfileScalarFieldEnum]
+
+
+export const AIConversationScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  provider: 'provider',
+  profileId: 'profileId',
+  title: 'title',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AIConversationScalarFieldEnum = (typeof AIConversationScalarFieldEnum)[keyof typeof AIConversationScalarFieldEnum]
+
+
+export const AIMessageScalarFieldEnum = {
+  id: 'id',
+  conversationId: 'conversationId',
+  role: 'role',
+  content: 'content',
+  createdAt: 'createdAt'
+} as const
+
+export type AIMessageScalarFieldEnum = (typeof AIMessageScalarFieldEnum)[keyof typeof AIMessageScalarFieldEnum]
+
+
+export const AIChatAttachmentScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  conversationId: 'conversationId',
+  messageId: 'messageId',
+  storageConnectionId: 'storageConnectionId',
+  objectKey: 'objectKey',
+  fileName: 'fileName',
+  mimeType: 'mimeType',
+  sizeBytes: 'sizeBytes',
+  createdAt: 'createdAt'
+} as const
+
+export type AIChatAttachmentScalarFieldEnum = (typeof AIChatAttachmentScalarFieldEnum)[keyof typeof AIChatAttachmentScalarFieldEnum]
 
 
 export const VideoScalarFieldEnum = {
@@ -575,12 +642,155 @@ export const PlatformIncidentScalarFieldEnum = {
 export type PlatformIncidentScalarFieldEnum = (typeof PlatformIncidentScalarFieldEnum)[keyof typeof PlatformIncidentScalarFieldEnum]
 
 
+export const IdentityRecoveryCodeScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  accountType: 'accountType',
+  codeHash: 'codeHash',
+  expiresAt: 'expiresAt',
+  usedAt: 'usedAt',
+  activatedAt: 'activatedAt',
+  generationTokenHash: 'generationTokenHash',
+  createdAt: 'createdAt'
+} as const
+
+export type IdentityRecoveryCodeScalarFieldEnum = (typeof IdentityRecoveryCodeScalarFieldEnum)[keyof typeof IdentityRecoveryCodeScalarFieldEnum]
+
+
+export const IdentityRecoverySessionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  accountType: 'accountType',
+  tokenHash: 'tokenHash',
+  expiresAt: 'expiresAt',
+  usedAt: 'usedAt',
+  ipAddress: 'ipAddress',
+  userAgent: 'userAgent',
+  createdAt: 'createdAt'
+} as const
+
+export type IdentityRecoverySessionScalarFieldEnum = (typeof IdentityRecoverySessionScalarFieldEnum)[keyof typeof IdentityRecoverySessionScalarFieldEnum]
+
+
+export const IdentityRecoveryChallengeScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  accountType: 'accountType',
+  newEmail: 'newEmail',
+  codeHash: 'codeHash',
+  attempts: 'attempts',
+  expiresAt: 'expiresAt',
+  usedAt: 'usedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type IdentityRecoveryChallengeScalarFieldEnum = (typeof IdentityRecoveryChallengeScalarFieldEnum)[keyof typeof IdentityRecoveryChallengeScalarFieldEnum]
+
+
+export const IdentityUpdateChallengeScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  accountType: 'accountType',
+  newEmail: 'newEmail',
+  codeHash: 'codeHash',
+  attempts: 'attempts',
+  expiresAt: 'expiresAt',
+  usedAt: 'usedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type IdentityUpdateChallengeScalarFieldEnum = (typeof IdentityUpdateChallengeScalarFieldEnum)[keyof typeof IdentityUpdateChallengeScalarFieldEnum]
+
+
+export const IdentityRecoveryAuditScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  accountType: 'accountType',
+  action: 'action',
+  ipAddress: 'ipAddress',
+  userAgent: 'userAgent',
+  createdAt: 'createdAt'
+} as const
+
+export type IdentityRecoveryAuditScalarFieldEnum = (typeof IdentityRecoveryAuditScalarFieldEnum)[keyof typeof IdentityRecoveryAuditScalarFieldEnum]
+
+
+export const IdentityRecoveryAttemptScalarFieldEnum = {
+  id: 'id',
+  keyHash: 'keyHash',
+  attempts: 'attempts',
+  windowStartedAt: 'windowStartedAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type IdentityRecoveryAttemptScalarFieldEnum = (typeof IdentityRecoveryAttemptScalarFieldEnum)[keyof typeof IdentityRecoveryAttemptScalarFieldEnum]
+
+
+export const EngineeringReleaseScalarFieldEnum = {
+  id: 'id',
+  status: 'status',
+  startedAt: 'startedAt',
+  completedAt: 'completedAt',
+  gitBranch: 'gitBranch',
+  gitCommit: 'gitCommit',
+  summary: 'summary',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type EngineeringReleaseScalarFieldEnum = (typeof EngineeringReleaseScalarFieldEnum)[keyof typeof EngineeringReleaseScalarFieldEnum]
+
+
+export const EngineeringReleaseGateScalarFieldEnum = {
+  id: 'id',
+  releaseId: 'releaseId',
+  gateNumber: 'gateNumber',
+  gateKey: 'gateKey',
+  title: 'title',
+  status: 'status',
+  startedAt: 'startedAt',
+  completedAt: 'completedAt',
+  output: 'output',
+  error: 'error',
+  evidence: 'evidence',
+  attemptCount: 'attemptCount',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type EngineeringReleaseGateScalarFieldEnum = (typeof EngineeringReleaseGateScalarFieldEnum)[keyof typeof EngineeringReleaseGateScalarFieldEnum]
+
+
+export const EngineeringGateAttemptScalarFieldEnum = {
+  id: 'id',
+  gateId: 'gateId',
+  attempt: 'attempt',
+  status: 'status',
+  startedAt: 'startedAt',
+  completedAt: 'completedAt',
+  output: 'output',
+  error: 'error',
+  evidence: 'evidence',
+  createdAt: 'createdAt'
+} as const
+
+export type EngineeringGateAttemptScalarFieldEnum = (typeof EngineeringGateAttemptScalarFieldEnum)[keyof typeof EngineeringGateAttemptScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
 export const QueryMode = {
@@ -597,3 +807,12 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]

@@ -116,6 +116,11 @@ export function StudioDashboard({ role, displayName }: { role: string; displayNa
             <Link href="/" className="rounded-lg border border-white/15 px-3 py-2 hover:bg-white/10">Explore</Link>
             <Link href="/account" className="rounded-lg border border-white/15 px-3 py-2 hover:bg-white/10">Account</Link>
             <Link href="/repair-centre" className="rounded-lg border border-cyan-300/30 px-3 py-2 text-cyan-200 hover:bg-cyan-300/10">Repair Centre</Link>
+            {role === "ADMIN" ? (
+              <Link href="/admin/admin-identity-recovery" className="rounded-lg border border-emerald-300/30 px-3 py-2 text-emerald-200 hover:bg-emerald-300/10">Admin Identity Recovery</Link>
+            ) : (
+              <Link href="/creator/creator-identity-recovery" className="rounded-lg border border-cyan-300/30 px-3 py-2 text-cyan-200 hover:bg-cyan-300/10">Creator Identity Recovery</Link>
+            )}
             {role === "ADMIN" && <Link href="/admin" className="rounded-lg border border-white/15 px-3 py-2 hover:bg-white/10">Admin dashboard</Link>}
           </nav>
         </header>

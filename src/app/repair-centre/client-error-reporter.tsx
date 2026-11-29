@@ -61,7 +61,9 @@ export function ClientErrorReporter() {
         }
         return response;
       } catch (error) {
-        if (path !== endpoint) {
+        // Requests intentionally cancelled during navigation/unmount are not incidents.
+        const name = error instanceof Error ? error.name : "";
+        if (path !== endpoint && name !== "AbortError") {
           const message = error instanceof Error ? error.message : String(error);
           report("fetch-network", `Network request failed at ${path || "unknown request"}: ${message}`);
         }

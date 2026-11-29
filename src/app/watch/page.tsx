@@ -82,9 +82,9 @@ export default async function WatchPage({
   const creator = (nativeReady ? nativeVideo.channel.name : params.creator || "").slice(0, 120);
 
   return (
-    <main style={{ minHeight: "100vh", background: "#080b12", color: "#f5f7fb", padding: "32px 5%", fontFamily: "Arial, sans-serif" }}>
+    <main className="watch-page" style={{ minHeight: "100vh", background: "#080b12", color: "#f5f7fb", padding: "32px 5%", fontFamily: "Arial, sans-serif" }}>
       <Link href="/" style={{ color: "#9ba9ff", textDecoration: "none" }}>← Back to Viewers Tube</Link>
-      <div style={{ maxWidth: 1100, margin: "28px auto" }}>
+      <div className="watch-content" style={{ maxWidth: 1100, margin: "28px auto" }}>
         <h1 style={{ fontSize: "clamp(24px, 4vw, 38px)", marginBottom: 8 }}>{title}</h1>
         {creator && <p style={{ color: "#aab2c5", marginBottom: 22 }}>{creator}</p>}
         {provider === "viewers_tube" ? (

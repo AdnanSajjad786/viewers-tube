@@ -438,8 +438,11 @@ async function main() {
         create: { id: "transcode-worker", lastSeenAt: now },
         update: { lastSeenAt: now },
       });
-    } catch {
-      console.error("[worker] Heartbeat update failed.");
+    } catch (error) {
+      console.error(
+        "[worker] Heartbeat update failed:",
+        error instanceof Error ? error.message : String(error)
+      );
     }
   };
 

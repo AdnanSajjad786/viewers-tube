@@ -274,3 +274,64 @@ export async function sendCreatorDirectTerminationNotice(
       `Viewers Tube Support\n`,
   });
 }
+
+
+/**
+ * Identity recovery deliberately uses a separate SMTP configuration from the
+ * platform's existing Gmail notification sender. It never falls back to Gmail.
+ */
+export async function sendIdentityRecoveryCode(to: string, code: string, accountType: "ADMIN" | "CREATOR") {
+  const host = process.env.IDENTITY_RECOVERY_SMTP_HOST;
+  const port = Number(process.env.IDENTITY_RECOVERY_SMTP_PORT || 465);
+  const secure = process.env.IDENTITY_RECOVERY_SMTP_SECURE !== "false";
+  const user = process.env.IDENTITY_RECOVERY_SMTP_USER;
+  const password = process.env.IDENTITY_RECOVERY_SMTP_PASSWORD;
+  const from = process.env.IDENTITY_RECOVERY_SMTP_FROM;
+  if (!host || !user || !password || !from || !Number.isInteger(port) || port < 1 || port > 65535) {
+    throw new Error("Independent identity recovery SMTP is not configured.");
+  }
+  const transporter = nodemailer.createTransport({ host, port, secure, auth: { user, pass: password } });
+  await transporter.sendMail({
+    from: `\"Viewers Tube Recovery\" <${from}>`,
+    to,
+    subject: `Viewers Tube ${accountType === "ADMIN" ? "Administrator" : "Creator"} email change verification`,
+    text: `Your Viewers Tube identity recovery verification code is: ${code}\n\nIt expires in 15 minutes. If you did not request this change, ignore this message. Your existing email remains unchanged unless this code is verified.`,
+  });
+}
+
+/**
+ * Sends identity-update verification codes using a dedicated SMTP provider.
+ * This deliberately never falls back to the platform Gmail sender.
+ */
+export async function sendIdentityUpdateEmailCode(to: string, code: string) {
+  const host = process.env.IDENTITY_UPDATE_SMTP_HOST;
+  const port = Number(process.env.IDENTITY_UPDATE_SMTP_PORT || 465);
+  const secure = process.env.IDENTITY_UPDATE_SMTP_SECURE !== "false";
+  const user = process.env.IDENTITY_UPDATE_SMTP_USER;
+  const password = process.env.IDENTITY_UPDATE_SMTP_PASSWORD;
+  const from = process.env.IDENTITY_UPDATE_SMTP_FROM;
+
+  if (
+    !host || !user || !password || !from ||
+    !Number.isInteger(port) || port < 1 || port > 65535
+  ) {
+    throw new Error("Dedicated identity-update SMTP is not configured.");
+  }
+
+  const transporter = nodemailer.createTransport({
+    host,
+    port,
+    secure,
+    auth: { user, pass: password },
+  });
+
+  await transporter.sendMail({
+    from: `"Viewers Tube Account Security" <${from}>`,
+    to,
+    subject: "Verify your new VIEWERS TUBE login email",
+    text:
+      `Your VIEWERS TUBE email verification code is: ${code}\n\n` +
+      "This code expires in 15 minutes. Your login email will not change unless verification succeeds. " +
+      "If you did not request this change, ignore this message.",
+  });
+}

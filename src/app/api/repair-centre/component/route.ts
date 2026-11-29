@@ -57,42 +57,51 @@ async function inspectRemoteHost(component: RemoteHostComponent) {
 
   try {
     const origin = "http://localhost:3001";
-    const expires = String(Date.now() + 30_000);
-    const key = await crypto.subtle.importKey(
-      "raw",
-      new TextEncoder().encode(secret),
-      { name: "HMAC", hash: "SHA-256" },
-      false,
-      ["sign"]
-    );
-    const signatureBytes = await crypto.subtle.sign(
-      "HMAC",
-      key,
-      new TextEncoder().encode(`${expires}.${origin}`)
-    );
-    const signature = Array.from(new Uint8Array(signatureBytes))
-      .map((byte) => byte.toString(16).padStart(2, "0"))
-      .join("");
+    let response: Response | null = null;
 
-    const response = await binding.fetch(
-      "http://127.0.0.1:8091/diagnose",
-      {
-        method: "POST",
-        headers: {
-          Origin: origin,
-          Authorization: `Bearer ${expires}.${signature}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ component }),
-        signal: AbortSignal.timeout(12_000),
-      }
-    );
+    // Re-sign once after 401 to recover from a token expiring in transit.
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const expires = String(Date.now() + 60_000);
+      const key = await crypto.subtle.importKey(
+        "raw",
+        new TextEncoder().encode(secret),
+        { name: "HMAC", hash: "SHA-256" },
+        false,
+        ["sign"]
+      );
+      const signatureBytes = await crypto.subtle.sign(
+        "HMAC",
+        key,
+        new TextEncoder().encode(`${expires}.${origin}`)
+      );
+      const signature = Array.from(new Uint8Array(signatureBytes))
+        .map((byte) => byte.toString(16).padStart(2, "0"))
+        .join("");
 
+      response = await binding.fetch(
+        "http://127.0.0.1:8091/diagnose",
+        {
+          method: "POST",
+          headers: {
+            Origin: origin,
+            Authorization: `Bearer ${expires}.${signature}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ component }),
+          signal: AbortSignal.timeout(12_000),
+        }
+      );
+      if (response.status !== 401 || attempt === 1) break;
+    }
+
+    if (!response) throw new Error("Remote diagnostic did not return a response.");
     if (!response.ok) {
       return {
         status: "error",
-        detail: `Remote Linux diagnostic returned HTTP ${response.status}.`,
-        issues: ["Check the Cloudflare Tunnel, VPC service, and diagnostic agent logs."],
+        detail: `Remote Linux diagnostic returned HTTP ${response.status} after secure token refresh.`,
+        issues: response.status === 401
+          ? ["Check that Cloudflare LOCAL_DIAGNOSTICS_TOKEN matches the Linux agent secret and that both clocks are synchronized."]
+          : ["Check the Cloudflare Tunnel, VPC service, and diagnostic agent logs."],
       };
     }
 

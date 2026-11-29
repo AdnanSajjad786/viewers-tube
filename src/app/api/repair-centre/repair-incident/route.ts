@@ -167,23 +167,24 @@ export async function POST(request: Request) {
 
     const now = new Date();
 
-    await prisma.$transaction([
-      prisma.platformIncident.updateMany({
-        where: { id: incident.id, status: "OPEN" },
+    await prisma.$transaction(async (tx) => {
+      await tx.platformIncident.updateMany({
+        where: { id: incident!.id, status: "OPEN" },
         data: { status: "RESOLVED", resolvedAt: now },
-      }),
-      prisma.repairAuditEvent.create({
+      });
+
+      await tx.repairAuditEvent.create({
         data: {
           actorUserId: user.id,
           actorRole: user.role,
           action: "VERIFY_PLATFORM_INCIDENT",
           status: "RESOLVED",
-          targetType: incident.source,
-          targetId: incident.targetId,
-          summary: `Incident verification passed: ${incident.title}.`,
+          targetType: incident!.source,
+          targetId: incident!.targetId,
+          summary: `Incident verification passed: ${incident!.title}.`,
         },
-      }),
-    ]);
+      });
+    });
 
     return NextResponse.json({
       success: true,

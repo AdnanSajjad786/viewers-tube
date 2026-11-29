@@ -72,6 +72,26 @@ export type Channel = Prisma.ChannelModel
  */
 export type StorageConnection = Prisma.StorageConnectionModel
 /**
+ * Model AIProviderProfile
+ *
+ */
+export type AIProviderProfile = Prisma.AIProviderProfileModel
+/**
+ * Model AIConversation
+ *
+ */
+export type AIConversation = Prisma.AIConversationModel
+/**
+ * Model AIMessage
+ *
+ */
+export type AIMessage = Prisma.AIMessageModel
+/**
+ * Model AIChatAttachment
+ *
+ */
+export type AIChatAttachment = Prisma.AIChatAttachmentModel
+/**
  * Model Video
  *
  */
@@ -181,3 +201,48 @@ export type WorkerHeartbeat = Prisma.WorkerHeartbeatModel
  *
  */
 export type PlatformIncident = Prisma.PlatformIncidentModel
+/**
+ * Model IdentityRecoveryCode
+ *
+ */
+export type IdentityRecoveryCode = Prisma.IdentityRecoveryCodeModel
+/**
+ * Model IdentityRecoverySession
+ *
+ */
+export type IdentityRecoverySession = Prisma.IdentityRecoverySessionModel
+/**
+ * Model IdentityRecoveryChallenge
+ *
+ */
+export type IdentityRecoveryChallenge = Prisma.IdentityRecoveryChallengeModel
+/**
+ * Model IdentityUpdateChallenge
+ *
+ */
+export type IdentityUpdateChallenge = Prisma.IdentityUpdateChallengeModel
+/**
+ * Model IdentityRecoveryAudit
+ *
+ */
+export type IdentityRecoveryAudit = Prisma.IdentityRecoveryAuditModel
+/**
+ * Model IdentityRecoveryAttempt
+ *
+ */
+export type IdentityRecoveryAttempt = Prisma.IdentityRecoveryAttemptModel
+/**
+ * Model EngineeringRelease
+ *
+ */
+export type EngineeringRelease = Prisma.EngineeringReleaseModel
+/**
+ * Model EngineeringReleaseGate
+ *
+ */
+export type EngineeringReleaseGate = Prisma.EngineeringReleaseGateModel
+/**
+ * Model EngineeringGateAttempt
+ *
+ */
+export type EngineeringGateAttempt = Prisma.EngineeringGateAttemptModel

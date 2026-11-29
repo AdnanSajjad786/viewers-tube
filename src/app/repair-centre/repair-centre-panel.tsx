@@ -347,6 +347,7 @@ export function RepairCentrePanel({ role }: { role: string }) {
             onScanStateChange={handleScanStateChange}
           />}
 
+
         <section className="mt-7 grid gap-3 sm:grid-cols-3">
           {[
             report?.checks.database,

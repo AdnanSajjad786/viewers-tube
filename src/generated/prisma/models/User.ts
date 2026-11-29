@@ -372,6 +372,14 @@ export type UserWhereInput = {
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestListRelationFilter
   promotionCampaigns?: Prisma.PromotionCampaignListRelationFilter
   promotionReviews?: Prisma.PromotionReviewListRelationFilter
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeListRelationFilter
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionListRelationFilter
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeListRelationFilter
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeListRelationFilter
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditListRelationFilter
+  aiConversations?: Prisma.AIConversationListRelationFilter
+  aiProviderProfiles?: Prisma.AIProviderProfileListRelationFilter
+  aiChatAttachments?: Prisma.AIChatAttachmentListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -416,6 +424,14 @@ export type UserOrderByWithRelationInput = {
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestOrderByRelationAggregateInput
   promotionCampaigns?: Prisma.PromotionCampaignOrderByRelationAggregateInput
   promotionReviews?: Prisma.PromotionReviewOrderByRelationAggregateInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeOrderByRelationAggregateInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionOrderByRelationAggregateInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeOrderByRelationAggregateInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeOrderByRelationAggregateInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditOrderByRelationAggregateInput
+  aiConversations?: Prisma.AIConversationOrderByRelationAggregateInput
+  aiProviderProfiles?: Prisma.AIProviderProfileOrderByRelationAggregateInput
+  aiChatAttachments?: Prisma.AIChatAttachmentOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -463,6 +479,14 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestListRelationFilter
   promotionCampaigns?: Prisma.PromotionCampaignListRelationFilter
   promotionReviews?: Prisma.PromotionReviewListRelationFilter
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeListRelationFilter
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionListRelationFilter
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeListRelationFilter
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeListRelationFilter
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditListRelationFilter
+  aiConversations?: Prisma.AIConversationListRelationFilter
+  aiProviderProfiles?: Prisma.AIProviderProfileListRelationFilter
+  aiChatAttachments?: Prisma.AIChatAttachmentListRelationFilter
 }, "id" | "email" | "username">
 
 export type UserOrderByWithAggregationInput = {
@@ -573,6 +597,14 @@ export type UserCreateInput = {
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestCreateNestedManyWithoutReviewerInput
   promotionCampaigns?: Prisma.PromotionCampaignCreateNestedManyWithoutOwnerInput
   promotionReviews?: Prisma.PromotionReviewCreateNestedManyWithoutReviewerInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeCreateNestedManyWithoutUserInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionCreateNestedManyWithoutUserInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeCreateNestedManyWithoutUserInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeCreateNestedManyWithoutUserInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditCreateNestedManyWithoutUserInput
+  aiConversations?: Prisma.AIConversationCreateNestedManyWithoutOwnerInput
+  aiProviderProfiles?: Prisma.AIProviderProfileCreateNestedManyWithoutOwnerInput
+  aiChatAttachments?: Prisma.AIChatAttachmentCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -617,6 +649,14 @@ export type UserUncheckedCreateInput = {
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestUncheckedCreateNestedManyWithoutReviewerInput
   promotionCampaigns?: Prisma.PromotionCampaignUncheckedCreateNestedManyWithoutOwnerInput
   promotionReviews?: Prisma.PromotionReviewUncheckedCreateNestedManyWithoutReviewerInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUncheckedCreateNestedManyWithoutUserInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUncheckedCreateNestedManyWithoutUserInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUncheckedCreateNestedManyWithoutUserInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUncheckedCreateNestedManyWithoutUserInput
+  aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutOwnerInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUncheckedCreateNestedManyWithoutOwnerInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUpdateInput = {
@@ -661,6 +701,14 @@ export type UserUpdateInput = {
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestUpdateManyWithoutReviewerNestedInput
   promotionCampaigns?: Prisma.PromotionCampaignUpdateManyWithoutOwnerNestedInput
   promotionReviews?: Prisma.PromotionReviewUpdateManyWithoutReviewerNestedInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUpdateManyWithoutUserNestedInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUpdateManyWithoutUserNestedInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUpdateManyWithoutUserNestedInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUpdateManyWithoutUserNestedInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUpdateManyWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUpdateManyWithoutOwnerNestedInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUpdateManyWithoutOwnerNestedInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -705,6 +753,14 @@ export type UserUncheckedUpdateInput = {
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestUncheckedUpdateManyWithoutReviewerNestedInput
   promotionCampaigns?: Prisma.PromotionCampaignUncheckedUpdateManyWithoutOwnerNestedInput
   promotionReviews?: Prisma.PromotionReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUncheckedUpdateManyWithoutUserNestedInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUncheckedUpdateManyWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUncheckedUpdateManyWithoutOwnerNestedInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -985,6 +1041,48 @@ export type UserUpdateOneRequiredWithoutStorageConnectionsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutStorageConnectionsInput, Prisma.UserUpdateWithoutStorageConnectionsInput>, Prisma.UserUncheckedUpdateWithoutStorageConnectionsInput>
 }
 
+export type UserCreateNestedOneWithoutAiProviderProfilesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAiProviderProfilesInput, Prisma.UserUncheckedCreateWithoutAiProviderProfilesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAiProviderProfilesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutAiProviderProfilesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAiProviderProfilesInput, Prisma.UserUncheckedCreateWithoutAiProviderProfilesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAiProviderProfilesInput
+  upsert?: Prisma.UserUpsertWithoutAiProviderProfilesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAiProviderProfilesInput, Prisma.UserUpdateWithoutAiProviderProfilesInput>, Prisma.UserUncheckedUpdateWithoutAiProviderProfilesInput>
+}
+
+export type UserCreateNestedOneWithoutAiConversationsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAiConversationsInput, Prisma.UserUncheckedCreateWithoutAiConversationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAiConversationsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutAiConversationsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAiConversationsInput, Prisma.UserUncheckedCreateWithoutAiConversationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAiConversationsInput
+  upsert?: Prisma.UserUpsertWithoutAiConversationsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAiConversationsInput, Prisma.UserUpdateWithoutAiConversationsInput>, Prisma.UserUncheckedUpdateWithoutAiConversationsInput>
+}
+
+export type UserCreateNestedOneWithoutAiChatAttachmentsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAiChatAttachmentsInput, Prisma.UserUncheckedCreateWithoutAiChatAttachmentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAiChatAttachmentsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutAiChatAttachmentsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAiChatAttachmentsInput, Prisma.UserUncheckedCreateWithoutAiChatAttachmentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAiChatAttachmentsInput
+  upsert?: Prisma.UserUpsertWithoutAiChatAttachmentsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAiChatAttachmentsInput, Prisma.UserUpdateWithoutAiChatAttachmentsInput>, Prisma.UserUncheckedUpdateWithoutAiChatAttachmentsInput>
+}
+
 export type UserCreateNestedOneWithoutLikesInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutLikesInput, Prisma.UserUncheckedCreateWithoutLikesInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutLikesInput
@@ -1129,6 +1227,78 @@ export type UserUpdateOneWithoutPromotionReviewsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPromotionReviewsInput, Prisma.UserUpdateWithoutPromotionReviewsInput>, Prisma.UserUncheckedUpdateWithoutPromotionReviewsInput>
 }
 
+export type UserCreateNestedOneWithoutIdentityRecoveryCodesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutIdentityRecoveryCodesInput, Prisma.UserUncheckedCreateWithoutIdentityRecoveryCodesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutIdentityRecoveryCodesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutIdentityRecoveryCodesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutIdentityRecoveryCodesInput, Prisma.UserUncheckedCreateWithoutIdentityRecoveryCodesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutIdentityRecoveryCodesInput
+  upsert?: Prisma.UserUpsertWithoutIdentityRecoveryCodesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutIdentityRecoveryCodesInput, Prisma.UserUpdateWithoutIdentityRecoveryCodesInput>, Prisma.UserUncheckedUpdateWithoutIdentityRecoveryCodesInput>
+}
+
+export type UserCreateNestedOneWithoutIdentityRecoverySessionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutIdentityRecoverySessionsInput, Prisma.UserUncheckedCreateWithoutIdentityRecoverySessionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutIdentityRecoverySessionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutIdentityRecoverySessionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutIdentityRecoverySessionsInput, Prisma.UserUncheckedCreateWithoutIdentityRecoverySessionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutIdentityRecoverySessionsInput
+  upsert?: Prisma.UserUpsertWithoutIdentityRecoverySessionsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutIdentityRecoverySessionsInput, Prisma.UserUpdateWithoutIdentityRecoverySessionsInput>, Prisma.UserUncheckedUpdateWithoutIdentityRecoverySessionsInput>
+}
+
+export type UserCreateNestedOneWithoutIdentityRecoveryChallengesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutIdentityRecoveryChallengesInput, Prisma.UserUncheckedCreateWithoutIdentityRecoveryChallengesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutIdentityRecoveryChallengesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutIdentityRecoveryChallengesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutIdentityRecoveryChallengesInput, Prisma.UserUncheckedCreateWithoutIdentityRecoveryChallengesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutIdentityRecoveryChallengesInput
+  upsert?: Prisma.UserUpsertWithoutIdentityRecoveryChallengesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutIdentityRecoveryChallengesInput, Prisma.UserUpdateWithoutIdentityRecoveryChallengesInput>, Prisma.UserUncheckedUpdateWithoutIdentityRecoveryChallengesInput>
+}
+
+export type UserCreateNestedOneWithoutIdentityUpdateChallengesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutIdentityUpdateChallengesInput, Prisma.UserUncheckedCreateWithoutIdentityUpdateChallengesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutIdentityUpdateChallengesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutIdentityUpdateChallengesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutIdentityUpdateChallengesInput, Prisma.UserUncheckedCreateWithoutIdentityUpdateChallengesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutIdentityUpdateChallengesInput
+  upsert?: Prisma.UserUpsertWithoutIdentityUpdateChallengesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutIdentityUpdateChallengesInput, Prisma.UserUpdateWithoutIdentityUpdateChallengesInput>, Prisma.UserUncheckedUpdateWithoutIdentityUpdateChallengesInput>
+}
+
+export type UserCreateNestedOneWithoutIdentityRecoveryAuditsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutIdentityRecoveryAuditsInput, Prisma.UserUncheckedCreateWithoutIdentityRecoveryAuditsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutIdentityRecoveryAuditsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutIdentityRecoveryAuditsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutIdentityRecoveryAuditsInput, Prisma.UserUncheckedCreateWithoutIdentityRecoveryAuditsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutIdentityRecoveryAuditsInput
+  upsert?: Prisma.UserUpsertWithoutIdentityRecoveryAuditsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutIdentityRecoveryAuditsInput, Prisma.UserUpdateWithoutIdentityRecoveryAuditsInput>, Prisma.UserUncheckedUpdateWithoutIdentityRecoveryAuditsInput>
+}
+
 export type UserCreateWithoutSessionsInput = {
   id?: string
   email: string
@@ -1170,6 +1340,14 @@ export type UserCreateWithoutSessionsInput = {
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestCreateNestedManyWithoutReviewerInput
   promotionCampaigns?: Prisma.PromotionCampaignCreateNestedManyWithoutOwnerInput
   promotionReviews?: Prisma.PromotionReviewCreateNestedManyWithoutReviewerInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeCreateNestedManyWithoutUserInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionCreateNestedManyWithoutUserInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeCreateNestedManyWithoutUserInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeCreateNestedManyWithoutUserInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditCreateNestedManyWithoutUserInput
+  aiConversations?: Prisma.AIConversationCreateNestedManyWithoutOwnerInput
+  aiProviderProfiles?: Prisma.AIProviderProfileCreateNestedManyWithoutOwnerInput
+  aiChatAttachments?: Prisma.AIChatAttachmentCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -1213,6 +1391,14 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestUncheckedCreateNestedManyWithoutReviewerInput
   promotionCampaigns?: Prisma.PromotionCampaignUncheckedCreateNestedManyWithoutOwnerInput
   promotionReviews?: Prisma.PromotionReviewUncheckedCreateNestedManyWithoutReviewerInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUncheckedCreateNestedManyWithoutUserInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUncheckedCreateNestedManyWithoutUserInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUncheckedCreateNestedManyWithoutUserInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUncheckedCreateNestedManyWithoutUserInput
+  aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutOwnerInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUncheckedCreateNestedManyWithoutOwnerInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -1272,6 +1458,14 @@ export type UserUpdateWithoutSessionsInput = {
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestUpdateManyWithoutReviewerNestedInput
   promotionCampaigns?: Prisma.PromotionCampaignUpdateManyWithoutOwnerNestedInput
   promotionReviews?: Prisma.PromotionReviewUpdateManyWithoutReviewerNestedInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUpdateManyWithoutUserNestedInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUpdateManyWithoutUserNestedInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUpdateManyWithoutUserNestedInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUpdateManyWithoutUserNestedInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUpdateManyWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUpdateManyWithoutOwnerNestedInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUpdateManyWithoutOwnerNestedInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -1315,6 +1509,14 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestUncheckedUpdateManyWithoutReviewerNestedInput
   promotionCampaigns?: Prisma.PromotionCampaignUncheckedUpdateManyWithoutOwnerNestedInput
   promotionReviews?: Prisma.PromotionReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUncheckedUpdateManyWithoutUserNestedInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUncheckedUpdateManyWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUncheckedUpdateManyWithoutOwnerNestedInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutAccountsInput = {
@@ -1358,6 +1560,14 @@ export type UserCreateWithoutAccountsInput = {
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestCreateNestedManyWithoutReviewerInput
   promotionCampaigns?: Prisma.PromotionCampaignCreateNestedManyWithoutOwnerInput
   promotionReviews?: Prisma.PromotionReviewCreateNestedManyWithoutReviewerInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeCreateNestedManyWithoutUserInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionCreateNestedManyWithoutUserInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeCreateNestedManyWithoutUserInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeCreateNestedManyWithoutUserInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditCreateNestedManyWithoutUserInput
+  aiConversations?: Prisma.AIConversationCreateNestedManyWithoutOwnerInput
+  aiProviderProfiles?: Prisma.AIProviderProfileCreateNestedManyWithoutOwnerInput
+  aiChatAttachments?: Prisma.AIChatAttachmentCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutAccountsInput = {
@@ -1401,6 +1611,14 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestUncheckedCreateNestedManyWithoutReviewerInput
   promotionCampaigns?: Prisma.PromotionCampaignUncheckedCreateNestedManyWithoutOwnerInput
   promotionReviews?: Prisma.PromotionReviewUncheckedCreateNestedManyWithoutReviewerInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUncheckedCreateNestedManyWithoutUserInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUncheckedCreateNestedManyWithoutUserInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUncheckedCreateNestedManyWithoutUserInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUncheckedCreateNestedManyWithoutUserInput
+  aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutOwnerInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUncheckedCreateNestedManyWithoutOwnerInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutAccountsInput = {
@@ -1460,6 +1678,14 @@ export type UserUpdateWithoutAccountsInput = {
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestUpdateManyWithoutReviewerNestedInput
   promotionCampaigns?: Prisma.PromotionCampaignUpdateManyWithoutOwnerNestedInput
   promotionReviews?: Prisma.PromotionReviewUpdateManyWithoutReviewerNestedInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUpdateManyWithoutUserNestedInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUpdateManyWithoutUserNestedInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUpdateManyWithoutUserNestedInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUpdateManyWithoutUserNestedInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUpdateManyWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUpdateManyWithoutOwnerNestedInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUpdateManyWithoutOwnerNestedInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAccountsInput = {
@@ -1503,6 +1729,14 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestUncheckedUpdateManyWithoutReviewerNestedInput
   promotionCampaigns?: Prisma.PromotionCampaignUncheckedUpdateManyWithoutOwnerNestedInput
   promotionReviews?: Prisma.PromotionReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUncheckedUpdateManyWithoutUserNestedInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUncheckedUpdateManyWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUncheckedUpdateManyWithoutOwnerNestedInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutChannelInput = {
@@ -1546,6 +1780,14 @@ export type UserCreateWithoutChannelInput = {
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestCreateNestedManyWithoutReviewerInput
   promotionCampaigns?: Prisma.PromotionCampaignCreateNestedManyWithoutOwnerInput
   promotionReviews?: Prisma.PromotionReviewCreateNestedManyWithoutReviewerInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeCreateNestedManyWithoutUserInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionCreateNestedManyWithoutUserInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeCreateNestedManyWithoutUserInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeCreateNestedManyWithoutUserInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditCreateNestedManyWithoutUserInput
+  aiConversations?: Prisma.AIConversationCreateNestedManyWithoutOwnerInput
+  aiProviderProfiles?: Prisma.AIProviderProfileCreateNestedManyWithoutOwnerInput
+  aiChatAttachments?: Prisma.AIChatAttachmentCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutChannelInput = {
@@ -1589,6 +1831,14 @@ export type UserUncheckedCreateWithoutChannelInput = {
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestUncheckedCreateNestedManyWithoutReviewerInput
   promotionCampaigns?: Prisma.PromotionCampaignUncheckedCreateNestedManyWithoutOwnerInput
   promotionReviews?: Prisma.PromotionReviewUncheckedCreateNestedManyWithoutReviewerInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUncheckedCreateNestedManyWithoutUserInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUncheckedCreateNestedManyWithoutUserInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUncheckedCreateNestedManyWithoutUserInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUncheckedCreateNestedManyWithoutUserInput
+  aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutOwnerInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUncheckedCreateNestedManyWithoutOwnerInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutChannelInput = {
@@ -1648,6 +1898,14 @@ export type UserUpdateWithoutChannelInput = {
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestUpdateManyWithoutReviewerNestedInput
   promotionCampaigns?: Prisma.PromotionCampaignUpdateManyWithoutOwnerNestedInput
   promotionReviews?: Prisma.PromotionReviewUpdateManyWithoutReviewerNestedInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUpdateManyWithoutUserNestedInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUpdateManyWithoutUserNestedInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUpdateManyWithoutUserNestedInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUpdateManyWithoutUserNestedInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUpdateManyWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUpdateManyWithoutOwnerNestedInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUpdateManyWithoutOwnerNestedInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutChannelInput = {
@@ -1691,6 +1949,14 @@ export type UserUncheckedUpdateWithoutChannelInput = {
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestUncheckedUpdateManyWithoutReviewerNestedInput
   promotionCampaigns?: Prisma.PromotionCampaignUncheckedUpdateManyWithoutOwnerNestedInput
   promotionReviews?: Prisma.PromotionReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUncheckedUpdateManyWithoutUserNestedInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUncheckedUpdateManyWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUncheckedUpdateManyWithoutOwnerNestedInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutStorageConnectionsInput = {
@@ -1734,6 +2000,14 @@ export type UserCreateWithoutStorageConnectionsInput = {
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestCreateNestedManyWithoutReviewerInput
   promotionCampaigns?: Prisma.PromotionCampaignCreateNestedManyWithoutOwnerInput
   promotionReviews?: Prisma.PromotionReviewCreateNestedManyWithoutReviewerInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeCreateNestedManyWithoutUserInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionCreateNestedManyWithoutUserInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeCreateNestedManyWithoutUserInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeCreateNestedManyWithoutUserInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditCreateNestedManyWithoutUserInput
+  aiConversations?: Prisma.AIConversationCreateNestedManyWithoutOwnerInput
+  aiProviderProfiles?: Prisma.AIProviderProfileCreateNestedManyWithoutOwnerInput
+  aiChatAttachments?: Prisma.AIChatAttachmentCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutStorageConnectionsInput = {
@@ -1777,6 +2051,14 @@ export type UserUncheckedCreateWithoutStorageConnectionsInput = {
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestUncheckedCreateNestedManyWithoutReviewerInput
   promotionCampaigns?: Prisma.PromotionCampaignUncheckedCreateNestedManyWithoutOwnerInput
   promotionReviews?: Prisma.PromotionReviewUncheckedCreateNestedManyWithoutReviewerInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUncheckedCreateNestedManyWithoutUserInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUncheckedCreateNestedManyWithoutUserInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUncheckedCreateNestedManyWithoutUserInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUncheckedCreateNestedManyWithoutUserInput
+  aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutOwnerInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUncheckedCreateNestedManyWithoutOwnerInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutStorageConnectionsInput = {
@@ -1836,6 +2118,14 @@ export type UserUpdateWithoutStorageConnectionsInput = {
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestUpdateManyWithoutReviewerNestedInput
   promotionCampaigns?: Prisma.PromotionCampaignUpdateManyWithoutOwnerNestedInput
   promotionReviews?: Prisma.PromotionReviewUpdateManyWithoutReviewerNestedInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUpdateManyWithoutUserNestedInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUpdateManyWithoutUserNestedInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUpdateManyWithoutUserNestedInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUpdateManyWithoutUserNestedInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUpdateManyWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUpdateManyWithoutOwnerNestedInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUpdateManyWithoutOwnerNestedInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutStorageConnectionsInput = {
@@ -1879,6 +2169,674 @@ export type UserUncheckedUpdateWithoutStorageConnectionsInput = {
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestUncheckedUpdateManyWithoutReviewerNestedInput
   promotionCampaigns?: Prisma.PromotionCampaignUncheckedUpdateManyWithoutOwnerNestedInput
   promotionReviews?: Prisma.PromotionReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUncheckedUpdateManyWithoutUserNestedInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUncheckedUpdateManyWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUncheckedUpdateManyWithoutOwnerNestedInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedUpdateManyWithoutOwnerNestedInput
+}
+
+export type UserCreateWithoutAiProviderProfilesInput = {
+  id?: string
+  email: string
+  username: string
+  passwordHash?: string | null
+  displayName: string
+  firstName?: string | null
+  lastName?: string | null
+  dateOfBirth?: string | null
+  gender?: string | null
+  country?: string | null
+  emailVerified?: boolean
+  image?: string | null
+  role?: $Enums.UserRole
+  signupType?: $Enums.AccountType
+  creatorAgreementVersion?: string | null
+  creatorAgreementAcceptedAt?: Date | string | null
+  creatorApplicationStatus?: $Enums.CreatorApplicationStatus
+  creatorApplicationSubmittedAt?: Date | string | null
+  creatorApplicationReviewedAt?: Date | string | null
+  creatorApplicationReviewedById?: string | null
+  creatorApplicationReviewNote?: string | null
+  creatorSuspendedUntil?: Date | string | null
+  creatorTerminatedAt?: Date | string | null
+  creatorEmailVerifiedNotifiedAt?: Date | string | null
+  creatorStorageVerifiedNotifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  channel?: Prisma.ChannelCreateNestedOneWithoutOwnerInput
+  likes?: Prisma.VideoLikeCreateNestedManyWithoutUserInput
+  comments?: Prisma.CommentCreateNestedManyWithoutUserInput
+  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutSubscriberInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  moderationStrikes?: Prisma.ModerationStrikeCreateNestedManyWithoutUserInput
+  moderationAppeals?: Prisma.ModerationAppealCreateNestedManyWithoutSubmittedByInput
+  creatorTerminations?: Prisma.CreatorTerminationCreateNestedManyWithoutUserInput
+  storageConnections?: Prisma.StorageConnectionCreateNestedManyWithoutOwnerInput
+  promotionAccessRequests?: Prisma.PromotionAccessRequestCreateNestedManyWithoutApplicantInput
+  reviewedPromotionRequests?: Prisma.PromotionAccessRequestCreateNestedManyWithoutReviewerInput
+  promotionCampaigns?: Prisma.PromotionCampaignCreateNestedManyWithoutOwnerInput
+  promotionReviews?: Prisma.PromotionReviewCreateNestedManyWithoutReviewerInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeCreateNestedManyWithoutUserInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionCreateNestedManyWithoutUserInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeCreateNestedManyWithoutUserInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeCreateNestedManyWithoutUserInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditCreateNestedManyWithoutUserInput
+  aiConversations?: Prisma.AIConversationCreateNestedManyWithoutOwnerInput
+  aiChatAttachments?: Prisma.AIChatAttachmentCreateNestedManyWithoutOwnerInput
+}
+
+export type UserUncheckedCreateWithoutAiProviderProfilesInput = {
+  id?: string
+  email: string
+  username: string
+  passwordHash?: string | null
+  displayName: string
+  firstName?: string | null
+  lastName?: string | null
+  dateOfBirth?: string | null
+  gender?: string | null
+  country?: string | null
+  emailVerified?: boolean
+  image?: string | null
+  role?: $Enums.UserRole
+  signupType?: $Enums.AccountType
+  creatorAgreementVersion?: string | null
+  creatorAgreementAcceptedAt?: Date | string | null
+  creatorApplicationStatus?: $Enums.CreatorApplicationStatus
+  creatorApplicationSubmittedAt?: Date | string | null
+  creatorApplicationReviewedAt?: Date | string | null
+  creatorApplicationReviewedById?: string | null
+  creatorApplicationReviewNote?: string | null
+  creatorSuspendedUntil?: Date | string | null
+  creatorTerminatedAt?: Date | string | null
+  creatorEmailVerifiedNotifiedAt?: Date | string | null
+  creatorStorageVerifiedNotifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  channel?: Prisma.ChannelUncheckedCreateNestedOneWithoutOwnerInput
+  likes?: Prisma.VideoLikeUncheckedCreateNestedManyWithoutUserInput
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutUserInput
+  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutSubscriberInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  moderationStrikes?: Prisma.ModerationStrikeUncheckedCreateNestedManyWithoutUserInput
+  moderationAppeals?: Prisma.ModerationAppealUncheckedCreateNestedManyWithoutSubmittedByInput
+  creatorTerminations?: Prisma.CreatorTerminationUncheckedCreateNestedManyWithoutUserInput
+  storageConnections?: Prisma.StorageConnectionUncheckedCreateNestedManyWithoutOwnerInput
+  promotionAccessRequests?: Prisma.PromotionAccessRequestUncheckedCreateNestedManyWithoutApplicantInput
+  reviewedPromotionRequests?: Prisma.PromotionAccessRequestUncheckedCreateNestedManyWithoutReviewerInput
+  promotionCampaigns?: Prisma.PromotionCampaignUncheckedCreateNestedManyWithoutOwnerInput
+  promotionReviews?: Prisma.PromotionReviewUncheckedCreateNestedManyWithoutReviewerInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUncheckedCreateNestedManyWithoutUserInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUncheckedCreateNestedManyWithoutUserInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUncheckedCreateNestedManyWithoutUserInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUncheckedCreateNestedManyWithoutUserInput
+  aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutOwnerInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedCreateNestedManyWithoutOwnerInput
+}
+
+export type UserCreateOrConnectWithoutAiProviderProfilesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAiProviderProfilesInput, Prisma.UserUncheckedCreateWithoutAiProviderProfilesInput>
+}
+
+export type UserUpsertWithoutAiProviderProfilesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAiProviderProfilesInput, Prisma.UserUncheckedUpdateWithoutAiProviderProfilesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAiProviderProfilesInput, Prisma.UserUncheckedCreateWithoutAiProviderProfilesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAiProviderProfilesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAiProviderProfilesInput, Prisma.UserUncheckedUpdateWithoutAiProviderProfilesInput>
+}
+
+export type UserUpdateWithoutAiProviderProfilesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  signupType?: Prisma.EnumAccountTypeFieldUpdateOperationsInput | $Enums.AccountType
+  creatorAgreementVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorAgreementAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationStatus?: Prisma.EnumCreatorApplicationStatusFieldUpdateOperationsInput | $Enums.CreatorApplicationStatus
+  creatorApplicationSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationReviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorApplicationReviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorSuspendedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorTerminatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorEmailVerifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorStorageVerifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  channel?: Prisma.ChannelUpdateOneWithoutOwnerNestedInput
+  likes?: Prisma.VideoLikeUpdateManyWithoutUserNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutUserNestedInput
+  subscriptions?: Prisma.SubscriptionUpdateManyWithoutSubscriberNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  moderationStrikes?: Prisma.ModerationStrikeUpdateManyWithoutUserNestedInput
+  moderationAppeals?: Prisma.ModerationAppealUpdateManyWithoutSubmittedByNestedInput
+  creatorTerminations?: Prisma.CreatorTerminationUpdateManyWithoutUserNestedInput
+  storageConnections?: Prisma.StorageConnectionUpdateManyWithoutOwnerNestedInput
+  promotionAccessRequests?: Prisma.PromotionAccessRequestUpdateManyWithoutApplicantNestedInput
+  reviewedPromotionRequests?: Prisma.PromotionAccessRequestUpdateManyWithoutReviewerNestedInput
+  promotionCampaigns?: Prisma.PromotionCampaignUpdateManyWithoutOwnerNestedInput
+  promotionReviews?: Prisma.PromotionReviewUpdateManyWithoutReviewerNestedInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUpdateManyWithoutUserNestedInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUpdateManyWithoutUserNestedInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUpdateManyWithoutUserNestedInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUpdateManyWithoutUserNestedInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUpdateManyWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUpdateManyWithoutOwnerNestedInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUpdateManyWithoutOwnerNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAiProviderProfilesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  signupType?: Prisma.EnumAccountTypeFieldUpdateOperationsInput | $Enums.AccountType
+  creatorAgreementVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorAgreementAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationStatus?: Prisma.EnumCreatorApplicationStatusFieldUpdateOperationsInput | $Enums.CreatorApplicationStatus
+  creatorApplicationSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationReviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorApplicationReviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorSuspendedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorTerminatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorEmailVerifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorStorageVerifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  channel?: Prisma.ChannelUncheckedUpdateOneWithoutOwnerNestedInput
+  likes?: Prisma.VideoLikeUncheckedUpdateManyWithoutUserNestedInput
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutUserNestedInput
+  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutSubscriberNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  moderationStrikes?: Prisma.ModerationStrikeUncheckedUpdateManyWithoutUserNestedInput
+  moderationAppeals?: Prisma.ModerationAppealUncheckedUpdateManyWithoutSubmittedByNestedInput
+  creatorTerminations?: Prisma.CreatorTerminationUncheckedUpdateManyWithoutUserNestedInput
+  storageConnections?: Prisma.StorageConnectionUncheckedUpdateManyWithoutOwnerNestedInput
+  promotionAccessRequests?: Prisma.PromotionAccessRequestUncheckedUpdateManyWithoutApplicantNestedInput
+  reviewedPromotionRequests?: Prisma.PromotionAccessRequestUncheckedUpdateManyWithoutReviewerNestedInput
+  promotionCampaigns?: Prisma.PromotionCampaignUncheckedUpdateManyWithoutOwnerNestedInput
+  promotionReviews?: Prisma.PromotionReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUncheckedUpdateManyWithoutUserNestedInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUncheckedUpdateManyWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedUpdateManyWithoutOwnerNestedInput
+}
+
+export type UserCreateWithoutAiConversationsInput = {
+  id?: string
+  email: string
+  username: string
+  passwordHash?: string | null
+  displayName: string
+  firstName?: string | null
+  lastName?: string | null
+  dateOfBirth?: string | null
+  gender?: string | null
+  country?: string | null
+  emailVerified?: boolean
+  image?: string | null
+  role?: $Enums.UserRole
+  signupType?: $Enums.AccountType
+  creatorAgreementVersion?: string | null
+  creatorAgreementAcceptedAt?: Date | string | null
+  creatorApplicationStatus?: $Enums.CreatorApplicationStatus
+  creatorApplicationSubmittedAt?: Date | string | null
+  creatorApplicationReviewedAt?: Date | string | null
+  creatorApplicationReviewedById?: string | null
+  creatorApplicationReviewNote?: string | null
+  creatorSuspendedUntil?: Date | string | null
+  creatorTerminatedAt?: Date | string | null
+  creatorEmailVerifiedNotifiedAt?: Date | string | null
+  creatorStorageVerifiedNotifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  channel?: Prisma.ChannelCreateNestedOneWithoutOwnerInput
+  likes?: Prisma.VideoLikeCreateNestedManyWithoutUserInput
+  comments?: Prisma.CommentCreateNestedManyWithoutUserInput
+  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutSubscriberInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  moderationStrikes?: Prisma.ModerationStrikeCreateNestedManyWithoutUserInput
+  moderationAppeals?: Prisma.ModerationAppealCreateNestedManyWithoutSubmittedByInput
+  creatorTerminations?: Prisma.CreatorTerminationCreateNestedManyWithoutUserInput
+  storageConnections?: Prisma.StorageConnectionCreateNestedManyWithoutOwnerInput
+  promotionAccessRequests?: Prisma.PromotionAccessRequestCreateNestedManyWithoutApplicantInput
+  reviewedPromotionRequests?: Prisma.PromotionAccessRequestCreateNestedManyWithoutReviewerInput
+  promotionCampaigns?: Prisma.PromotionCampaignCreateNestedManyWithoutOwnerInput
+  promotionReviews?: Prisma.PromotionReviewCreateNestedManyWithoutReviewerInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeCreateNestedManyWithoutUserInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionCreateNestedManyWithoutUserInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeCreateNestedManyWithoutUserInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeCreateNestedManyWithoutUserInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditCreateNestedManyWithoutUserInput
+  aiProviderProfiles?: Prisma.AIProviderProfileCreateNestedManyWithoutOwnerInput
+  aiChatAttachments?: Prisma.AIChatAttachmentCreateNestedManyWithoutOwnerInput
+}
+
+export type UserUncheckedCreateWithoutAiConversationsInput = {
+  id?: string
+  email: string
+  username: string
+  passwordHash?: string | null
+  displayName: string
+  firstName?: string | null
+  lastName?: string | null
+  dateOfBirth?: string | null
+  gender?: string | null
+  country?: string | null
+  emailVerified?: boolean
+  image?: string | null
+  role?: $Enums.UserRole
+  signupType?: $Enums.AccountType
+  creatorAgreementVersion?: string | null
+  creatorAgreementAcceptedAt?: Date | string | null
+  creatorApplicationStatus?: $Enums.CreatorApplicationStatus
+  creatorApplicationSubmittedAt?: Date | string | null
+  creatorApplicationReviewedAt?: Date | string | null
+  creatorApplicationReviewedById?: string | null
+  creatorApplicationReviewNote?: string | null
+  creatorSuspendedUntil?: Date | string | null
+  creatorTerminatedAt?: Date | string | null
+  creatorEmailVerifiedNotifiedAt?: Date | string | null
+  creatorStorageVerifiedNotifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  channel?: Prisma.ChannelUncheckedCreateNestedOneWithoutOwnerInput
+  likes?: Prisma.VideoLikeUncheckedCreateNestedManyWithoutUserInput
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutUserInput
+  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutSubscriberInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  moderationStrikes?: Prisma.ModerationStrikeUncheckedCreateNestedManyWithoutUserInput
+  moderationAppeals?: Prisma.ModerationAppealUncheckedCreateNestedManyWithoutSubmittedByInput
+  creatorTerminations?: Prisma.CreatorTerminationUncheckedCreateNestedManyWithoutUserInput
+  storageConnections?: Prisma.StorageConnectionUncheckedCreateNestedManyWithoutOwnerInput
+  promotionAccessRequests?: Prisma.PromotionAccessRequestUncheckedCreateNestedManyWithoutApplicantInput
+  reviewedPromotionRequests?: Prisma.PromotionAccessRequestUncheckedCreateNestedManyWithoutReviewerInput
+  promotionCampaigns?: Prisma.PromotionCampaignUncheckedCreateNestedManyWithoutOwnerInput
+  promotionReviews?: Prisma.PromotionReviewUncheckedCreateNestedManyWithoutReviewerInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUncheckedCreateNestedManyWithoutUserInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUncheckedCreateNestedManyWithoutUserInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUncheckedCreateNestedManyWithoutUserInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUncheckedCreateNestedManyWithoutUserInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUncheckedCreateNestedManyWithoutOwnerInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedCreateNestedManyWithoutOwnerInput
+}
+
+export type UserCreateOrConnectWithoutAiConversationsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAiConversationsInput, Prisma.UserUncheckedCreateWithoutAiConversationsInput>
+}
+
+export type UserUpsertWithoutAiConversationsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAiConversationsInput, Prisma.UserUncheckedUpdateWithoutAiConversationsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAiConversationsInput, Prisma.UserUncheckedCreateWithoutAiConversationsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAiConversationsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAiConversationsInput, Prisma.UserUncheckedUpdateWithoutAiConversationsInput>
+}
+
+export type UserUpdateWithoutAiConversationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  signupType?: Prisma.EnumAccountTypeFieldUpdateOperationsInput | $Enums.AccountType
+  creatorAgreementVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorAgreementAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationStatus?: Prisma.EnumCreatorApplicationStatusFieldUpdateOperationsInput | $Enums.CreatorApplicationStatus
+  creatorApplicationSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationReviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorApplicationReviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorSuspendedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorTerminatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorEmailVerifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorStorageVerifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  channel?: Prisma.ChannelUpdateOneWithoutOwnerNestedInput
+  likes?: Prisma.VideoLikeUpdateManyWithoutUserNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutUserNestedInput
+  subscriptions?: Prisma.SubscriptionUpdateManyWithoutSubscriberNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  moderationStrikes?: Prisma.ModerationStrikeUpdateManyWithoutUserNestedInput
+  moderationAppeals?: Prisma.ModerationAppealUpdateManyWithoutSubmittedByNestedInput
+  creatorTerminations?: Prisma.CreatorTerminationUpdateManyWithoutUserNestedInput
+  storageConnections?: Prisma.StorageConnectionUpdateManyWithoutOwnerNestedInput
+  promotionAccessRequests?: Prisma.PromotionAccessRequestUpdateManyWithoutApplicantNestedInput
+  reviewedPromotionRequests?: Prisma.PromotionAccessRequestUpdateManyWithoutReviewerNestedInput
+  promotionCampaigns?: Prisma.PromotionCampaignUpdateManyWithoutOwnerNestedInput
+  promotionReviews?: Prisma.PromotionReviewUpdateManyWithoutReviewerNestedInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUpdateManyWithoutUserNestedInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUpdateManyWithoutUserNestedInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUpdateManyWithoutUserNestedInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUpdateManyWithoutUserNestedInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUpdateManyWithoutUserNestedInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUpdateManyWithoutOwnerNestedInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUpdateManyWithoutOwnerNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAiConversationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  signupType?: Prisma.EnumAccountTypeFieldUpdateOperationsInput | $Enums.AccountType
+  creatorAgreementVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorAgreementAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationStatus?: Prisma.EnumCreatorApplicationStatusFieldUpdateOperationsInput | $Enums.CreatorApplicationStatus
+  creatorApplicationSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationReviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorApplicationReviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorSuspendedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorTerminatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorEmailVerifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorStorageVerifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  channel?: Prisma.ChannelUncheckedUpdateOneWithoutOwnerNestedInput
+  likes?: Prisma.VideoLikeUncheckedUpdateManyWithoutUserNestedInput
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutUserNestedInput
+  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutSubscriberNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  moderationStrikes?: Prisma.ModerationStrikeUncheckedUpdateManyWithoutUserNestedInput
+  moderationAppeals?: Prisma.ModerationAppealUncheckedUpdateManyWithoutSubmittedByNestedInput
+  creatorTerminations?: Prisma.CreatorTerminationUncheckedUpdateManyWithoutUserNestedInput
+  storageConnections?: Prisma.StorageConnectionUncheckedUpdateManyWithoutOwnerNestedInput
+  promotionAccessRequests?: Prisma.PromotionAccessRequestUncheckedUpdateManyWithoutApplicantNestedInput
+  reviewedPromotionRequests?: Prisma.PromotionAccessRequestUncheckedUpdateManyWithoutReviewerNestedInput
+  promotionCampaigns?: Prisma.PromotionCampaignUncheckedUpdateManyWithoutOwnerNestedInput
+  promotionReviews?: Prisma.PromotionReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUncheckedUpdateManyWithoutUserNestedInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUncheckedUpdateManyWithoutUserNestedInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUncheckedUpdateManyWithoutOwnerNestedInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedUpdateManyWithoutOwnerNestedInput
+}
+
+export type UserCreateWithoutAiChatAttachmentsInput = {
+  id?: string
+  email: string
+  username: string
+  passwordHash?: string | null
+  displayName: string
+  firstName?: string | null
+  lastName?: string | null
+  dateOfBirth?: string | null
+  gender?: string | null
+  country?: string | null
+  emailVerified?: boolean
+  image?: string | null
+  role?: $Enums.UserRole
+  signupType?: $Enums.AccountType
+  creatorAgreementVersion?: string | null
+  creatorAgreementAcceptedAt?: Date | string | null
+  creatorApplicationStatus?: $Enums.CreatorApplicationStatus
+  creatorApplicationSubmittedAt?: Date | string | null
+  creatorApplicationReviewedAt?: Date | string | null
+  creatorApplicationReviewedById?: string | null
+  creatorApplicationReviewNote?: string | null
+  creatorSuspendedUntil?: Date | string | null
+  creatorTerminatedAt?: Date | string | null
+  creatorEmailVerifiedNotifiedAt?: Date | string | null
+  creatorStorageVerifiedNotifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  channel?: Prisma.ChannelCreateNestedOneWithoutOwnerInput
+  likes?: Prisma.VideoLikeCreateNestedManyWithoutUserInput
+  comments?: Prisma.CommentCreateNestedManyWithoutUserInput
+  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutSubscriberInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  moderationStrikes?: Prisma.ModerationStrikeCreateNestedManyWithoutUserInput
+  moderationAppeals?: Prisma.ModerationAppealCreateNestedManyWithoutSubmittedByInput
+  creatorTerminations?: Prisma.CreatorTerminationCreateNestedManyWithoutUserInput
+  storageConnections?: Prisma.StorageConnectionCreateNestedManyWithoutOwnerInput
+  promotionAccessRequests?: Prisma.PromotionAccessRequestCreateNestedManyWithoutApplicantInput
+  reviewedPromotionRequests?: Prisma.PromotionAccessRequestCreateNestedManyWithoutReviewerInput
+  promotionCampaigns?: Prisma.PromotionCampaignCreateNestedManyWithoutOwnerInput
+  promotionReviews?: Prisma.PromotionReviewCreateNestedManyWithoutReviewerInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeCreateNestedManyWithoutUserInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionCreateNestedManyWithoutUserInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeCreateNestedManyWithoutUserInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeCreateNestedManyWithoutUserInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditCreateNestedManyWithoutUserInput
+  aiConversations?: Prisma.AIConversationCreateNestedManyWithoutOwnerInput
+  aiProviderProfiles?: Prisma.AIProviderProfileCreateNestedManyWithoutOwnerInput
+}
+
+export type UserUncheckedCreateWithoutAiChatAttachmentsInput = {
+  id?: string
+  email: string
+  username: string
+  passwordHash?: string | null
+  displayName: string
+  firstName?: string | null
+  lastName?: string | null
+  dateOfBirth?: string | null
+  gender?: string | null
+  country?: string | null
+  emailVerified?: boolean
+  image?: string | null
+  role?: $Enums.UserRole
+  signupType?: $Enums.AccountType
+  creatorAgreementVersion?: string | null
+  creatorAgreementAcceptedAt?: Date | string | null
+  creatorApplicationStatus?: $Enums.CreatorApplicationStatus
+  creatorApplicationSubmittedAt?: Date | string | null
+  creatorApplicationReviewedAt?: Date | string | null
+  creatorApplicationReviewedById?: string | null
+  creatorApplicationReviewNote?: string | null
+  creatorSuspendedUntil?: Date | string | null
+  creatorTerminatedAt?: Date | string | null
+  creatorEmailVerifiedNotifiedAt?: Date | string | null
+  creatorStorageVerifiedNotifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  channel?: Prisma.ChannelUncheckedCreateNestedOneWithoutOwnerInput
+  likes?: Prisma.VideoLikeUncheckedCreateNestedManyWithoutUserInput
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutUserInput
+  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutSubscriberInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  moderationStrikes?: Prisma.ModerationStrikeUncheckedCreateNestedManyWithoutUserInput
+  moderationAppeals?: Prisma.ModerationAppealUncheckedCreateNestedManyWithoutSubmittedByInput
+  creatorTerminations?: Prisma.CreatorTerminationUncheckedCreateNestedManyWithoutUserInput
+  storageConnections?: Prisma.StorageConnectionUncheckedCreateNestedManyWithoutOwnerInput
+  promotionAccessRequests?: Prisma.PromotionAccessRequestUncheckedCreateNestedManyWithoutApplicantInput
+  reviewedPromotionRequests?: Prisma.PromotionAccessRequestUncheckedCreateNestedManyWithoutReviewerInput
+  promotionCampaigns?: Prisma.PromotionCampaignUncheckedCreateNestedManyWithoutOwnerInput
+  promotionReviews?: Prisma.PromotionReviewUncheckedCreateNestedManyWithoutReviewerInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUncheckedCreateNestedManyWithoutUserInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUncheckedCreateNestedManyWithoutUserInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUncheckedCreateNestedManyWithoutUserInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUncheckedCreateNestedManyWithoutUserInput
+  aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutOwnerInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUncheckedCreateNestedManyWithoutOwnerInput
+}
+
+export type UserCreateOrConnectWithoutAiChatAttachmentsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAiChatAttachmentsInput, Prisma.UserUncheckedCreateWithoutAiChatAttachmentsInput>
+}
+
+export type UserUpsertWithoutAiChatAttachmentsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAiChatAttachmentsInput, Prisma.UserUncheckedUpdateWithoutAiChatAttachmentsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAiChatAttachmentsInput, Prisma.UserUncheckedCreateWithoutAiChatAttachmentsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAiChatAttachmentsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAiChatAttachmentsInput, Prisma.UserUncheckedUpdateWithoutAiChatAttachmentsInput>
+}
+
+export type UserUpdateWithoutAiChatAttachmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  signupType?: Prisma.EnumAccountTypeFieldUpdateOperationsInput | $Enums.AccountType
+  creatorAgreementVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorAgreementAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationStatus?: Prisma.EnumCreatorApplicationStatusFieldUpdateOperationsInput | $Enums.CreatorApplicationStatus
+  creatorApplicationSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationReviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorApplicationReviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorSuspendedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorTerminatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorEmailVerifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorStorageVerifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  channel?: Prisma.ChannelUpdateOneWithoutOwnerNestedInput
+  likes?: Prisma.VideoLikeUpdateManyWithoutUserNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutUserNestedInput
+  subscriptions?: Prisma.SubscriptionUpdateManyWithoutSubscriberNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  moderationStrikes?: Prisma.ModerationStrikeUpdateManyWithoutUserNestedInput
+  moderationAppeals?: Prisma.ModerationAppealUpdateManyWithoutSubmittedByNestedInput
+  creatorTerminations?: Prisma.CreatorTerminationUpdateManyWithoutUserNestedInput
+  storageConnections?: Prisma.StorageConnectionUpdateManyWithoutOwnerNestedInput
+  promotionAccessRequests?: Prisma.PromotionAccessRequestUpdateManyWithoutApplicantNestedInput
+  reviewedPromotionRequests?: Prisma.PromotionAccessRequestUpdateManyWithoutReviewerNestedInput
+  promotionCampaigns?: Prisma.PromotionCampaignUpdateManyWithoutOwnerNestedInput
+  promotionReviews?: Prisma.PromotionReviewUpdateManyWithoutReviewerNestedInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUpdateManyWithoutUserNestedInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUpdateManyWithoutUserNestedInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUpdateManyWithoutUserNestedInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUpdateManyWithoutUserNestedInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUpdateManyWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUpdateManyWithoutOwnerNestedInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUpdateManyWithoutOwnerNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAiChatAttachmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  signupType?: Prisma.EnumAccountTypeFieldUpdateOperationsInput | $Enums.AccountType
+  creatorAgreementVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorAgreementAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationStatus?: Prisma.EnumCreatorApplicationStatusFieldUpdateOperationsInput | $Enums.CreatorApplicationStatus
+  creatorApplicationSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationReviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorApplicationReviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorSuspendedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorTerminatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorEmailVerifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorStorageVerifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  channel?: Prisma.ChannelUncheckedUpdateOneWithoutOwnerNestedInput
+  likes?: Prisma.VideoLikeUncheckedUpdateManyWithoutUserNestedInput
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutUserNestedInput
+  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutSubscriberNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  moderationStrikes?: Prisma.ModerationStrikeUncheckedUpdateManyWithoutUserNestedInput
+  moderationAppeals?: Prisma.ModerationAppealUncheckedUpdateManyWithoutSubmittedByNestedInput
+  creatorTerminations?: Prisma.CreatorTerminationUncheckedUpdateManyWithoutUserNestedInput
+  storageConnections?: Prisma.StorageConnectionUncheckedUpdateManyWithoutOwnerNestedInput
+  promotionAccessRequests?: Prisma.PromotionAccessRequestUncheckedUpdateManyWithoutApplicantNestedInput
+  reviewedPromotionRequests?: Prisma.PromotionAccessRequestUncheckedUpdateManyWithoutReviewerNestedInput
+  promotionCampaigns?: Prisma.PromotionCampaignUncheckedUpdateManyWithoutOwnerNestedInput
+  promotionReviews?: Prisma.PromotionReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUncheckedUpdateManyWithoutUserNestedInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUncheckedUpdateManyWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutLikesInput = {
@@ -1922,6 +2880,14 @@ export type UserCreateWithoutLikesInput = {
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestCreateNestedManyWithoutReviewerInput
   promotionCampaigns?: Prisma.PromotionCampaignCreateNestedManyWithoutOwnerInput
   promotionReviews?: Prisma.PromotionReviewCreateNestedManyWithoutReviewerInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeCreateNestedManyWithoutUserInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionCreateNestedManyWithoutUserInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeCreateNestedManyWithoutUserInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeCreateNestedManyWithoutUserInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditCreateNestedManyWithoutUserInput
+  aiConversations?: Prisma.AIConversationCreateNestedManyWithoutOwnerInput
+  aiProviderProfiles?: Prisma.AIProviderProfileCreateNestedManyWithoutOwnerInput
+  aiChatAttachments?: Prisma.AIChatAttachmentCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutLikesInput = {
@@ -1965,6 +2931,14 @@ export type UserUncheckedCreateWithoutLikesInput = {
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestUncheckedCreateNestedManyWithoutReviewerInput
   promotionCampaigns?: Prisma.PromotionCampaignUncheckedCreateNestedManyWithoutOwnerInput
   promotionReviews?: Prisma.PromotionReviewUncheckedCreateNestedManyWithoutReviewerInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUncheckedCreateNestedManyWithoutUserInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUncheckedCreateNestedManyWithoutUserInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUncheckedCreateNestedManyWithoutUserInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUncheckedCreateNestedManyWithoutUserInput
+  aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutOwnerInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUncheckedCreateNestedManyWithoutOwnerInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutLikesInput = {
@@ -2024,6 +2998,14 @@ export type UserUpdateWithoutLikesInput = {
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestUpdateManyWithoutReviewerNestedInput
   promotionCampaigns?: Prisma.PromotionCampaignUpdateManyWithoutOwnerNestedInput
   promotionReviews?: Prisma.PromotionReviewUpdateManyWithoutReviewerNestedInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUpdateManyWithoutUserNestedInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUpdateManyWithoutUserNestedInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUpdateManyWithoutUserNestedInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUpdateManyWithoutUserNestedInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUpdateManyWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUpdateManyWithoutOwnerNestedInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUpdateManyWithoutOwnerNestedInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLikesInput = {
@@ -2067,6 +3049,14 @@ export type UserUncheckedUpdateWithoutLikesInput = {
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestUncheckedUpdateManyWithoutReviewerNestedInput
   promotionCampaigns?: Prisma.PromotionCampaignUncheckedUpdateManyWithoutOwnerNestedInput
   promotionReviews?: Prisma.PromotionReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUncheckedUpdateManyWithoutUserNestedInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUncheckedUpdateManyWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUncheckedUpdateManyWithoutOwnerNestedInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutSubscriptionsInput = {
@@ -2110,6 +3100,14 @@ export type UserCreateWithoutSubscriptionsInput = {
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestCreateNestedManyWithoutReviewerInput
   promotionCampaigns?: Prisma.PromotionCampaignCreateNestedManyWithoutOwnerInput
   promotionReviews?: Prisma.PromotionReviewCreateNestedManyWithoutReviewerInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeCreateNestedManyWithoutUserInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionCreateNestedManyWithoutUserInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeCreateNestedManyWithoutUserInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeCreateNestedManyWithoutUserInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditCreateNestedManyWithoutUserInput
+  aiConversations?: Prisma.AIConversationCreateNestedManyWithoutOwnerInput
+  aiProviderProfiles?: Prisma.AIProviderProfileCreateNestedManyWithoutOwnerInput
+  aiChatAttachments?: Prisma.AIChatAttachmentCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutSubscriptionsInput = {
@@ -2153,6 +3151,14 @@ export type UserUncheckedCreateWithoutSubscriptionsInput = {
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestUncheckedCreateNestedManyWithoutReviewerInput
   promotionCampaigns?: Prisma.PromotionCampaignUncheckedCreateNestedManyWithoutOwnerInput
   promotionReviews?: Prisma.PromotionReviewUncheckedCreateNestedManyWithoutReviewerInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUncheckedCreateNestedManyWithoutUserInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUncheckedCreateNestedManyWithoutUserInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUncheckedCreateNestedManyWithoutUserInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUncheckedCreateNestedManyWithoutUserInput
+  aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutOwnerInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUncheckedCreateNestedManyWithoutOwnerInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutSubscriptionsInput = {
@@ -2212,6 +3218,14 @@ export type UserUpdateWithoutSubscriptionsInput = {
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestUpdateManyWithoutReviewerNestedInput
   promotionCampaigns?: Prisma.PromotionCampaignUpdateManyWithoutOwnerNestedInput
   promotionReviews?: Prisma.PromotionReviewUpdateManyWithoutReviewerNestedInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUpdateManyWithoutUserNestedInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUpdateManyWithoutUserNestedInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUpdateManyWithoutUserNestedInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUpdateManyWithoutUserNestedInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUpdateManyWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUpdateManyWithoutOwnerNestedInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUpdateManyWithoutOwnerNestedInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSubscriptionsInput = {
@@ -2255,6 +3269,14 @@ export type UserUncheckedUpdateWithoutSubscriptionsInput = {
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestUncheckedUpdateManyWithoutReviewerNestedInput
   promotionCampaigns?: Prisma.PromotionCampaignUncheckedUpdateManyWithoutOwnerNestedInput
   promotionReviews?: Prisma.PromotionReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUncheckedUpdateManyWithoutUserNestedInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUncheckedUpdateManyWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUncheckedUpdateManyWithoutOwnerNestedInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutCommentsInput = {
@@ -2298,6 +3320,14 @@ export type UserCreateWithoutCommentsInput = {
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestCreateNestedManyWithoutReviewerInput
   promotionCampaigns?: Prisma.PromotionCampaignCreateNestedManyWithoutOwnerInput
   promotionReviews?: Prisma.PromotionReviewCreateNestedManyWithoutReviewerInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeCreateNestedManyWithoutUserInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionCreateNestedManyWithoutUserInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeCreateNestedManyWithoutUserInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeCreateNestedManyWithoutUserInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditCreateNestedManyWithoutUserInput
+  aiConversations?: Prisma.AIConversationCreateNestedManyWithoutOwnerInput
+  aiProviderProfiles?: Prisma.AIProviderProfileCreateNestedManyWithoutOwnerInput
+  aiChatAttachments?: Prisma.AIChatAttachmentCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutCommentsInput = {
@@ -2341,6 +3371,14 @@ export type UserUncheckedCreateWithoutCommentsInput = {
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestUncheckedCreateNestedManyWithoutReviewerInput
   promotionCampaigns?: Prisma.PromotionCampaignUncheckedCreateNestedManyWithoutOwnerInput
   promotionReviews?: Prisma.PromotionReviewUncheckedCreateNestedManyWithoutReviewerInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUncheckedCreateNestedManyWithoutUserInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUncheckedCreateNestedManyWithoutUserInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUncheckedCreateNestedManyWithoutUserInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUncheckedCreateNestedManyWithoutUserInput
+  aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutOwnerInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUncheckedCreateNestedManyWithoutOwnerInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutCommentsInput = {
@@ -2400,6 +3438,14 @@ export type UserUpdateWithoutCommentsInput = {
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestUpdateManyWithoutReviewerNestedInput
   promotionCampaigns?: Prisma.PromotionCampaignUpdateManyWithoutOwnerNestedInput
   promotionReviews?: Prisma.PromotionReviewUpdateManyWithoutReviewerNestedInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUpdateManyWithoutUserNestedInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUpdateManyWithoutUserNestedInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUpdateManyWithoutUserNestedInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUpdateManyWithoutUserNestedInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUpdateManyWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUpdateManyWithoutOwnerNestedInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUpdateManyWithoutOwnerNestedInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCommentsInput = {
@@ -2443,6 +3489,14 @@ export type UserUncheckedUpdateWithoutCommentsInput = {
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestUncheckedUpdateManyWithoutReviewerNestedInput
   promotionCampaigns?: Prisma.PromotionCampaignUncheckedUpdateManyWithoutOwnerNestedInput
   promotionReviews?: Prisma.PromotionReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUncheckedUpdateManyWithoutUserNestedInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUncheckedUpdateManyWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUncheckedUpdateManyWithoutOwnerNestedInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutModerationStrikesInput = {
@@ -2486,6 +3540,14 @@ export type UserCreateWithoutModerationStrikesInput = {
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestCreateNestedManyWithoutReviewerInput
   promotionCampaigns?: Prisma.PromotionCampaignCreateNestedManyWithoutOwnerInput
   promotionReviews?: Prisma.PromotionReviewCreateNestedManyWithoutReviewerInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeCreateNestedManyWithoutUserInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionCreateNestedManyWithoutUserInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeCreateNestedManyWithoutUserInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeCreateNestedManyWithoutUserInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditCreateNestedManyWithoutUserInput
+  aiConversations?: Prisma.AIConversationCreateNestedManyWithoutOwnerInput
+  aiProviderProfiles?: Prisma.AIProviderProfileCreateNestedManyWithoutOwnerInput
+  aiChatAttachments?: Prisma.AIChatAttachmentCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutModerationStrikesInput = {
@@ -2529,6 +3591,14 @@ export type UserUncheckedCreateWithoutModerationStrikesInput = {
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestUncheckedCreateNestedManyWithoutReviewerInput
   promotionCampaigns?: Prisma.PromotionCampaignUncheckedCreateNestedManyWithoutOwnerInput
   promotionReviews?: Prisma.PromotionReviewUncheckedCreateNestedManyWithoutReviewerInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUncheckedCreateNestedManyWithoutUserInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUncheckedCreateNestedManyWithoutUserInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUncheckedCreateNestedManyWithoutUserInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUncheckedCreateNestedManyWithoutUserInput
+  aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutOwnerInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUncheckedCreateNestedManyWithoutOwnerInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutModerationStrikesInput = {
@@ -2588,6 +3658,14 @@ export type UserUpdateWithoutModerationStrikesInput = {
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestUpdateManyWithoutReviewerNestedInput
   promotionCampaigns?: Prisma.PromotionCampaignUpdateManyWithoutOwnerNestedInput
   promotionReviews?: Prisma.PromotionReviewUpdateManyWithoutReviewerNestedInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUpdateManyWithoutUserNestedInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUpdateManyWithoutUserNestedInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUpdateManyWithoutUserNestedInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUpdateManyWithoutUserNestedInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUpdateManyWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUpdateManyWithoutOwnerNestedInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUpdateManyWithoutOwnerNestedInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutModerationStrikesInput = {
@@ -2631,6 +3709,14 @@ export type UserUncheckedUpdateWithoutModerationStrikesInput = {
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestUncheckedUpdateManyWithoutReviewerNestedInput
   promotionCampaigns?: Prisma.PromotionCampaignUncheckedUpdateManyWithoutOwnerNestedInput
   promotionReviews?: Prisma.PromotionReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUncheckedUpdateManyWithoutUserNestedInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUncheckedUpdateManyWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUncheckedUpdateManyWithoutOwnerNestedInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutModerationAppealsInput = {
@@ -2674,6 +3760,14 @@ export type UserCreateWithoutModerationAppealsInput = {
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestCreateNestedManyWithoutReviewerInput
   promotionCampaigns?: Prisma.PromotionCampaignCreateNestedManyWithoutOwnerInput
   promotionReviews?: Prisma.PromotionReviewCreateNestedManyWithoutReviewerInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeCreateNestedManyWithoutUserInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionCreateNestedManyWithoutUserInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeCreateNestedManyWithoutUserInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeCreateNestedManyWithoutUserInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditCreateNestedManyWithoutUserInput
+  aiConversations?: Prisma.AIConversationCreateNestedManyWithoutOwnerInput
+  aiProviderProfiles?: Prisma.AIProviderProfileCreateNestedManyWithoutOwnerInput
+  aiChatAttachments?: Prisma.AIChatAttachmentCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutModerationAppealsInput = {
@@ -2717,6 +3811,14 @@ export type UserUncheckedCreateWithoutModerationAppealsInput = {
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestUncheckedCreateNestedManyWithoutReviewerInput
   promotionCampaigns?: Prisma.PromotionCampaignUncheckedCreateNestedManyWithoutOwnerInput
   promotionReviews?: Prisma.PromotionReviewUncheckedCreateNestedManyWithoutReviewerInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUncheckedCreateNestedManyWithoutUserInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUncheckedCreateNestedManyWithoutUserInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUncheckedCreateNestedManyWithoutUserInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUncheckedCreateNestedManyWithoutUserInput
+  aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutOwnerInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUncheckedCreateNestedManyWithoutOwnerInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutModerationAppealsInput = {
@@ -2776,6 +3878,14 @@ export type UserUpdateWithoutModerationAppealsInput = {
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestUpdateManyWithoutReviewerNestedInput
   promotionCampaigns?: Prisma.PromotionCampaignUpdateManyWithoutOwnerNestedInput
   promotionReviews?: Prisma.PromotionReviewUpdateManyWithoutReviewerNestedInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUpdateManyWithoutUserNestedInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUpdateManyWithoutUserNestedInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUpdateManyWithoutUserNestedInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUpdateManyWithoutUserNestedInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUpdateManyWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUpdateManyWithoutOwnerNestedInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUpdateManyWithoutOwnerNestedInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutModerationAppealsInput = {
@@ -2819,6 +3929,14 @@ export type UserUncheckedUpdateWithoutModerationAppealsInput = {
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestUncheckedUpdateManyWithoutReviewerNestedInput
   promotionCampaigns?: Prisma.PromotionCampaignUncheckedUpdateManyWithoutOwnerNestedInput
   promotionReviews?: Prisma.PromotionReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUncheckedUpdateManyWithoutUserNestedInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUncheckedUpdateManyWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUncheckedUpdateManyWithoutOwnerNestedInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutCreatorTerminationsInput = {
@@ -2862,6 +3980,14 @@ export type UserCreateWithoutCreatorTerminationsInput = {
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestCreateNestedManyWithoutReviewerInput
   promotionCampaigns?: Prisma.PromotionCampaignCreateNestedManyWithoutOwnerInput
   promotionReviews?: Prisma.PromotionReviewCreateNestedManyWithoutReviewerInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeCreateNestedManyWithoutUserInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionCreateNestedManyWithoutUserInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeCreateNestedManyWithoutUserInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeCreateNestedManyWithoutUserInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditCreateNestedManyWithoutUserInput
+  aiConversations?: Prisma.AIConversationCreateNestedManyWithoutOwnerInput
+  aiProviderProfiles?: Prisma.AIProviderProfileCreateNestedManyWithoutOwnerInput
+  aiChatAttachments?: Prisma.AIChatAttachmentCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutCreatorTerminationsInput = {
@@ -2905,6 +4031,14 @@ export type UserUncheckedCreateWithoutCreatorTerminationsInput = {
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestUncheckedCreateNestedManyWithoutReviewerInput
   promotionCampaigns?: Prisma.PromotionCampaignUncheckedCreateNestedManyWithoutOwnerInput
   promotionReviews?: Prisma.PromotionReviewUncheckedCreateNestedManyWithoutReviewerInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUncheckedCreateNestedManyWithoutUserInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUncheckedCreateNestedManyWithoutUserInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUncheckedCreateNestedManyWithoutUserInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUncheckedCreateNestedManyWithoutUserInput
+  aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutOwnerInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUncheckedCreateNestedManyWithoutOwnerInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutCreatorTerminationsInput = {
@@ -2964,6 +4098,14 @@ export type UserUpdateWithoutCreatorTerminationsInput = {
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestUpdateManyWithoutReviewerNestedInput
   promotionCampaigns?: Prisma.PromotionCampaignUpdateManyWithoutOwnerNestedInput
   promotionReviews?: Prisma.PromotionReviewUpdateManyWithoutReviewerNestedInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUpdateManyWithoutUserNestedInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUpdateManyWithoutUserNestedInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUpdateManyWithoutUserNestedInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUpdateManyWithoutUserNestedInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUpdateManyWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUpdateManyWithoutOwnerNestedInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUpdateManyWithoutOwnerNestedInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatorTerminationsInput = {
@@ -3007,6 +4149,14 @@ export type UserUncheckedUpdateWithoutCreatorTerminationsInput = {
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestUncheckedUpdateManyWithoutReviewerNestedInput
   promotionCampaigns?: Prisma.PromotionCampaignUncheckedUpdateManyWithoutOwnerNestedInput
   promotionReviews?: Prisma.PromotionReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUncheckedUpdateManyWithoutUserNestedInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUncheckedUpdateManyWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUncheckedUpdateManyWithoutOwnerNestedInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutPromotionAccessRequestsInput = {
@@ -3050,6 +4200,14 @@ export type UserCreateWithoutPromotionAccessRequestsInput = {
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestCreateNestedManyWithoutReviewerInput
   promotionCampaigns?: Prisma.PromotionCampaignCreateNestedManyWithoutOwnerInput
   promotionReviews?: Prisma.PromotionReviewCreateNestedManyWithoutReviewerInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeCreateNestedManyWithoutUserInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionCreateNestedManyWithoutUserInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeCreateNestedManyWithoutUserInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeCreateNestedManyWithoutUserInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditCreateNestedManyWithoutUserInput
+  aiConversations?: Prisma.AIConversationCreateNestedManyWithoutOwnerInput
+  aiProviderProfiles?: Prisma.AIProviderProfileCreateNestedManyWithoutOwnerInput
+  aiChatAttachments?: Prisma.AIChatAttachmentCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutPromotionAccessRequestsInput = {
@@ -3093,6 +4251,14 @@ export type UserUncheckedCreateWithoutPromotionAccessRequestsInput = {
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestUncheckedCreateNestedManyWithoutReviewerInput
   promotionCampaigns?: Prisma.PromotionCampaignUncheckedCreateNestedManyWithoutOwnerInput
   promotionReviews?: Prisma.PromotionReviewUncheckedCreateNestedManyWithoutReviewerInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUncheckedCreateNestedManyWithoutUserInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUncheckedCreateNestedManyWithoutUserInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUncheckedCreateNestedManyWithoutUserInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUncheckedCreateNestedManyWithoutUserInput
+  aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutOwnerInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUncheckedCreateNestedManyWithoutOwnerInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutPromotionAccessRequestsInput = {
@@ -3141,6 +4307,14 @@ export type UserCreateWithoutReviewedPromotionRequestsInput = {
   promotionAccessRequests?: Prisma.PromotionAccessRequestCreateNestedManyWithoutApplicantInput
   promotionCampaigns?: Prisma.PromotionCampaignCreateNestedManyWithoutOwnerInput
   promotionReviews?: Prisma.PromotionReviewCreateNestedManyWithoutReviewerInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeCreateNestedManyWithoutUserInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionCreateNestedManyWithoutUserInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeCreateNestedManyWithoutUserInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeCreateNestedManyWithoutUserInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditCreateNestedManyWithoutUserInput
+  aiConversations?: Prisma.AIConversationCreateNestedManyWithoutOwnerInput
+  aiProviderProfiles?: Prisma.AIProviderProfileCreateNestedManyWithoutOwnerInput
+  aiChatAttachments?: Prisma.AIChatAttachmentCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutReviewedPromotionRequestsInput = {
@@ -3184,6 +4358,14 @@ export type UserUncheckedCreateWithoutReviewedPromotionRequestsInput = {
   promotionAccessRequests?: Prisma.PromotionAccessRequestUncheckedCreateNestedManyWithoutApplicantInput
   promotionCampaigns?: Prisma.PromotionCampaignUncheckedCreateNestedManyWithoutOwnerInput
   promotionReviews?: Prisma.PromotionReviewUncheckedCreateNestedManyWithoutReviewerInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUncheckedCreateNestedManyWithoutUserInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUncheckedCreateNestedManyWithoutUserInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUncheckedCreateNestedManyWithoutUserInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUncheckedCreateNestedManyWithoutUserInput
+  aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutOwnerInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUncheckedCreateNestedManyWithoutOwnerInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutReviewedPromotionRequestsInput = {
@@ -3243,6 +4425,14 @@ export type UserUpdateWithoutPromotionAccessRequestsInput = {
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestUpdateManyWithoutReviewerNestedInput
   promotionCampaigns?: Prisma.PromotionCampaignUpdateManyWithoutOwnerNestedInput
   promotionReviews?: Prisma.PromotionReviewUpdateManyWithoutReviewerNestedInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUpdateManyWithoutUserNestedInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUpdateManyWithoutUserNestedInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUpdateManyWithoutUserNestedInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUpdateManyWithoutUserNestedInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUpdateManyWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUpdateManyWithoutOwnerNestedInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUpdateManyWithoutOwnerNestedInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPromotionAccessRequestsInput = {
@@ -3286,6 +4476,14 @@ export type UserUncheckedUpdateWithoutPromotionAccessRequestsInput = {
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestUncheckedUpdateManyWithoutReviewerNestedInput
   promotionCampaigns?: Prisma.PromotionCampaignUncheckedUpdateManyWithoutOwnerNestedInput
   promotionReviews?: Prisma.PromotionReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUncheckedUpdateManyWithoutUserNestedInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUncheckedUpdateManyWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUncheckedUpdateManyWithoutOwnerNestedInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUpsertWithoutReviewedPromotionRequestsInput = {
@@ -3340,6 +4538,14 @@ export type UserUpdateWithoutReviewedPromotionRequestsInput = {
   promotionAccessRequests?: Prisma.PromotionAccessRequestUpdateManyWithoutApplicantNestedInput
   promotionCampaigns?: Prisma.PromotionCampaignUpdateManyWithoutOwnerNestedInput
   promotionReviews?: Prisma.PromotionReviewUpdateManyWithoutReviewerNestedInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUpdateManyWithoutUserNestedInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUpdateManyWithoutUserNestedInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUpdateManyWithoutUserNestedInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUpdateManyWithoutUserNestedInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUpdateManyWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUpdateManyWithoutOwnerNestedInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUpdateManyWithoutOwnerNestedInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewedPromotionRequestsInput = {
@@ -3383,6 +4589,14 @@ export type UserUncheckedUpdateWithoutReviewedPromotionRequestsInput = {
   promotionAccessRequests?: Prisma.PromotionAccessRequestUncheckedUpdateManyWithoutApplicantNestedInput
   promotionCampaigns?: Prisma.PromotionCampaignUncheckedUpdateManyWithoutOwnerNestedInput
   promotionReviews?: Prisma.PromotionReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUncheckedUpdateManyWithoutUserNestedInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUncheckedUpdateManyWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUncheckedUpdateManyWithoutOwnerNestedInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutPromotionCampaignsInput = {
@@ -3426,6 +4640,14 @@ export type UserCreateWithoutPromotionCampaignsInput = {
   promotionAccessRequests?: Prisma.PromotionAccessRequestCreateNestedManyWithoutApplicantInput
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestCreateNestedManyWithoutReviewerInput
   promotionReviews?: Prisma.PromotionReviewCreateNestedManyWithoutReviewerInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeCreateNestedManyWithoutUserInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionCreateNestedManyWithoutUserInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeCreateNestedManyWithoutUserInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeCreateNestedManyWithoutUserInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditCreateNestedManyWithoutUserInput
+  aiConversations?: Prisma.AIConversationCreateNestedManyWithoutOwnerInput
+  aiProviderProfiles?: Prisma.AIProviderProfileCreateNestedManyWithoutOwnerInput
+  aiChatAttachments?: Prisma.AIChatAttachmentCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutPromotionCampaignsInput = {
@@ -3469,6 +4691,14 @@ export type UserUncheckedCreateWithoutPromotionCampaignsInput = {
   promotionAccessRequests?: Prisma.PromotionAccessRequestUncheckedCreateNestedManyWithoutApplicantInput
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestUncheckedCreateNestedManyWithoutReviewerInput
   promotionReviews?: Prisma.PromotionReviewUncheckedCreateNestedManyWithoutReviewerInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUncheckedCreateNestedManyWithoutUserInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUncheckedCreateNestedManyWithoutUserInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUncheckedCreateNestedManyWithoutUserInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUncheckedCreateNestedManyWithoutUserInput
+  aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutOwnerInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUncheckedCreateNestedManyWithoutOwnerInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutPromotionCampaignsInput = {
@@ -3528,6 +4758,14 @@ export type UserUpdateWithoutPromotionCampaignsInput = {
   promotionAccessRequests?: Prisma.PromotionAccessRequestUpdateManyWithoutApplicantNestedInput
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestUpdateManyWithoutReviewerNestedInput
   promotionReviews?: Prisma.PromotionReviewUpdateManyWithoutReviewerNestedInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUpdateManyWithoutUserNestedInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUpdateManyWithoutUserNestedInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUpdateManyWithoutUserNestedInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUpdateManyWithoutUserNestedInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUpdateManyWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUpdateManyWithoutOwnerNestedInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUpdateManyWithoutOwnerNestedInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPromotionCampaignsInput = {
@@ -3571,6 +4809,14 @@ export type UserUncheckedUpdateWithoutPromotionCampaignsInput = {
   promotionAccessRequests?: Prisma.PromotionAccessRequestUncheckedUpdateManyWithoutApplicantNestedInput
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestUncheckedUpdateManyWithoutReviewerNestedInput
   promotionReviews?: Prisma.PromotionReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUncheckedUpdateManyWithoutUserNestedInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUncheckedUpdateManyWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUncheckedUpdateManyWithoutOwnerNestedInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutPromotionReviewsInput = {
@@ -3614,6 +4860,14 @@ export type UserCreateWithoutPromotionReviewsInput = {
   promotionAccessRequests?: Prisma.PromotionAccessRequestCreateNestedManyWithoutApplicantInput
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestCreateNestedManyWithoutReviewerInput
   promotionCampaigns?: Prisma.PromotionCampaignCreateNestedManyWithoutOwnerInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeCreateNestedManyWithoutUserInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionCreateNestedManyWithoutUserInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeCreateNestedManyWithoutUserInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeCreateNestedManyWithoutUserInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditCreateNestedManyWithoutUserInput
+  aiConversations?: Prisma.AIConversationCreateNestedManyWithoutOwnerInput
+  aiProviderProfiles?: Prisma.AIProviderProfileCreateNestedManyWithoutOwnerInput
+  aiChatAttachments?: Prisma.AIChatAttachmentCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutPromotionReviewsInput = {
@@ -3657,6 +4911,14 @@ export type UserUncheckedCreateWithoutPromotionReviewsInput = {
   promotionAccessRequests?: Prisma.PromotionAccessRequestUncheckedCreateNestedManyWithoutApplicantInput
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestUncheckedCreateNestedManyWithoutReviewerInput
   promotionCampaigns?: Prisma.PromotionCampaignUncheckedCreateNestedManyWithoutOwnerInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUncheckedCreateNestedManyWithoutUserInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUncheckedCreateNestedManyWithoutUserInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUncheckedCreateNestedManyWithoutUserInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUncheckedCreateNestedManyWithoutUserInput
+  aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutOwnerInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUncheckedCreateNestedManyWithoutOwnerInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutPromotionReviewsInput = {
@@ -3716,6 +4978,14 @@ export type UserUpdateWithoutPromotionReviewsInput = {
   promotionAccessRequests?: Prisma.PromotionAccessRequestUpdateManyWithoutApplicantNestedInput
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestUpdateManyWithoutReviewerNestedInput
   promotionCampaigns?: Prisma.PromotionCampaignUpdateManyWithoutOwnerNestedInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUpdateManyWithoutUserNestedInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUpdateManyWithoutUserNestedInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUpdateManyWithoutUserNestedInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUpdateManyWithoutUserNestedInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUpdateManyWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUpdateManyWithoutOwnerNestedInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUpdateManyWithoutOwnerNestedInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPromotionReviewsInput = {
@@ -3759,6 +5029,1114 @@ export type UserUncheckedUpdateWithoutPromotionReviewsInput = {
   promotionAccessRequests?: Prisma.PromotionAccessRequestUncheckedUpdateManyWithoutApplicantNestedInput
   reviewedPromotionRequests?: Prisma.PromotionAccessRequestUncheckedUpdateManyWithoutReviewerNestedInput
   promotionCampaigns?: Prisma.PromotionCampaignUncheckedUpdateManyWithoutOwnerNestedInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUncheckedUpdateManyWithoutUserNestedInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUncheckedUpdateManyWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUncheckedUpdateManyWithoutOwnerNestedInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedUpdateManyWithoutOwnerNestedInput
+}
+
+export type UserCreateWithoutIdentityRecoveryCodesInput = {
+  id?: string
+  email: string
+  username: string
+  passwordHash?: string | null
+  displayName: string
+  firstName?: string | null
+  lastName?: string | null
+  dateOfBirth?: string | null
+  gender?: string | null
+  country?: string | null
+  emailVerified?: boolean
+  image?: string | null
+  role?: $Enums.UserRole
+  signupType?: $Enums.AccountType
+  creatorAgreementVersion?: string | null
+  creatorAgreementAcceptedAt?: Date | string | null
+  creatorApplicationStatus?: $Enums.CreatorApplicationStatus
+  creatorApplicationSubmittedAt?: Date | string | null
+  creatorApplicationReviewedAt?: Date | string | null
+  creatorApplicationReviewedById?: string | null
+  creatorApplicationReviewNote?: string | null
+  creatorSuspendedUntil?: Date | string | null
+  creatorTerminatedAt?: Date | string | null
+  creatorEmailVerifiedNotifiedAt?: Date | string | null
+  creatorStorageVerifiedNotifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  channel?: Prisma.ChannelCreateNestedOneWithoutOwnerInput
+  likes?: Prisma.VideoLikeCreateNestedManyWithoutUserInput
+  comments?: Prisma.CommentCreateNestedManyWithoutUserInput
+  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutSubscriberInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  moderationStrikes?: Prisma.ModerationStrikeCreateNestedManyWithoutUserInput
+  moderationAppeals?: Prisma.ModerationAppealCreateNestedManyWithoutSubmittedByInput
+  creatorTerminations?: Prisma.CreatorTerminationCreateNestedManyWithoutUserInput
+  storageConnections?: Prisma.StorageConnectionCreateNestedManyWithoutOwnerInput
+  promotionAccessRequests?: Prisma.PromotionAccessRequestCreateNestedManyWithoutApplicantInput
+  reviewedPromotionRequests?: Prisma.PromotionAccessRequestCreateNestedManyWithoutReviewerInput
+  promotionCampaigns?: Prisma.PromotionCampaignCreateNestedManyWithoutOwnerInput
+  promotionReviews?: Prisma.PromotionReviewCreateNestedManyWithoutReviewerInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionCreateNestedManyWithoutUserInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeCreateNestedManyWithoutUserInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeCreateNestedManyWithoutUserInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditCreateNestedManyWithoutUserInput
+  aiConversations?: Prisma.AIConversationCreateNestedManyWithoutOwnerInput
+  aiProviderProfiles?: Prisma.AIProviderProfileCreateNestedManyWithoutOwnerInput
+  aiChatAttachments?: Prisma.AIChatAttachmentCreateNestedManyWithoutOwnerInput
+}
+
+export type UserUncheckedCreateWithoutIdentityRecoveryCodesInput = {
+  id?: string
+  email: string
+  username: string
+  passwordHash?: string | null
+  displayName: string
+  firstName?: string | null
+  lastName?: string | null
+  dateOfBirth?: string | null
+  gender?: string | null
+  country?: string | null
+  emailVerified?: boolean
+  image?: string | null
+  role?: $Enums.UserRole
+  signupType?: $Enums.AccountType
+  creatorAgreementVersion?: string | null
+  creatorAgreementAcceptedAt?: Date | string | null
+  creatorApplicationStatus?: $Enums.CreatorApplicationStatus
+  creatorApplicationSubmittedAt?: Date | string | null
+  creatorApplicationReviewedAt?: Date | string | null
+  creatorApplicationReviewedById?: string | null
+  creatorApplicationReviewNote?: string | null
+  creatorSuspendedUntil?: Date | string | null
+  creatorTerminatedAt?: Date | string | null
+  creatorEmailVerifiedNotifiedAt?: Date | string | null
+  creatorStorageVerifiedNotifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  channel?: Prisma.ChannelUncheckedCreateNestedOneWithoutOwnerInput
+  likes?: Prisma.VideoLikeUncheckedCreateNestedManyWithoutUserInput
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutUserInput
+  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutSubscriberInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  moderationStrikes?: Prisma.ModerationStrikeUncheckedCreateNestedManyWithoutUserInput
+  moderationAppeals?: Prisma.ModerationAppealUncheckedCreateNestedManyWithoutSubmittedByInput
+  creatorTerminations?: Prisma.CreatorTerminationUncheckedCreateNestedManyWithoutUserInput
+  storageConnections?: Prisma.StorageConnectionUncheckedCreateNestedManyWithoutOwnerInput
+  promotionAccessRequests?: Prisma.PromotionAccessRequestUncheckedCreateNestedManyWithoutApplicantInput
+  reviewedPromotionRequests?: Prisma.PromotionAccessRequestUncheckedCreateNestedManyWithoutReviewerInput
+  promotionCampaigns?: Prisma.PromotionCampaignUncheckedCreateNestedManyWithoutOwnerInput
+  promotionReviews?: Prisma.PromotionReviewUncheckedCreateNestedManyWithoutReviewerInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUncheckedCreateNestedManyWithoutUserInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUncheckedCreateNestedManyWithoutUserInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUncheckedCreateNestedManyWithoutUserInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUncheckedCreateNestedManyWithoutUserInput
+  aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutOwnerInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUncheckedCreateNestedManyWithoutOwnerInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedCreateNestedManyWithoutOwnerInput
+}
+
+export type UserCreateOrConnectWithoutIdentityRecoveryCodesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutIdentityRecoveryCodesInput, Prisma.UserUncheckedCreateWithoutIdentityRecoveryCodesInput>
+}
+
+export type UserUpsertWithoutIdentityRecoveryCodesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutIdentityRecoveryCodesInput, Prisma.UserUncheckedUpdateWithoutIdentityRecoveryCodesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutIdentityRecoveryCodesInput, Prisma.UserUncheckedCreateWithoutIdentityRecoveryCodesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutIdentityRecoveryCodesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutIdentityRecoveryCodesInput, Prisma.UserUncheckedUpdateWithoutIdentityRecoveryCodesInput>
+}
+
+export type UserUpdateWithoutIdentityRecoveryCodesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  signupType?: Prisma.EnumAccountTypeFieldUpdateOperationsInput | $Enums.AccountType
+  creatorAgreementVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorAgreementAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationStatus?: Prisma.EnumCreatorApplicationStatusFieldUpdateOperationsInput | $Enums.CreatorApplicationStatus
+  creatorApplicationSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationReviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorApplicationReviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorSuspendedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorTerminatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorEmailVerifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorStorageVerifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  channel?: Prisma.ChannelUpdateOneWithoutOwnerNestedInput
+  likes?: Prisma.VideoLikeUpdateManyWithoutUserNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutUserNestedInput
+  subscriptions?: Prisma.SubscriptionUpdateManyWithoutSubscriberNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  moderationStrikes?: Prisma.ModerationStrikeUpdateManyWithoutUserNestedInput
+  moderationAppeals?: Prisma.ModerationAppealUpdateManyWithoutSubmittedByNestedInput
+  creatorTerminations?: Prisma.CreatorTerminationUpdateManyWithoutUserNestedInput
+  storageConnections?: Prisma.StorageConnectionUpdateManyWithoutOwnerNestedInput
+  promotionAccessRequests?: Prisma.PromotionAccessRequestUpdateManyWithoutApplicantNestedInput
+  reviewedPromotionRequests?: Prisma.PromotionAccessRequestUpdateManyWithoutReviewerNestedInput
+  promotionCampaigns?: Prisma.PromotionCampaignUpdateManyWithoutOwnerNestedInput
+  promotionReviews?: Prisma.PromotionReviewUpdateManyWithoutReviewerNestedInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUpdateManyWithoutUserNestedInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUpdateManyWithoutUserNestedInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUpdateManyWithoutUserNestedInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUpdateManyWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUpdateManyWithoutOwnerNestedInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUpdateManyWithoutOwnerNestedInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUpdateManyWithoutOwnerNestedInput
+}
+
+export type UserUncheckedUpdateWithoutIdentityRecoveryCodesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  signupType?: Prisma.EnumAccountTypeFieldUpdateOperationsInput | $Enums.AccountType
+  creatorAgreementVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorAgreementAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationStatus?: Prisma.EnumCreatorApplicationStatusFieldUpdateOperationsInput | $Enums.CreatorApplicationStatus
+  creatorApplicationSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationReviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorApplicationReviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorSuspendedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorTerminatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorEmailVerifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorStorageVerifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  channel?: Prisma.ChannelUncheckedUpdateOneWithoutOwnerNestedInput
+  likes?: Prisma.VideoLikeUncheckedUpdateManyWithoutUserNestedInput
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutUserNestedInput
+  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutSubscriberNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  moderationStrikes?: Prisma.ModerationStrikeUncheckedUpdateManyWithoutUserNestedInput
+  moderationAppeals?: Prisma.ModerationAppealUncheckedUpdateManyWithoutSubmittedByNestedInput
+  creatorTerminations?: Prisma.CreatorTerminationUncheckedUpdateManyWithoutUserNestedInput
+  storageConnections?: Prisma.StorageConnectionUncheckedUpdateManyWithoutOwnerNestedInput
+  promotionAccessRequests?: Prisma.PromotionAccessRequestUncheckedUpdateManyWithoutApplicantNestedInput
+  reviewedPromotionRequests?: Prisma.PromotionAccessRequestUncheckedUpdateManyWithoutReviewerNestedInput
+  promotionCampaigns?: Prisma.PromotionCampaignUncheckedUpdateManyWithoutOwnerNestedInput
+  promotionReviews?: Prisma.PromotionReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUncheckedUpdateManyWithoutUserNestedInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUncheckedUpdateManyWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUncheckedUpdateManyWithoutOwnerNestedInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedUpdateManyWithoutOwnerNestedInput
+}
+
+export type UserCreateWithoutIdentityRecoverySessionsInput = {
+  id?: string
+  email: string
+  username: string
+  passwordHash?: string | null
+  displayName: string
+  firstName?: string | null
+  lastName?: string | null
+  dateOfBirth?: string | null
+  gender?: string | null
+  country?: string | null
+  emailVerified?: boolean
+  image?: string | null
+  role?: $Enums.UserRole
+  signupType?: $Enums.AccountType
+  creatorAgreementVersion?: string | null
+  creatorAgreementAcceptedAt?: Date | string | null
+  creatorApplicationStatus?: $Enums.CreatorApplicationStatus
+  creatorApplicationSubmittedAt?: Date | string | null
+  creatorApplicationReviewedAt?: Date | string | null
+  creatorApplicationReviewedById?: string | null
+  creatorApplicationReviewNote?: string | null
+  creatorSuspendedUntil?: Date | string | null
+  creatorTerminatedAt?: Date | string | null
+  creatorEmailVerifiedNotifiedAt?: Date | string | null
+  creatorStorageVerifiedNotifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  channel?: Prisma.ChannelCreateNestedOneWithoutOwnerInput
+  likes?: Prisma.VideoLikeCreateNestedManyWithoutUserInput
+  comments?: Prisma.CommentCreateNestedManyWithoutUserInput
+  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutSubscriberInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  moderationStrikes?: Prisma.ModerationStrikeCreateNestedManyWithoutUserInput
+  moderationAppeals?: Prisma.ModerationAppealCreateNestedManyWithoutSubmittedByInput
+  creatorTerminations?: Prisma.CreatorTerminationCreateNestedManyWithoutUserInput
+  storageConnections?: Prisma.StorageConnectionCreateNestedManyWithoutOwnerInput
+  promotionAccessRequests?: Prisma.PromotionAccessRequestCreateNestedManyWithoutApplicantInput
+  reviewedPromotionRequests?: Prisma.PromotionAccessRequestCreateNestedManyWithoutReviewerInput
+  promotionCampaigns?: Prisma.PromotionCampaignCreateNestedManyWithoutOwnerInput
+  promotionReviews?: Prisma.PromotionReviewCreateNestedManyWithoutReviewerInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeCreateNestedManyWithoutUserInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeCreateNestedManyWithoutUserInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeCreateNestedManyWithoutUserInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditCreateNestedManyWithoutUserInput
+  aiConversations?: Prisma.AIConversationCreateNestedManyWithoutOwnerInput
+  aiProviderProfiles?: Prisma.AIProviderProfileCreateNestedManyWithoutOwnerInput
+  aiChatAttachments?: Prisma.AIChatAttachmentCreateNestedManyWithoutOwnerInput
+}
+
+export type UserUncheckedCreateWithoutIdentityRecoverySessionsInput = {
+  id?: string
+  email: string
+  username: string
+  passwordHash?: string | null
+  displayName: string
+  firstName?: string | null
+  lastName?: string | null
+  dateOfBirth?: string | null
+  gender?: string | null
+  country?: string | null
+  emailVerified?: boolean
+  image?: string | null
+  role?: $Enums.UserRole
+  signupType?: $Enums.AccountType
+  creatorAgreementVersion?: string | null
+  creatorAgreementAcceptedAt?: Date | string | null
+  creatorApplicationStatus?: $Enums.CreatorApplicationStatus
+  creatorApplicationSubmittedAt?: Date | string | null
+  creatorApplicationReviewedAt?: Date | string | null
+  creatorApplicationReviewedById?: string | null
+  creatorApplicationReviewNote?: string | null
+  creatorSuspendedUntil?: Date | string | null
+  creatorTerminatedAt?: Date | string | null
+  creatorEmailVerifiedNotifiedAt?: Date | string | null
+  creatorStorageVerifiedNotifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  channel?: Prisma.ChannelUncheckedCreateNestedOneWithoutOwnerInput
+  likes?: Prisma.VideoLikeUncheckedCreateNestedManyWithoutUserInput
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutUserInput
+  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutSubscriberInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  moderationStrikes?: Prisma.ModerationStrikeUncheckedCreateNestedManyWithoutUserInput
+  moderationAppeals?: Prisma.ModerationAppealUncheckedCreateNestedManyWithoutSubmittedByInput
+  creatorTerminations?: Prisma.CreatorTerminationUncheckedCreateNestedManyWithoutUserInput
+  storageConnections?: Prisma.StorageConnectionUncheckedCreateNestedManyWithoutOwnerInput
+  promotionAccessRequests?: Prisma.PromotionAccessRequestUncheckedCreateNestedManyWithoutApplicantInput
+  reviewedPromotionRequests?: Prisma.PromotionAccessRequestUncheckedCreateNestedManyWithoutReviewerInput
+  promotionCampaigns?: Prisma.PromotionCampaignUncheckedCreateNestedManyWithoutOwnerInput
+  promotionReviews?: Prisma.PromotionReviewUncheckedCreateNestedManyWithoutReviewerInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUncheckedCreateNestedManyWithoutUserInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUncheckedCreateNestedManyWithoutUserInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUncheckedCreateNestedManyWithoutUserInput
+  aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutOwnerInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUncheckedCreateNestedManyWithoutOwnerInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedCreateNestedManyWithoutOwnerInput
+}
+
+export type UserCreateOrConnectWithoutIdentityRecoverySessionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutIdentityRecoverySessionsInput, Prisma.UserUncheckedCreateWithoutIdentityRecoverySessionsInput>
+}
+
+export type UserUpsertWithoutIdentityRecoverySessionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutIdentityRecoverySessionsInput, Prisma.UserUncheckedUpdateWithoutIdentityRecoverySessionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutIdentityRecoverySessionsInput, Prisma.UserUncheckedCreateWithoutIdentityRecoverySessionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutIdentityRecoverySessionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutIdentityRecoverySessionsInput, Prisma.UserUncheckedUpdateWithoutIdentityRecoverySessionsInput>
+}
+
+export type UserUpdateWithoutIdentityRecoverySessionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  signupType?: Prisma.EnumAccountTypeFieldUpdateOperationsInput | $Enums.AccountType
+  creatorAgreementVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorAgreementAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationStatus?: Prisma.EnumCreatorApplicationStatusFieldUpdateOperationsInput | $Enums.CreatorApplicationStatus
+  creatorApplicationSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationReviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorApplicationReviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorSuspendedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorTerminatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorEmailVerifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorStorageVerifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  channel?: Prisma.ChannelUpdateOneWithoutOwnerNestedInput
+  likes?: Prisma.VideoLikeUpdateManyWithoutUserNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutUserNestedInput
+  subscriptions?: Prisma.SubscriptionUpdateManyWithoutSubscriberNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  moderationStrikes?: Prisma.ModerationStrikeUpdateManyWithoutUserNestedInput
+  moderationAppeals?: Prisma.ModerationAppealUpdateManyWithoutSubmittedByNestedInput
+  creatorTerminations?: Prisma.CreatorTerminationUpdateManyWithoutUserNestedInput
+  storageConnections?: Prisma.StorageConnectionUpdateManyWithoutOwnerNestedInput
+  promotionAccessRequests?: Prisma.PromotionAccessRequestUpdateManyWithoutApplicantNestedInput
+  reviewedPromotionRequests?: Prisma.PromotionAccessRequestUpdateManyWithoutReviewerNestedInput
+  promotionCampaigns?: Prisma.PromotionCampaignUpdateManyWithoutOwnerNestedInput
+  promotionReviews?: Prisma.PromotionReviewUpdateManyWithoutReviewerNestedInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUpdateManyWithoutUserNestedInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUpdateManyWithoutUserNestedInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUpdateManyWithoutUserNestedInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUpdateManyWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUpdateManyWithoutOwnerNestedInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUpdateManyWithoutOwnerNestedInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUpdateManyWithoutOwnerNestedInput
+}
+
+export type UserUncheckedUpdateWithoutIdentityRecoverySessionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  signupType?: Prisma.EnumAccountTypeFieldUpdateOperationsInput | $Enums.AccountType
+  creatorAgreementVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorAgreementAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationStatus?: Prisma.EnumCreatorApplicationStatusFieldUpdateOperationsInput | $Enums.CreatorApplicationStatus
+  creatorApplicationSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationReviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorApplicationReviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorSuspendedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorTerminatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorEmailVerifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorStorageVerifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  channel?: Prisma.ChannelUncheckedUpdateOneWithoutOwnerNestedInput
+  likes?: Prisma.VideoLikeUncheckedUpdateManyWithoutUserNestedInput
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutUserNestedInput
+  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutSubscriberNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  moderationStrikes?: Prisma.ModerationStrikeUncheckedUpdateManyWithoutUserNestedInput
+  moderationAppeals?: Prisma.ModerationAppealUncheckedUpdateManyWithoutSubmittedByNestedInput
+  creatorTerminations?: Prisma.CreatorTerminationUncheckedUpdateManyWithoutUserNestedInput
+  storageConnections?: Prisma.StorageConnectionUncheckedUpdateManyWithoutOwnerNestedInput
+  promotionAccessRequests?: Prisma.PromotionAccessRequestUncheckedUpdateManyWithoutApplicantNestedInput
+  reviewedPromotionRequests?: Prisma.PromotionAccessRequestUncheckedUpdateManyWithoutReviewerNestedInput
+  promotionCampaigns?: Prisma.PromotionCampaignUncheckedUpdateManyWithoutOwnerNestedInput
+  promotionReviews?: Prisma.PromotionReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUncheckedUpdateManyWithoutUserNestedInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUncheckedUpdateManyWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUncheckedUpdateManyWithoutOwnerNestedInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedUpdateManyWithoutOwnerNestedInput
+}
+
+export type UserCreateWithoutIdentityRecoveryChallengesInput = {
+  id?: string
+  email: string
+  username: string
+  passwordHash?: string | null
+  displayName: string
+  firstName?: string | null
+  lastName?: string | null
+  dateOfBirth?: string | null
+  gender?: string | null
+  country?: string | null
+  emailVerified?: boolean
+  image?: string | null
+  role?: $Enums.UserRole
+  signupType?: $Enums.AccountType
+  creatorAgreementVersion?: string | null
+  creatorAgreementAcceptedAt?: Date | string | null
+  creatorApplicationStatus?: $Enums.CreatorApplicationStatus
+  creatorApplicationSubmittedAt?: Date | string | null
+  creatorApplicationReviewedAt?: Date | string | null
+  creatorApplicationReviewedById?: string | null
+  creatorApplicationReviewNote?: string | null
+  creatorSuspendedUntil?: Date | string | null
+  creatorTerminatedAt?: Date | string | null
+  creatorEmailVerifiedNotifiedAt?: Date | string | null
+  creatorStorageVerifiedNotifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  channel?: Prisma.ChannelCreateNestedOneWithoutOwnerInput
+  likes?: Prisma.VideoLikeCreateNestedManyWithoutUserInput
+  comments?: Prisma.CommentCreateNestedManyWithoutUserInput
+  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutSubscriberInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  moderationStrikes?: Prisma.ModerationStrikeCreateNestedManyWithoutUserInput
+  moderationAppeals?: Prisma.ModerationAppealCreateNestedManyWithoutSubmittedByInput
+  creatorTerminations?: Prisma.CreatorTerminationCreateNestedManyWithoutUserInput
+  storageConnections?: Prisma.StorageConnectionCreateNestedManyWithoutOwnerInput
+  promotionAccessRequests?: Prisma.PromotionAccessRequestCreateNestedManyWithoutApplicantInput
+  reviewedPromotionRequests?: Prisma.PromotionAccessRequestCreateNestedManyWithoutReviewerInput
+  promotionCampaigns?: Prisma.PromotionCampaignCreateNestedManyWithoutOwnerInput
+  promotionReviews?: Prisma.PromotionReviewCreateNestedManyWithoutReviewerInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeCreateNestedManyWithoutUserInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionCreateNestedManyWithoutUserInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeCreateNestedManyWithoutUserInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditCreateNestedManyWithoutUserInput
+  aiConversations?: Prisma.AIConversationCreateNestedManyWithoutOwnerInput
+  aiProviderProfiles?: Prisma.AIProviderProfileCreateNestedManyWithoutOwnerInput
+  aiChatAttachments?: Prisma.AIChatAttachmentCreateNestedManyWithoutOwnerInput
+}
+
+export type UserUncheckedCreateWithoutIdentityRecoveryChallengesInput = {
+  id?: string
+  email: string
+  username: string
+  passwordHash?: string | null
+  displayName: string
+  firstName?: string | null
+  lastName?: string | null
+  dateOfBirth?: string | null
+  gender?: string | null
+  country?: string | null
+  emailVerified?: boolean
+  image?: string | null
+  role?: $Enums.UserRole
+  signupType?: $Enums.AccountType
+  creatorAgreementVersion?: string | null
+  creatorAgreementAcceptedAt?: Date | string | null
+  creatorApplicationStatus?: $Enums.CreatorApplicationStatus
+  creatorApplicationSubmittedAt?: Date | string | null
+  creatorApplicationReviewedAt?: Date | string | null
+  creatorApplicationReviewedById?: string | null
+  creatorApplicationReviewNote?: string | null
+  creatorSuspendedUntil?: Date | string | null
+  creatorTerminatedAt?: Date | string | null
+  creatorEmailVerifiedNotifiedAt?: Date | string | null
+  creatorStorageVerifiedNotifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  channel?: Prisma.ChannelUncheckedCreateNestedOneWithoutOwnerInput
+  likes?: Prisma.VideoLikeUncheckedCreateNestedManyWithoutUserInput
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutUserInput
+  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutSubscriberInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  moderationStrikes?: Prisma.ModerationStrikeUncheckedCreateNestedManyWithoutUserInput
+  moderationAppeals?: Prisma.ModerationAppealUncheckedCreateNestedManyWithoutSubmittedByInput
+  creatorTerminations?: Prisma.CreatorTerminationUncheckedCreateNestedManyWithoutUserInput
+  storageConnections?: Prisma.StorageConnectionUncheckedCreateNestedManyWithoutOwnerInput
+  promotionAccessRequests?: Prisma.PromotionAccessRequestUncheckedCreateNestedManyWithoutApplicantInput
+  reviewedPromotionRequests?: Prisma.PromotionAccessRequestUncheckedCreateNestedManyWithoutReviewerInput
+  promotionCampaigns?: Prisma.PromotionCampaignUncheckedCreateNestedManyWithoutOwnerInput
+  promotionReviews?: Prisma.PromotionReviewUncheckedCreateNestedManyWithoutReviewerInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUncheckedCreateNestedManyWithoutUserInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUncheckedCreateNestedManyWithoutUserInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUncheckedCreateNestedManyWithoutUserInput
+  aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutOwnerInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUncheckedCreateNestedManyWithoutOwnerInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedCreateNestedManyWithoutOwnerInput
+}
+
+export type UserCreateOrConnectWithoutIdentityRecoveryChallengesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutIdentityRecoveryChallengesInput, Prisma.UserUncheckedCreateWithoutIdentityRecoveryChallengesInput>
+}
+
+export type UserUpsertWithoutIdentityRecoveryChallengesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutIdentityRecoveryChallengesInput, Prisma.UserUncheckedUpdateWithoutIdentityRecoveryChallengesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutIdentityRecoveryChallengesInput, Prisma.UserUncheckedCreateWithoutIdentityRecoveryChallengesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutIdentityRecoveryChallengesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutIdentityRecoveryChallengesInput, Prisma.UserUncheckedUpdateWithoutIdentityRecoveryChallengesInput>
+}
+
+export type UserUpdateWithoutIdentityRecoveryChallengesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  signupType?: Prisma.EnumAccountTypeFieldUpdateOperationsInput | $Enums.AccountType
+  creatorAgreementVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorAgreementAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationStatus?: Prisma.EnumCreatorApplicationStatusFieldUpdateOperationsInput | $Enums.CreatorApplicationStatus
+  creatorApplicationSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationReviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorApplicationReviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorSuspendedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorTerminatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorEmailVerifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorStorageVerifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  channel?: Prisma.ChannelUpdateOneWithoutOwnerNestedInput
+  likes?: Prisma.VideoLikeUpdateManyWithoutUserNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutUserNestedInput
+  subscriptions?: Prisma.SubscriptionUpdateManyWithoutSubscriberNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  moderationStrikes?: Prisma.ModerationStrikeUpdateManyWithoutUserNestedInput
+  moderationAppeals?: Prisma.ModerationAppealUpdateManyWithoutSubmittedByNestedInput
+  creatorTerminations?: Prisma.CreatorTerminationUpdateManyWithoutUserNestedInput
+  storageConnections?: Prisma.StorageConnectionUpdateManyWithoutOwnerNestedInput
+  promotionAccessRequests?: Prisma.PromotionAccessRequestUpdateManyWithoutApplicantNestedInput
+  reviewedPromotionRequests?: Prisma.PromotionAccessRequestUpdateManyWithoutReviewerNestedInput
+  promotionCampaigns?: Prisma.PromotionCampaignUpdateManyWithoutOwnerNestedInput
+  promotionReviews?: Prisma.PromotionReviewUpdateManyWithoutReviewerNestedInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUpdateManyWithoutUserNestedInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUpdateManyWithoutUserNestedInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUpdateManyWithoutUserNestedInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUpdateManyWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUpdateManyWithoutOwnerNestedInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUpdateManyWithoutOwnerNestedInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUpdateManyWithoutOwnerNestedInput
+}
+
+export type UserUncheckedUpdateWithoutIdentityRecoveryChallengesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  signupType?: Prisma.EnumAccountTypeFieldUpdateOperationsInput | $Enums.AccountType
+  creatorAgreementVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorAgreementAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationStatus?: Prisma.EnumCreatorApplicationStatusFieldUpdateOperationsInput | $Enums.CreatorApplicationStatus
+  creatorApplicationSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationReviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorApplicationReviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorSuspendedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorTerminatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorEmailVerifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorStorageVerifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  channel?: Prisma.ChannelUncheckedUpdateOneWithoutOwnerNestedInput
+  likes?: Prisma.VideoLikeUncheckedUpdateManyWithoutUserNestedInput
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutUserNestedInput
+  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutSubscriberNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  moderationStrikes?: Prisma.ModerationStrikeUncheckedUpdateManyWithoutUserNestedInput
+  moderationAppeals?: Prisma.ModerationAppealUncheckedUpdateManyWithoutSubmittedByNestedInput
+  creatorTerminations?: Prisma.CreatorTerminationUncheckedUpdateManyWithoutUserNestedInput
+  storageConnections?: Prisma.StorageConnectionUncheckedUpdateManyWithoutOwnerNestedInput
+  promotionAccessRequests?: Prisma.PromotionAccessRequestUncheckedUpdateManyWithoutApplicantNestedInput
+  reviewedPromotionRequests?: Prisma.PromotionAccessRequestUncheckedUpdateManyWithoutReviewerNestedInput
+  promotionCampaigns?: Prisma.PromotionCampaignUncheckedUpdateManyWithoutOwnerNestedInput
+  promotionReviews?: Prisma.PromotionReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUncheckedUpdateManyWithoutUserNestedInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUncheckedUpdateManyWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUncheckedUpdateManyWithoutOwnerNestedInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedUpdateManyWithoutOwnerNestedInput
+}
+
+export type UserCreateWithoutIdentityUpdateChallengesInput = {
+  id?: string
+  email: string
+  username: string
+  passwordHash?: string | null
+  displayName: string
+  firstName?: string | null
+  lastName?: string | null
+  dateOfBirth?: string | null
+  gender?: string | null
+  country?: string | null
+  emailVerified?: boolean
+  image?: string | null
+  role?: $Enums.UserRole
+  signupType?: $Enums.AccountType
+  creatorAgreementVersion?: string | null
+  creatorAgreementAcceptedAt?: Date | string | null
+  creatorApplicationStatus?: $Enums.CreatorApplicationStatus
+  creatorApplicationSubmittedAt?: Date | string | null
+  creatorApplicationReviewedAt?: Date | string | null
+  creatorApplicationReviewedById?: string | null
+  creatorApplicationReviewNote?: string | null
+  creatorSuspendedUntil?: Date | string | null
+  creatorTerminatedAt?: Date | string | null
+  creatorEmailVerifiedNotifiedAt?: Date | string | null
+  creatorStorageVerifiedNotifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  channel?: Prisma.ChannelCreateNestedOneWithoutOwnerInput
+  likes?: Prisma.VideoLikeCreateNestedManyWithoutUserInput
+  comments?: Prisma.CommentCreateNestedManyWithoutUserInput
+  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutSubscriberInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  moderationStrikes?: Prisma.ModerationStrikeCreateNestedManyWithoutUserInput
+  moderationAppeals?: Prisma.ModerationAppealCreateNestedManyWithoutSubmittedByInput
+  creatorTerminations?: Prisma.CreatorTerminationCreateNestedManyWithoutUserInput
+  storageConnections?: Prisma.StorageConnectionCreateNestedManyWithoutOwnerInput
+  promotionAccessRequests?: Prisma.PromotionAccessRequestCreateNestedManyWithoutApplicantInput
+  reviewedPromotionRequests?: Prisma.PromotionAccessRequestCreateNestedManyWithoutReviewerInput
+  promotionCampaigns?: Prisma.PromotionCampaignCreateNestedManyWithoutOwnerInput
+  promotionReviews?: Prisma.PromotionReviewCreateNestedManyWithoutReviewerInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeCreateNestedManyWithoutUserInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionCreateNestedManyWithoutUserInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeCreateNestedManyWithoutUserInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditCreateNestedManyWithoutUserInput
+  aiConversations?: Prisma.AIConversationCreateNestedManyWithoutOwnerInput
+  aiProviderProfiles?: Prisma.AIProviderProfileCreateNestedManyWithoutOwnerInput
+  aiChatAttachments?: Prisma.AIChatAttachmentCreateNestedManyWithoutOwnerInput
+}
+
+export type UserUncheckedCreateWithoutIdentityUpdateChallengesInput = {
+  id?: string
+  email: string
+  username: string
+  passwordHash?: string | null
+  displayName: string
+  firstName?: string | null
+  lastName?: string | null
+  dateOfBirth?: string | null
+  gender?: string | null
+  country?: string | null
+  emailVerified?: boolean
+  image?: string | null
+  role?: $Enums.UserRole
+  signupType?: $Enums.AccountType
+  creatorAgreementVersion?: string | null
+  creatorAgreementAcceptedAt?: Date | string | null
+  creatorApplicationStatus?: $Enums.CreatorApplicationStatus
+  creatorApplicationSubmittedAt?: Date | string | null
+  creatorApplicationReviewedAt?: Date | string | null
+  creatorApplicationReviewedById?: string | null
+  creatorApplicationReviewNote?: string | null
+  creatorSuspendedUntil?: Date | string | null
+  creatorTerminatedAt?: Date | string | null
+  creatorEmailVerifiedNotifiedAt?: Date | string | null
+  creatorStorageVerifiedNotifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  channel?: Prisma.ChannelUncheckedCreateNestedOneWithoutOwnerInput
+  likes?: Prisma.VideoLikeUncheckedCreateNestedManyWithoutUserInput
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutUserInput
+  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutSubscriberInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  moderationStrikes?: Prisma.ModerationStrikeUncheckedCreateNestedManyWithoutUserInput
+  moderationAppeals?: Prisma.ModerationAppealUncheckedCreateNestedManyWithoutSubmittedByInput
+  creatorTerminations?: Prisma.CreatorTerminationUncheckedCreateNestedManyWithoutUserInput
+  storageConnections?: Prisma.StorageConnectionUncheckedCreateNestedManyWithoutOwnerInput
+  promotionAccessRequests?: Prisma.PromotionAccessRequestUncheckedCreateNestedManyWithoutApplicantInput
+  reviewedPromotionRequests?: Prisma.PromotionAccessRequestUncheckedCreateNestedManyWithoutReviewerInput
+  promotionCampaigns?: Prisma.PromotionCampaignUncheckedCreateNestedManyWithoutOwnerInput
+  promotionReviews?: Prisma.PromotionReviewUncheckedCreateNestedManyWithoutReviewerInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUncheckedCreateNestedManyWithoutUserInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUncheckedCreateNestedManyWithoutUserInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUncheckedCreateNestedManyWithoutUserInput
+  aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutOwnerInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUncheckedCreateNestedManyWithoutOwnerInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedCreateNestedManyWithoutOwnerInput
+}
+
+export type UserCreateOrConnectWithoutIdentityUpdateChallengesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutIdentityUpdateChallengesInput, Prisma.UserUncheckedCreateWithoutIdentityUpdateChallengesInput>
+}
+
+export type UserUpsertWithoutIdentityUpdateChallengesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutIdentityUpdateChallengesInput, Prisma.UserUncheckedUpdateWithoutIdentityUpdateChallengesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutIdentityUpdateChallengesInput, Prisma.UserUncheckedCreateWithoutIdentityUpdateChallengesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutIdentityUpdateChallengesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutIdentityUpdateChallengesInput, Prisma.UserUncheckedUpdateWithoutIdentityUpdateChallengesInput>
+}
+
+export type UserUpdateWithoutIdentityUpdateChallengesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  signupType?: Prisma.EnumAccountTypeFieldUpdateOperationsInput | $Enums.AccountType
+  creatorAgreementVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorAgreementAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationStatus?: Prisma.EnumCreatorApplicationStatusFieldUpdateOperationsInput | $Enums.CreatorApplicationStatus
+  creatorApplicationSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationReviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorApplicationReviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorSuspendedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorTerminatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorEmailVerifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorStorageVerifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  channel?: Prisma.ChannelUpdateOneWithoutOwnerNestedInput
+  likes?: Prisma.VideoLikeUpdateManyWithoutUserNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutUserNestedInput
+  subscriptions?: Prisma.SubscriptionUpdateManyWithoutSubscriberNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  moderationStrikes?: Prisma.ModerationStrikeUpdateManyWithoutUserNestedInput
+  moderationAppeals?: Prisma.ModerationAppealUpdateManyWithoutSubmittedByNestedInput
+  creatorTerminations?: Prisma.CreatorTerminationUpdateManyWithoutUserNestedInput
+  storageConnections?: Prisma.StorageConnectionUpdateManyWithoutOwnerNestedInput
+  promotionAccessRequests?: Prisma.PromotionAccessRequestUpdateManyWithoutApplicantNestedInput
+  reviewedPromotionRequests?: Prisma.PromotionAccessRequestUpdateManyWithoutReviewerNestedInput
+  promotionCampaigns?: Prisma.PromotionCampaignUpdateManyWithoutOwnerNestedInput
+  promotionReviews?: Prisma.PromotionReviewUpdateManyWithoutReviewerNestedInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUpdateManyWithoutUserNestedInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUpdateManyWithoutUserNestedInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUpdateManyWithoutUserNestedInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUpdateManyWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUpdateManyWithoutOwnerNestedInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUpdateManyWithoutOwnerNestedInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUpdateManyWithoutOwnerNestedInput
+}
+
+export type UserUncheckedUpdateWithoutIdentityUpdateChallengesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  signupType?: Prisma.EnumAccountTypeFieldUpdateOperationsInput | $Enums.AccountType
+  creatorAgreementVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorAgreementAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationStatus?: Prisma.EnumCreatorApplicationStatusFieldUpdateOperationsInput | $Enums.CreatorApplicationStatus
+  creatorApplicationSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationReviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorApplicationReviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorSuspendedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorTerminatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorEmailVerifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorStorageVerifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  channel?: Prisma.ChannelUncheckedUpdateOneWithoutOwnerNestedInput
+  likes?: Prisma.VideoLikeUncheckedUpdateManyWithoutUserNestedInput
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutUserNestedInput
+  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutSubscriberNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  moderationStrikes?: Prisma.ModerationStrikeUncheckedUpdateManyWithoutUserNestedInput
+  moderationAppeals?: Prisma.ModerationAppealUncheckedUpdateManyWithoutSubmittedByNestedInput
+  creatorTerminations?: Prisma.CreatorTerminationUncheckedUpdateManyWithoutUserNestedInput
+  storageConnections?: Prisma.StorageConnectionUncheckedUpdateManyWithoutOwnerNestedInput
+  promotionAccessRequests?: Prisma.PromotionAccessRequestUncheckedUpdateManyWithoutApplicantNestedInput
+  reviewedPromotionRequests?: Prisma.PromotionAccessRequestUncheckedUpdateManyWithoutReviewerNestedInput
+  promotionCampaigns?: Prisma.PromotionCampaignUncheckedUpdateManyWithoutOwnerNestedInput
+  promotionReviews?: Prisma.PromotionReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUncheckedUpdateManyWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUncheckedUpdateManyWithoutOwnerNestedInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedUpdateManyWithoutOwnerNestedInput
+}
+
+export type UserCreateWithoutIdentityRecoveryAuditsInput = {
+  id?: string
+  email: string
+  username: string
+  passwordHash?: string | null
+  displayName: string
+  firstName?: string | null
+  lastName?: string | null
+  dateOfBirth?: string | null
+  gender?: string | null
+  country?: string | null
+  emailVerified?: boolean
+  image?: string | null
+  role?: $Enums.UserRole
+  signupType?: $Enums.AccountType
+  creatorAgreementVersion?: string | null
+  creatorAgreementAcceptedAt?: Date | string | null
+  creatorApplicationStatus?: $Enums.CreatorApplicationStatus
+  creatorApplicationSubmittedAt?: Date | string | null
+  creatorApplicationReviewedAt?: Date | string | null
+  creatorApplicationReviewedById?: string | null
+  creatorApplicationReviewNote?: string | null
+  creatorSuspendedUntil?: Date | string | null
+  creatorTerminatedAt?: Date | string | null
+  creatorEmailVerifiedNotifiedAt?: Date | string | null
+  creatorStorageVerifiedNotifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  channel?: Prisma.ChannelCreateNestedOneWithoutOwnerInput
+  likes?: Prisma.VideoLikeCreateNestedManyWithoutUserInput
+  comments?: Prisma.CommentCreateNestedManyWithoutUserInput
+  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutSubscriberInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  moderationStrikes?: Prisma.ModerationStrikeCreateNestedManyWithoutUserInput
+  moderationAppeals?: Prisma.ModerationAppealCreateNestedManyWithoutSubmittedByInput
+  creatorTerminations?: Prisma.CreatorTerminationCreateNestedManyWithoutUserInput
+  storageConnections?: Prisma.StorageConnectionCreateNestedManyWithoutOwnerInput
+  promotionAccessRequests?: Prisma.PromotionAccessRequestCreateNestedManyWithoutApplicantInput
+  reviewedPromotionRequests?: Prisma.PromotionAccessRequestCreateNestedManyWithoutReviewerInput
+  promotionCampaigns?: Prisma.PromotionCampaignCreateNestedManyWithoutOwnerInput
+  promotionReviews?: Prisma.PromotionReviewCreateNestedManyWithoutReviewerInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeCreateNestedManyWithoutUserInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionCreateNestedManyWithoutUserInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeCreateNestedManyWithoutUserInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeCreateNestedManyWithoutUserInput
+  aiConversations?: Prisma.AIConversationCreateNestedManyWithoutOwnerInput
+  aiProviderProfiles?: Prisma.AIProviderProfileCreateNestedManyWithoutOwnerInput
+  aiChatAttachments?: Prisma.AIChatAttachmentCreateNestedManyWithoutOwnerInput
+}
+
+export type UserUncheckedCreateWithoutIdentityRecoveryAuditsInput = {
+  id?: string
+  email: string
+  username: string
+  passwordHash?: string | null
+  displayName: string
+  firstName?: string | null
+  lastName?: string | null
+  dateOfBirth?: string | null
+  gender?: string | null
+  country?: string | null
+  emailVerified?: boolean
+  image?: string | null
+  role?: $Enums.UserRole
+  signupType?: $Enums.AccountType
+  creatorAgreementVersion?: string | null
+  creatorAgreementAcceptedAt?: Date | string | null
+  creatorApplicationStatus?: $Enums.CreatorApplicationStatus
+  creatorApplicationSubmittedAt?: Date | string | null
+  creatorApplicationReviewedAt?: Date | string | null
+  creatorApplicationReviewedById?: string | null
+  creatorApplicationReviewNote?: string | null
+  creatorSuspendedUntil?: Date | string | null
+  creatorTerminatedAt?: Date | string | null
+  creatorEmailVerifiedNotifiedAt?: Date | string | null
+  creatorStorageVerifiedNotifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  channel?: Prisma.ChannelUncheckedCreateNestedOneWithoutOwnerInput
+  likes?: Prisma.VideoLikeUncheckedCreateNestedManyWithoutUserInput
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutUserInput
+  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutSubscriberInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  moderationStrikes?: Prisma.ModerationStrikeUncheckedCreateNestedManyWithoutUserInput
+  moderationAppeals?: Prisma.ModerationAppealUncheckedCreateNestedManyWithoutSubmittedByInput
+  creatorTerminations?: Prisma.CreatorTerminationUncheckedCreateNestedManyWithoutUserInput
+  storageConnections?: Prisma.StorageConnectionUncheckedCreateNestedManyWithoutOwnerInput
+  promotionAccessRequests?: Prisma.PromotionAccessRequestUncheckedCreateNestedManyWithoutApplicantInput
+  reviewedPromotionRequests?: Prisma.PromotionAccessRequestUncheckedCreateNestedManyWithoutReviewerInput
+  promotionCampaigns?: Prisma.PromotionCampaignUncheckedCreateNestedManyWithoutOwnerInput
+  promotionReviews?: Prisma.PromotionReviewUncheckedCreateNestedManyWithoutReviewerInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUncheckedCreateNestedManyWithoutUserInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUncheckedCreateNestedManyWithoutUserInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUncheckedCreateNestedManyWithoutUserInput
+  aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutOwnerInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUncheckedCreateNestedManyWithoutOwnerInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedCreateNestedManyWithoutOwnerInput
+}
+
+export type UserCreateOrConnectWithoutIdentityRecoveryAuditsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutIdentityRecoveryAuditsInput, Prisma.UserUncheckedCreateWithoutIdentityRecoveryAuditsInput>
+}
+
+export type UserUpsertWithoutIdentityRecoveryAuditsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutIdentityRecoveryAuditsInput, Prisma.UserUncheckedUpdateWithoutIdentityRecoveryAuditsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutIdentityRecoveryAuditsInput, Prisma.UserUncheckedCreateWithoutIdentityRecoveryAuditsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutIdentityRecoveryAuditsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutIdentityRecoveryAuditsInput, Prisma.UserUncheckedUpdateWithoutIdentityRecoveryAuditsInput>
+}
+
+export type UserUpdateWithoutIdentityRecoveryAuditsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  signupType?: Prisma.EnumAccountTypeFieldUpdateOperationsInput | $Enums.AccountType
+  creatorAgreementVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorAgreementAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationStatus?: Prisma.EnumCreatorApplicationStatusFieldUpdateOperationsInput | $Enums.CreatorApplicationStatus
+  creatorApplicationSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationReviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorApplicationReviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorSuspendedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorTerminatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorEmailVerifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorStorageVerifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  channel?: Prisma.ChannelUpdateOneWithoutOwnerNestedInput
+  likes?: Prisma.VideoLikeUpdateManyWithoutUserNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutUserNestedInput
+  subscriptions?: Prisma.SubscriptionUpdateManyWithoutSubscriberNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  moderationStrikes?: Prisma.ModerationStrikeUpdateManyWithoutUserNestedInput
+  moderationAppeals?: Prisma.ModerationAppealUpdateManyWithoutSubmittedByNestedInput
+  creatorTerminations?: Prisma.CreatorTerminationUpdateManyWithoutUserNestedInput
+  storageConnections?: Prisma.StorageConnectionUpdateManyWithoutOwnerNestedInput
+  promotionAccessRequests?: Prisma.PromotionAccessRequestUpdateManyWithoutApplicantNestedInput
+  reviewedPromotionRequests?: Prisma.PromotionAccessRequestUpdateManyWithoutReviewerNestedInput
+  promotionCampaigns?: Prisma.PromotionCampaignUpdateManyWithoutOwnerNestedInput
+  promotionReviews?: Prisma.PromotionReviewUpdateManyWithoutReviewerNestedInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUpdateManyWithoutUserNestedInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUpdateManyWithoutUserNestedInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUpdateManyWithoutUserNestedInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUpdateManyWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUpdateManyWithoutOwnerNestedInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUpdateManyWithoutOwnerNestedInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUpdateManyWithoutOwnerNestedInput
+}
+
+export type UserUncheckedUpdateWithoutIdentityRecoveryAuditsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  signupType?: Prisma.EnumAccountTypeFieldUpdateOperationsInput | $Enums.AccountType
+  creatorAgreementVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorAgreementAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationStatus?: Prisma.EnumCreatorApplicationStatusFieldUpdateOperationsInput | $Enums.CreatorApplicationStatus
+  creatorApplicationSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationReviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorApplicationReviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorSuspendedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorTerminatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorEmailVerifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorStorageVerifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  channel?: Prisma.ChannelUncheckedUpdateOneWithoutOwnerNestedInput
+  likes?: Prisma.VideoLikeUncheckedUpdateManyWithoutUserNestedInput
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutUserNestedInput
+  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutSubscriberNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  moderationStrikes?: Prisma.ModerationStrikeUncheckedUpdateManyWithoutUserNestedInput
+  moderationAppeals?: Prisma.ModerationAppealUncheckedUpdateManyWithoutSubmittedByNestedInput
+  creatorTerminations?: Prisma.CreatorTerminationUncheckedUpdateManyWithoutUserNestedInput
+  storageConnections?: Prisma.StorageConnectionUncheckedUpdateManyWithoutOwnerNestedInput
+  promotionAccessRequests?: Prisma.PromotionAccessRequestUncheckedUpdateManyWithoutApplicantNestedInput
+  reviewedPromotionRequests?: Prisma.PromotionAccessRequestUncheckedUpdateManyWithoutReviewerNestedInput
+  promotionCampaigns?: Prisma.PromotionCampaignUncheckedUpdateManyWithoutOwnerNestedInput
+  promotionReviews?: Prisma.PromotionReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUncheckedUpdateManyWithoutUserNestedInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUncheckedUpdateManyWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUncheckedUpdateManyWithoutOwnerNestedInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 
@@ -3780,6 +6158,14 @@ export type UserCountOutputType = {
   reviewedPromotionRequests: number
   promotionCampaigns: number
   promotionReviews: number
+  identityRecoveryCodes: number
+  identityRecoverySessions: number
+  identityRecoveryChallenges: number
+  identityUpdateChallenges: number
+  identityRecoveryAudits: number
+  aiConversations: number
+  aiProviderProfiles: number
+  aiChatAttachments: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3796,6 +6182,14 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   reviewedPromotionRequests?: boolean | UserCountOutputTypeCountReviewedPromotionRequestsArgs
   promotionCampaigns?: boolean | UserCountOutputTypeCountPromotionCampaignsArgs
   promotionReviews?: boolean | UserCountOutputTypeCountPromotionReviewsArgs
+  identityRecoveryCodes?: boolean | UserCountOutputTypeCountIdentityRecoveryCodesArgs
+  identityRecoverySessions?: boolean | UserCountOutputTypeCountIdentityRecoverySessionsArgs
+  identityRecoveryChallenges?: boolean | UserCountOutputTypeCountIdentityRecoveryChallengesArgs
+  identityUpdateChallenges?: boolean | UserCountOutputTypeCountIdentityUpdateChallengesArgs
+  identityRecoveryAudits?: boolean | UserCountOutputTypeCountIdentityRecoveryAuditsArgs
+  aiConversations?: boolean | UserCountOutputTypeCountAiConversationsArgs
+  aiProviderProfiles?: boolean | UserCountOutputTypeCountAiProviderProfilesArgs
+  aiChatAttachments?: boolean | UserCountOutputTypeCountAiChatAttachmentsArgs
 }
 
 /**
@@ -3899,6 +6293,62 @@ export type UserCountOutputTypeCountPromotionReviewsArgs<ExtArgs extends runtime
   where?: Prisma.PromotionReviewWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountIdentityRecoveryCodesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.IdentityRecoveryCodeWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountIdentityRecoverySessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.IdentityRecoverySessionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountIdentityRecoveryChallengesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.IdentityRecoveryChallengeWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountIdentityUpdateChallengesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.IdentityUpdateChallengeWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountIdentityRecoveryAuditsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.IdentityRecoveryAuditWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAiConversationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AIConversationWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAiProviderProfilesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AIProviderProfileWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAiChatAttachmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AIChatAttachmentWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -3942,6 +6392,14 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   reviewedPromotionRequests?: boolean | Prisma.User$reviewedPromotionRequestsArgs<ExtArgs>
   promotionCampaigns?: boolean | Prisma.User$promotionCampaignsArgs<ExtArgs>
   promotionReviews?: boolean | Prisma.User$promotionReviewsArgs<ExtArgs>
+  identityRecoveryCodes?: boolean | Prisma.User$identityRecoveryCodesArgs<ExtArgs>
+  identityRecoverySessions?: boolean | Prisma.User$identityRecoverySessionsArgs<ExtArgs>
+  identityRecoveryChallenges?: boolean | Prisma.User$identityRecoveryChallengesArgs<ExtArgs>
+  identityUpdateChallenges?: boolean | Prisma.User$identityUpdateChallengesArgs<ExtArgs>
+  identityRecoveryAudits?: boolean | Prisma.User$identityRecoveryAuditsArgs<ExtArgs>
+  aiConversations?: boolean | Prisma.User$aiConversationsArgs<ExtArgs>
+  aiProviderProfiles?: boolean | Prisma.User$aiProviderProfilesArgs<ExtArgs>
+  aiChatAttachments?: boolean | Prisma.User$aiChatAttachmentsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -4051,6 +6509,14 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   reviewedPromotionRequests?: boolean | Prisma.User$reviewedPromotionRequestsArgs<ExtArgs>
   promotionCampaigns?: boolean | Prisma.User$promotionCampaignsArgs<ExtArgs>
   promotionReviews?: boolean | Prisma.User$promotionReviewsArgs<ExtArgs>
+  identityRecoveryCodes?: boolean | Prisma.User$identityRecoveryCodesArgs<ExtArgs>
+  identityRecoverySessions?: boolean | Prisma.User$identityRecoverySessionsArgs<ExtArgs>
+  identityRecoveryChallenges?: boolean | Prisma.User$identityRecoveryChallengesArgs<ExtArgs>
+  identityUpdateChallenges?: boolean | Prisma.User$identityUpdateChallengesArgs<ExtArgs>
+  identityRecoveryAudits?: boolean | Prisma.User$identityRecoveryAuditsArgs<ExtArgs>
+  aiConversations?: boolean | Prisma.User$aiConversationsArgs<ExtArgs>
+  aiProviderProfiles?: boolean | Prisma.User$aiProviderProfilesArgs<ExtArgs>
+  aiChatAttachments?: boolean | Prisma.User$aiChatAttachmentsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -4073,6 +6539,14 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     reviewedPromotionRequests: Prisma.$PromotionAccessRequestPayload<ExtArgs>[]
     promotionCampaigns: Prisma.$PromotionCampaignPayload<ExtArgs>[]
     promotionReviews: Prisma.$PromotionReviewPayload<ExtArgs>[]
+    identityRecoveryCodes: Prisma.$IdentityRecoveryCodePayload<ExtArgs>[]
+    identityRecoverySessions: Prisma.$IdentityRecoverySessionPayload<ExtArgs>[]
+    identityRecoveryChallenges: Prisma.$IdentityRecoveryChallengePayload<ExtArgs>[]
+    identityUpdateChallenges: Prisma.$IdentityUpdateChallengePayload<ExtArgs>[]
+    identityRecoveryAudits: Prisma.$IdentityRecoveryAuditPayload<ExtArgs>[]
+    aiConversations: Prisma.$AIConversationPayload<ExtArgs>[]
+    aiProviderProfiles: Prisma.$AIProviderProfilePayload<ExtArgs>[]
+    aiChatAttachments: Prisma.$AIChatAttachmentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -4510,6 +6984,14 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   reviewedPromotionRequests<T extends Prisma.User$reviewedPromotionRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reviewedPromotionRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PromotionAccessRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   promotionCampaigns<T extends Prisma.User$promotionCampaignsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$promotionCampaignsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PromotionCampaignPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   promotionReviews<T extends Prisma.User$promotionReviewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$promotionReviewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PromotionReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  identityRecoveryCodes<T extends Prisma.User$identityRecoveryCodesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$identityRecoveryCodesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$IdentityRecoveryCodePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  identityRecoverySessions<T extends Prisma.User$identityRecoverySessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$identityRecoverySessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$IdentityRecoverySessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  identityRecoveryChallenges<T extends Prisma.User$identityRecoveryChallengesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$identityRecoveryChallengesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$IdentityRecoveryChallengePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  identityUpdateChallenges<T extends Prisma.User$identityUpdateChallengesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$identityUpdateChallengesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$IdentityUpdateChallengePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  identityRecoveryAudits<T extends Prisma.User$identityRecoveryAuditsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$identityRecoveryAuditsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$IdentityRecoveryAuditPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  aiConversations<T extends Prisma.User$aiConversationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$aiConversationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AIConversationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  aiProviderProfiles<T extends Prisma.User$aiProviderProfilesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$aiProviderProfilesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AIProviderProfilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  aiChatAttachments<T extends Prisma.User$aiChatAttachmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$aiChatAttachmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AIChatAttachmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -5282,6 +7764,198 @@ export type User$promotionReviewsArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.PromotionReviewScalarFieldEnum | Prisma.PromotionReviewScalarFieldEnum[]
+}
+
+/**
+ * User.identityRecoveryCodes
+ */
+export type User$identityRecoveryCodesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the IdentityRecoveryCode
+   */
+  select?: Prisma.IdentityRecoveryCodeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the IdentityRecoveryCode
+   */
+  omit?: Prisma.IdentityRecoveryCodeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.IdentityRecoveryCodeInclude<ExtArgs> | null
+  where?: Prisma.IdentityRecoveryCodeWhereInput
+  orderBy?: Prisma.IdentityRecoveryCodeOrderByWithRelationInput | Prisma.IdentityRecoveryCodeOrderByWithRelationInput[]
+  cursor?: Prisma.IdentityRecoveryCodeWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.IdentityRecoveryCodeScalarFieldEnum | Prisma.IdentityRecoveryCodeScalarFieldEnum[]
+}
+
+/**
+ * User.identityRecoverySessions
+ */
+export type User$identityRecoverySessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the IdentityRecoverySession
+   */
+  select?: Prisma.IdentityRecoverySessionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the IdentityRecoverySession
+   */
+  omit?: Prisma.IdentityRecoverySessionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.IdentityRecoverySessionInclude<ExtArgs> | null
+  where?: Prisma.IdentityRecoverySessionWhereInput
+  orderBy?: Prisma.IdentityRecoverySessionOrderByWithRelationInput | Prisma.IdentityRecoverySessionOrderByWithRelationInput[]
+  cursor?: Prisma.IdentityRecoverySessionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.IdentityRecoverySessionScalarFieldEnum | Prisma.IdentityRecoverySessionScalarFieldEnum[]
+}
+
+/**
+ * User.identityRecoveryChallenges
+ */
+export type User$identityRecoveryChallengesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the IdentityRecoveryChallenge
+   */
+  select?: Prisma.IdentityRecoveryChallengeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the IdentityRecoveryChallenge
+   */
+  omit?: Prisma.IdentityRecoveryChallengeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.IdentityRecoveryChallengeInclude<ExtArgs> | null
+  where?: Prisma.IdentityRecoveryChallengeWhereInput
+  orderBy?: Prisma.IdentityRecoveryChallengeOrderByWithRelationInput | Prisma.IdentityRecoveryChallengeOrderByWithRelationInput[]
+  cursor?: Prisma.IdentityRecoveryChallengeWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.IdentityRecoveryChallengeScalarFieldEnum | Prisma.IdentityRecoveryChallengeScalarFieldEnum[]
+}
+
+/**
+ * User.identityUpdateChallenges
+ */
+export type User$identityUpdateChallengesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the IdentityUpdateChallenge
+   */
+  select?: Prisma.IdentityUpdateChallengeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the IdentityUpdateChallenge
+   */
+  omit?: Prisma.IdentityUpdateChallengeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.IdentityUpdateChallengeInclude<ExtArgs> | null
+  where?: Prisma.IdentityUpdateChallengeWhereInput
+  orderBy?: Prisma.IdentityUpdateChallengeOrderByWithRelationInput | Prisma.IdentityUpdateChallengeOrderByWithRelationInput[]
+  cursor?: Prisma.IdentityUpdateChallengeWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.IdentityUpdateChallengeScalarFieldEnum | Prisma.IdentityUpdateChallengeScalarFieldEnum[]
+}
+
+/**
+ * User.identityRecoveryAudits
+ */
+export type User$identityRecoveryAuditsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the IdentityRecoveryAudit
+   */
+  select?: Prisma.IdentityRecoveryAuditSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the IdentityRecoveryAudit
+   */
+  omit?: Prisma.IdentityRecoveryAuditOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.IdentityRecoveryAuditInclude<ExtArgs> | null
+  where?: Prisma.IdentityRecoveryAuditWhereInput
+  orderBy?: Prisma.IdentityRecoveryAuditOrderByWithRelationInput | Prisma.IdentityRecoveryAuditOrderByWithRelationInput[]
+  cursor?: Prisma.IdentityRecoveryAuditWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.IdentityRecoveryAuditScalarFieldEnum | Prisma.IdentityRecoveryAuditScalarFieldEnum[]
+}
+
+/**
+ * User.aiConversations
+ */
+export type User$aiConversationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AIConversation
+   */
+  select?: Prisma.AIConversationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AIConversation
+   */
+  omit?: Prisma.AIConversationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AIConversationInclude<ExtArgs> | null
+  where?: Prisma.AIConversationWhereInput
+  orderBy?: Prisma.AIConversationOrderByWithRelationInput | Prisma.AIConversationOrderByWithRelationInput[]
+  cursor?: Prisma.AIConversationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AIConversationScalarFieldEnum | Prisma.AIConversationScalarFieldEnum[]
+}
+
+/**
+ * User.aiProviderProfiles
+ */
+export type User$aiProviderProfilesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AIProviderProfile
+   */
+  select?: Prisma.AIProviderProfileSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AIProviderProfile
+   */
+  omit?: Prisma.AIProviderProfileOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AIProviderProfileInclude<ExtArgs> | null
+  where?: Prisma.AIProviderProfileWhereInput
+  orderBy?: Prisma.AIProviderProfileOrderByWithRelationInput | Prisma.AIProviderProfileOrderByWithRelationInput[]
+  cursor?: Prisma.AIProviderProfileWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AIProviderProfileScalarFieldEnum | Prisma.AIProviderProfileScalarFieldEnum[]
+}
+
+/**
+ * User.aiChatAttachments
+ */
+export type User$aiChatAttachmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AIChatAttachment
+   */
+  select?: Prisma.AIChatAttachmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AIChatAttachment
+   */
+  omit?: Prisma.AIChatAttachmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AIChatAttachmentInclude<ExtArgs> | null
+  where?: Prisma.AIChatAttachmentWhereInput
+  orderBy?: Prisma.AIChatAttachmentOrderByWithRelationInput | Prisma.AIChatAttachmentOrderByWithRelationInput[]
+  cursor?: Prisma.AIChatAttachmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AIChatAttachmentScalarFieldEnum | Prisma.AIChatAttachmentScalarFieldEnum[]
 }
 
 /**

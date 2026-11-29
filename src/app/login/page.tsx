@@ -128,6 +128,14 @@ export default function LoginPage() {
             )}
           </div>
 
+          <div className="mt-6 rounded-xl border border-white/10 bg-black/20 p-4">
+            <p className="text-sm font-semibold text-white">Having trouble accessing your account?</p>
+            <div className="mt-3 grid gap-3">
+              <Link href="/admin/admin-identity-recovery" className="text-sm font-semibold text-emerald-300 hover:underline">Admin Identity Recovery →</Link>
+              <Link href="/creator/creator-identity-recovery" className="text-sm font-semibold text-cyan-300 hover:underline">Creator Identity Recovery →</Link>
+            </div>
+          </div>
+
           <p className="mt-6 text-center text-sm text-slate-400">
             New to Viewers Tube? <Link className="text-cyan-300 hover:underline" href="/signup">Join free</Link>
           </p>

@@ -19,6 +19,41 @@ export default function CreatorGuidelinesPage() {
           </p>
         </header>
 
+        <section className="mt-8 rounded-2xl border border-amber-300/30 bg-amber-300/5 p-6">
+          <h2 className="text-xl font-bold text-amber-100">
+            Important: Prepare your recovery codes before you lose access
+          </h2>
+          <p className="mt-3 text-sm leading-6 text-slate-300">
+            Offline recovery codes are your backup if your registered email is blocked, unavailable, or compromised. Generate and activate them while you can still sign in.
+          </p>
+          <h3 className="mt-4 font-semibold text-amber-100">What you must verify</h3>
+          <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-6 text-slate-300">
+            <li>Generate recovery codes before a lockout occurs.</li>
+            <li>Each set is displayed once and must be stored securely offline.</li>
+            <li>A blocked old mailbox does not prevent recovery-code verification.</li>
+            <li>Each recovery code can be used only once.</li>
+            <li>A replacement email must be verified through the independent recovery email provider.</li>
+            <li>Failed email delivery must never change your existing login email.</li>
+          </ul>
+          <h3 className="mt-4 font-semibold text-amber-100">How to prepare your recovery codes</h3>
+          <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm leading-6 text-slate-300">
+            <li>Sign in to VIEWERS TUBE.</li>
+            <li>Open your account security and recovery settings.</li>
+            <li>Select Generate 10 recovery codes.</li>
+            <li>Save or print all 10 codes securely offline.</li>
+            <li>Confirm activation only after safely storing the new set.</li>
+            <li>Keep a copy independent of your email and never share the codes.</li>
+          </ol>
+          <p className="mt-3 text-sm leading-6 text-slate-300">
+            New codes remain pending until you confirm they are safely stored. Your previous active codes remain valid until confirmation; activation then invalidates the previous unused set.
+          </p>
+          <p className="mt-4">
+            <Link href="/account#identity-recovery-codes" className="font-semibold text-amber-200 underline">
+              Open account recovery settings
+            </Link>
+          </p>
+        </section>
+
         <section className="mt-8 rounded-2xl border border-cyan-400/30 bg-cyan-400/5 p-6">
           <h2 className="text-xl font-bold text-cyan-200">
             Viewers Tube Creator Agreement

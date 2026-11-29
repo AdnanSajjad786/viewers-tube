@@ -1,7 +1,7 @@
 "use client";
 import { MemberPageHeader, MemberPageFooter } from "@/components/member-page-chrome";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
@@ -22,6 +22,14 @@ export default function SignupPage() {
   const [showCreatorAgreement, setShowCreatorAgreement] = useState(false);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    const requestedType = new URLSearchParams(window.location.search).get("type");
+    if (requestedType === "CREATOR") {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- Apply explicit Creator signup intent from the URL.
+      setSignupType("CREATOR");
+    }
+  }, []);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

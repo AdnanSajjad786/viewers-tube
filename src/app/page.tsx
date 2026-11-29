@@ -149,6 +149,17 @@ export default function Home() {
   const [accountRole, setAccountRole] = useState<{ userId: string; role: string | null } | null>(null);
   const currentAccountRole =
     accountRole && accountRole.userId === session?.user?.id ? accountRole.role : null;
+  const creatorAction = sessionPending
+    ? { href: "/login", label: "Checking account…" }
+    : !session
+      ? { href: "/signup?type=CREATOR", label: "Start creating ↗" }
+      : currentAccountRole === "ADMIN"
+        ? { href: "/admin", label: "Open Admin Dashboard ↗" }
+        : currentAccountRole === "CREATOR"
+          ? { href: "/studio", label: "Open Creator Studio ↗" }
+          : currentAccountRole === "VIEWER"
+            ? { href: "/account", label: "Continue Creator application ↗" }
+            : { href: "/account", label: "Open your account ↗" };
   const [nativeVideos, setNativeVideos] = useState<Array<{
     id: string; title: string; creator: string; thumbnail?: string | null;
     description?: string | null; ownerType?: string; provider: string;
@@ -787,7 +798,7 @@ export default function Home() {
         <p className="profile-disclaimer">External websites open in a new tab. Some private-network links may only work when connected to the relevant network.</p>
       </section>
 
-      <section className="creator-banner" id="creators"><div><div className="eyebrow">YOUR STORY DESERVES A STAGE</div><h2>Create without<br/><span>limits.</span></h2><p>Build your channel, share your work and grow a community around what you love.</p><a className="join-button large" href="#join">Start creating ↗</a></div><div className="creator-side"><div className="creator-stat"><strong>01</strong><span>Your channel.<br/>Your identity.</span></div><div className="creator-stat"><strong>02</strong><span>Your audience.<br/>Your community.</span></div><div className="creator-stat"><strong>03</strong><span>Your creativity.<br/>Your future.</span></div></div></section>
+      <section className="creator-banner" id="creators"><div><div className="eyebrow">YOUR STORY DESERVES A STAGE</div><h2>Create without<br/><span>limits.</span></h2><p>Build your channel, share your work and grow a community around what you love.</p><a className="join-button large" href={creatorAction.href} aria-label={creatorAction.label}>{creatorAction.label}</a></div><div className="creator-side"><div className="creator-stat"><strong>01</strong><span>Your channel.<br/>Your identity.</span></div><div className="creator-stat"><strong>02</strong><span>Your audience.<br/>Your community.</span></div><div className="creator-stat"><strong>03</strong><span>Your creativity.<br/>Your future.</span></div></div></section>
 
       <footer className="footer"><a className="brand" href="#"><span className="brand-symbol">V</span><span>VIEWERS<span className="brand-accent">TUBE</span><small>WATCH · CREATE · SHARE</small></span></a><div className="footer-credit">Created & founded by <strong>Adnan Sajjad</strong><br/><span>© 2026 Viewers Tube. All rights reserved.</span></div><div className="footer-links"><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/contact">Contact</a><a href="/creator-guidelines">Creator Guidelines</a></div></footer>
     </main>

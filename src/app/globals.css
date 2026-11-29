@@ -1127,3 +1127,120 @@
 .provider-section-vimeo .provider-section-brand h3{color:#1ab7ea}
 .provider-section-dailymotion .provider-section-brand h3{color:#e7e7ef}
 @media(max-width:650px){.provider-sections{gap:36px}.provider-section-heading{margin-bottom:15px}.provider-section-brand h3{font-size:19px}}
+
+
+/* UNIVERSAL DEVICE COMPATIBILITY LAYER
+   Additive rules: preserve existing Viewers Tube visual design and components. */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 1rem;
+}
+body {
+  min-width: 320px;
+  overflow-x: hidden;
+  overscroll-behavior-x: none;
+}
+img, video, iframe, canvas, svg {
+  max-width: 100%;
+}
+button, a, input, select, textarea, summary {
+  -webkit-tap-highlight-color: transparent;
+}
+button, [role="button"], a {
+  touch-action: manipulation;
+}
+:where(button, a, input, select, textarea, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 3px solid #70e5ed !important;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px #08111dcc;
+}
+button:disabled, [aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: .58;
+}
+input, select, textarea {
+  max-width: 100%;
+}
+video {
+  max-height: 82svh;
+  object-fit: contain;
+}
+iframe {
+  display: block;
+}
+@supports (height: 100dvh) {
+  .watch-page { min-height: 100dvh; }
+}
+
+/* Touch devices: comfortable targets and no reliance on hover-only actions. */
+@media (hover: none), (pointer: coarse) {
+  button, [role="button"], .category, .native-controls button {
+    min-height: 44px;
+  }
+  .video-card:hover .video-art {
+    transform: none;
+    box-shadow: none;
+  }
+  .video-card:hover .art-play {
+    opacity: 1;
+  }
+}
+
+/* Small phones and portrait tablets. */
+@media (max-width: 760px) {
+  .watch-page {
+    padding: max(16px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right))
+      max(20px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left)) !important;
+  }
+  .watch-content {
+    width: 100%;
+    max-width: 1100px;
+    margin: 22px auto !important;
+  }
+  .watch-content h1 {
+    overflow-wrap: anywhere;
+    line-height: 1.2;
+  }
+  .quick-search { padding-left: max(14px, env(safe-area-inset-left)); padding-right: max(14px, env(safe-area-inset-right)); }
+  .quick-search-box { gap: 8px; padding-left: 12px; }
+  .quick-search-box input { min-width: 0; font-size: 16px; }
+  .quick-search-submit { padding: 12px 14px; }
+  .provider-section-heading { flex-wrap: wrap; }
+  .video-grid { min-width: 0; }
+  .native-library { padding-left: 16px; padding-right: 16px; }
+  .native-stage { overflow: hidden; }
+}
+
+/* TV / 10-foot navigation: make keyboard and remote focus obvious and readable. */
+@media (min-width: 1000px) and (hover: none) {
+  :where(button, a, [role="button"], select, input):focus-visible {
+    outline-width: 4px !important;
+    outline-offset: 5px;
+  }
+  .native-controls button {
+    min-width: 52px;
+    min-height: 52px;
+  }
+}
+
+/* Landscape phones and compact TV browsers. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .watch-page { padding-top: 10px !important; padding-bottom: 10px !important; }
+  .watch-content { margin-top: 12px !important; margin-bottom: 12px !important; }
+  .watch-content h1 { font-size: clamp(20px, 4vh, 30px) !important; }
+  video { max-height: 76svh; }
+}
+
+/* Respect device accessibility settings. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+@source "../";

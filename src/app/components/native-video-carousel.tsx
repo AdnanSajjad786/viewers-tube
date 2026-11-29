@@ -57,6 +57,18 @@ export default function NativeVideoCarousel({
         <>
           <div
             className="native-stage"
+            role="group"
+            aria-label="Viewers Tube video carousel. Use left and right arrow keys to change videos."
+            tabIndex={0}
+            onKeyDown={(event) => {
+              if (event.key === "ArrowLeft") {
+                event.preventDefault();
+                move(-1);
+              } else if (event.key === "ArrowRight") {
+                event.preventDefault();
+                move(1);
+              }
+            }}
             onPointerDown={(event) => {
               startX.current = event.clientX;
             }}
@@ -144,7 +156,9 @@ export default function NativeVideoCarousel({
         .native-library-heading p,.native-message { color:#aab2c5; }
         .native-count { color:#9eacc4; white-space:nowrap; }
         .native-message { text-align:center; padding:45px 10px; }
-        .native-stage { height:410px; max-width:1100px; margin:0 auto; position:relative; display:flex; align-items:center; justify-content:center; perspective:1100px; touch-action:pan-y; user-select:none; }
+        .native-stage { height:410px; max-width:1100px; margin:0 auto; position:relative; display:flex; align-items:center; justify-content:center; perspective:1100px; touch-action:pan-y; user-select:none; outline-offset:8px; }
+        .native-card:focus-visible { outline:3px solid #70e5ed; outline-offset:4px; }
+        .native-controls button:focus-visible { outline:3px solid #70e5ed; outline-offset:4px; }
         .native-card { position:absolute; width:min(310px,68vw); height:340px; border:1px solid #34435c; border-radius:19px; padding:0; overflow:hidden; text-align:left; color:white; background:#151e30; box-shadow:0 24px 65px #0009; transition:transform .42s ease,opacity .42s ease; cursor:pointer; text-decoration:none; }
         .native-card-active { border-color:#70e5ed; box-shadow:0 22px 70px #20b8c944; }
         .native-thumb { height:210px; position:relative; background:#202b40; overflow:hidden; }
@@ -160,6 +174,8 @@ export default function NativeVideoCarousel({
         .native-controls button { width:42px; height:42px; border-radius:50%; border:1px solid #52627d; background:#172237; color:white; font-size:22px; cursor:pointer; }
         .native-controls span { color:#aab2c5; font-size:13px; }
         @media(max-width:650px) { .native-stage { height:365px; } .native-card { height:310px; } .native-thumb { height:185px; } .native-library-heading { align-items:start; } }
+        @media(max-width:420px) { .native-stage { height:330px; } .native-card { width:min(270px,76vw); height:292px; } .native-thumb { height:170px; } .native-controls { gap:16px; } }
+        @media(prefers-reduced-motion:reduce) { .native-card { transition:none; } }
         @media(prefers-reduced-motion:reduce) { .native-card { transition:none; } }
       `}</style>
     </section>

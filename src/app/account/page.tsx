@@ -10,6 +10,8 @@ import { ResendVerificationButton } from "./resend-verification-button";
 import { CreatorAccountActions } from "./creator-account-actions";
 import { ChannelEditor } from "./channel-editor";
 import { StorageConnectionForm } from "./storage-connection-form";
+import { IdentityRecoveryCodes } from "@/app/identity-recovery-codes";
+import { IdentityUpdatePanel } from "@/app/identity-update-panel";
 
 export default function AccountPage() {
   return (
@@ -130,6 +132,17 @@ async function AccountDetails() {
         </section>
       )}
 
+      {(profile?.role === "ADMIN" ||
+        (profile?.role === "CREATOR" && !profile.creatorTerminatedAt &&
+          (!profile.creatorSuspendedUntil || new Date(profile.creatorSuspendedUntil) <= new Date())) ||
+        (profile?.role === "VIEWER" && profile.signupType === "CREATOR" &&
+          profile.creatorApplicationStatus === "PENDING")) && (
+        <IdentityUpdatePanel
+          accountType={profile.role === "ADMIN" ? "ADMIN" : "CREATOR"}
+          currentEmail={session.user.email}
+        />
+      )}
+
       {profile?.creatorApplicationStatus === "REJECTED" && (
         <section className="mt-7 rounded-xl border border-rose-400/30 bg-rose-400/5 p-5">
           <h2 className="font-semibold text-rose-200">Creator application not approved</h2>
@@ -141,6 +154,15 @@ async function AccountDetails() {
           <p className="mt-2 text-sm text-slate-300">
             You may submit a new application after reviewing the feedback.
           </p>
+        </section>
+      )}
+
+      {profile?.role === "VIEWER" && profile?.signupType === "CREATOR" && profile?.creatorApplicationStatus === "PENDING" && (
+        <section className="mt-6 rounded-xl border border-cyan-400/20 bg-cyan-400/5 p-5">
+          <h2 className="font-semibold text-cyan-200">Creator applicant identity recovery</h2>
+          <p className="mt-2 text-sm text-slate-300">This protects your existing Creator application without granting Creator privileges or changing its review status.</p>
+          <Link href="/creator/creator-identity-recovery" className="mt-3 inline-flex text-sm font-semibold text-cyan-300 hover:underline">Open Creator Identity Recovery →</Link>
+          <IdentityRecoveryCodes accountType="CREATOR" />
         </section>
       )}
 
@@ -185,6 +207,19 @@ async function AccountDetails() {
         >
           Open Admin Dashboard →
         </Link>
+      )}
+
+      {(profile?.role === "ADMIN" || profile?.role === "CREATOR") && (
+        <section className="mt-6 rounded-xl border border-white/10 bg-black/20 p-5">
+          <h2 className="font-semibold">Account identity recovery</h2>
+          <p className="mt-2 text-sm text-slate-300">Keep recovery access ready before you lose access to your registered mailbox.</p>
+          {profile.role === "ADMIN" ? (
+            <Link href="/admin/admin-identity-recovery" className="mt-3 inline-flex text-sm font-semibold text-emerald-300 hover:underline">Open Admin Identity Recovery →</Link>
+          ) : (
+            <Link href="/creator/creator-identity-recovery" className="mt-3 inline-flex text-sm font-semibold text-cyan-300 hover:underline">Open Creator Identity Recovery →</Link>
+          )}
+          <IdentityRecoveryCodes accountType={profile.role} />
+        </section>
       )}
 
       {profile?.role === "ADMIN" && (

@@ -115,31 +115,41 @@ async function requestComponent(component: ComponentId, action: Action): Promise
       };
     }
 
-    const tokenResponse = await fetch("/api/repair-centre/local-diagnostic-token", {
-      method: "POST",
-      cache: "no-store",
-    });
-    if (!tokenResponse.ok) throw new Error("Administrator token unavailable.");
-    const tokenData = await tokenResponse.json() as { token?: string };
-    if (!tokenData.token) throw new Error("Diagnostic token missing.");
+    const agentUrl = `http://127.0.0.1:8091/${action === "fix" ? "repair" : "diagnose"}`;
+    const requestBody = JSON.stringify(action === "fix"
+      ? { component, confirm: "RESTART_LOCAL_COMPONENT" }
+      : { component });
 
-    const response = await fetch(
-      `http://127.0.0.1:8091/${action === "fix" ? "repair" : "diagnose"}`,
-      {
+    // Obtain a short-lived token and retry exactly once after HTTP 401.
+    // The signer remains the authenticated ADMIN-only Next.js endpoint.
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const tokenResponse = await fetch("/api/repair-centre/local-diagnostic-token", {
+        method: "POST",
+        cache: "no-store",
+      });
+      if (!tokenResponse.ok) {
+        throw new Error(tokenResponse.status === 403
+          ? "Administrator authorization is required for the local diagnostic agent."
+          : `Administrator token unavailable (HTTP ${tokenResponse.status}).`);
+      }
+      const tokenData = await tokenResponse.json() as { token?: string };
+      if (!tokenData.token) throw new Error("Diagnostic token missing.");
+
+      const response = await fetch(agentUrl, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${tokenData.token}`,
         },
-        body: JSON.stringify(action === "fix"
-          ? { component, confirm: "RESTART_LOCAL_COMPONENT" }
-          : { component }),
+        body: requestBody,
         cache: "no-store",
-      }
-    );
-    const data = await response.json() as ComponentResult;
-    if (!response.ok) throw new Error(data.error ?? `Local agent HTTP ${response.status}.`);
-    return data;
+      });
+      if (response.status === 401 && attempt === 0) continue;
+      const data = await response.json() as ComponentResult;
+      if (!response.ok) throw new Error(data.error ?? `Local agent HTTP ${response.status}.`);
+      return data;
+    }
+    throw new Error("Local diagnostic authentication failed after one secure token refresh.");
   }
 
   const response = await fetch("/api/repair-centre/component", {

@@ -59,6 +59,10 @@ export default async function AdminDashboardPage() {
           </span>
         </header>
 
+        <section className="mt-5">
+          <Link href="/admin/admin-identity-recovery" className="inline-flex rounded-lg border border-emerald-300/30 bg-emerald-300/10 px-4 py-3 font-semibold text-emerald-100 hover:bg-emerald-300/20">Admin Identity Recovery →</Link>
+        </section>
+
         <section className="mt-6">
           <Link href="/admin/creators" className="inline-flex rounded-lg bg-emerald-400 px-4 py-3 font-semibold text-slate-950">
             Review Creator applications
@@ -68,6 +72,18 @@ export default async function AdminDashboardPage() {
         <section className="mt-5">
           <Link href="/repair-centre" className="inline-flex rounded-lg border border-cyan-300/30 px-4 py-3 font-semibold text-cyan-200 hover:bg-cyan-300/10">
             Open Repair Centre
+          </Link>
+        </section>
+
+        <section className="mt-5">
+          <Link href="/ai-command-centre" className="inline-flex rounded-lg border border-violet-300/30 bg-violet-300/10 px-4 py-3 font-semibold text-violet-100 hover:bg-violet-300/20">
+            Open AI Command Centre · Gemini + ChatGPT
+          </Link>
+        </section>
+
+        <section className="mt-5">
+          <Link href="/admin/engineering" className="inline-flex rounded-lg border border-emerald-300/30 bg-emerald-300/10 px-4 py-3 font-semibold text-emerald-100 hover:bg-emerald-300/20">
+            Open Engineering Control Centre →
           </Link>
         </section>
 

@@ -130,6 +130,14 @@ model User {
   reviewedPromotionRequests      PromotionAccessRequest[] @relation("PromotionRequestReviewer")
   promotionCampaigns             PromotionCampaign[]
   promotionReviews               PromotionReview[]        @relation("PromotionReviewer")
+  identityRecoveryCodes          IdentityRecoveryCode[]
+  identityRecoverySessions       IdentityRecoverySession[]
+  identityRecoveryChallenges     IdentityRecoveryChallenge[]
+  identityUpdateChallenges       IdentityUpdateChallenge[]
+  identityRecoveryAudits          IdentityRecoveryAudit[]
+  aiConversations                 AIConversation[]
+  aiProviderProfiles              AIProviderProfile[]
+  aiChatAttachments                AIChatAttachment[]
 
   @@index([creatorApplicationStatus, creatorApplicationSubmittedAt])
 }
@@ -214,10 +222,77 @@ model StorageConnection {
   owner                   User                    @relation(fields: [userId], references: [id], onDelete: Cascade)
   videos                  Video[]
   podcastEpisodes         PodcastEpisode[]
+  aiChatAttachments       AIChatAttachment[]
 
   @@index([status])
   @@index([userId, status])
   @@index([userId, isDefault])
+}
+
+model AIProviderProfile {
+  id          String           @id @default(cuid())
+  userId      String
+  provider    String
+  label       String
+  accountHint String?
+  isDefault   Boolean          @default(false)
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  owner       User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  conversations AIConversation[]
+
+  @@unique([userId, provider, label])
+  @@index([userId, provider, isDefault])
+}
+
+model AIConversation {
+  id        String              @id @default(cuid())
+  userId    String
+  provider  String
+  profileId String?
+  title     String              @default("New conversation")
+  createdAt DateTime            @default(now())
+  updatedAt DateTime            @updatedAt
+  owner     User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  profile   AIProviderProfile?  @relation(fields: [profileId], references: [id], onDelete: SetNull)
+  messages  AIMessage[]
+  attachments AIChatAttachment[]
+
+  @@index([userId, provider, updatedAt])
+  @@index([profileId])
+}
+
+model AIMessage {
+  id             String              @id @default(cuid())
+  conversationId String
+  role           String
+  content        String              @db.Text
+  createdAt      DateTime            @default(now())
+  conversation   AIConversation      @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  attachments    AIChatAttachment[]
+
+  @@index([conversationId, createdAt])
+}
+
+model AIChatAttachment {
+  id                 String            @id @default(cuid())
+  userId             String
+  conversationId     String
+  messageId          String?
+  storageConnectionId String
+  objectKey          String            @unique
+  fileName           String
+  mimeType           String
+  sizeBytes          BigInt
+  createdAt          DateTime          @default(now())
+  owner              User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  conversation       AIConversation   @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  message            AIMessage?       @relation(fields: [messageId], references: [id], onDelete: SetNull)
+  storageConnection  StorageConnection @relation(fields: [storageConnectionId], references: [id], onDelete: Restrict)
+
+  @@index([userId, createdAt])
+  @@index([conversationId])
+  @@index([messageId])
 }
 
 model Video {
@@ -685,4 +760,154 @@ model PlatformIncident {
   @@index([status, lastSeenAt])
   @@index([targetType, targetId])
   @@index([actorUserId, lastSeenAt])
+}
+
+
+model IdentityRecoveryCode {
+  id          String   @id @default(cuid())
+  userId      String
+  accountType String
+  codeHash    String   @unique
+  expiresAt   DateTime
+  usedAt      DateTime?
+  activatedAt DateTime?
+  generationTokenHash String?
+  createdAt   DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, accountType, usedAt])
+  @@index([expiresAt])
+  @@index([userId, accountType, activatedAt])
+  @@index([generationTokenHash])
+}
+
+model IdentityRecoverySession {
+  id          String   @id @default(cuid())
+  userId      String
+  accountType String
+  tokenHash   String   @unique
+  expiresAt   DateTime
+  usedAt      DateTime?
+  ipAddress   String?
+  userAgent   String?
+  createdAt   DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, accountType, usedAt])
+  @@index([expiresAt])
+}
+
+model IdentityRecoveryChallenge {
+  id          String   @id @default(cuid())
+  userId      String
+  accountType String
+  newEmail    String
+  codeHash    String
+  attempts    Int      @default(0)
+  expiresAt   DateTime
+  usedAt      DateTime?
+  createdAt   DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, accountType, usedAt])
+  @@index([newEmail])
+  @@index([expiresAt])
+}
+
+model IdentityUpdateChallenge {
+  id          String   @id @default(cuid())
+  userId      String
+  accountType String
+  newEmail    String?
+  codeHash    String
+  attempts    Int      @default(0)
+  expiresAt   DateTime
+  usedAt      DateTime?
+  createdAt   DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, accountType, usedAt])
+  @@index([newEmail])
+  @@index([expiresAt])
+}
+
+model IdentityRecoveryAudit {
+  id          String   @id @default(cuid())
+  userId      String?
+  accountType String
+  action      String
+  ipAddress   String?
+  userAgent   String?
+  createdAt   DateTime @default(now())
+  user        User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+  @@index([accountType, action, createdAt])
+}
+
+model IdentityRecoveryAttempt {
+  id              String   @id @default(cuid())
+  keyHash         String   @unique
+  attempts        Int      @default(0)
+  windowStartedAt DateTime
+  updatedAt       DateTime @updatedAt
+
+  @@index([windowStartedAt])
+}
+
+// Persistent Engineering Control Centre release history.
+// Evidence fields must contain safe summaries only; never store secrets.
+model EngineeringRelease {
+  id          String                  @id @default(cuid())
+  status      String                  @default("RUNNING")
+  startedAt   DateTime                @default(now())
+  completedAt DateTime?
+  gitBranch   String?
+  gitCommit   String?
+  summary     String?
+  gates       EngineeringReleaseGate[]
+  createdAt   DateTime                @default(now())
+  updatedAt   DateTime                @updatedAt
+
+  @@index([status, startedAt])
+  @@index([completedAt])
+}
+
+model EngineeringReleaseGate {
+  id          String                    @id @default(cuid())
+  releaseId   String
+  gateNumber  Int
+  gateKey     String
+  title       String
+  status      String                    @default("PENDING")
+  startedAt   DateTime?
+  completedAt DateTime?
+  output      String?
+  error       String?
+  evidence    Json?
+  attemptCount Int                      @default(0)
+  release     EngineeringRelease        @relation(fields: [releaseId], references: [id], onDelete: Cascade)
+  attempts    EngineeringGateAttempt[]
+  createdAt   DateTime                  @default(now())
+  updatedAt   DateTime                  @updatedAt
+
+  @@unique([releaseId, gateNumber])
+  @@index([releaseId, status])
+}
+
+model EngineeringGateAttempt {
+  id          String                @id @default(cuid())
+  gateId      String
+  attempt     Int
+  status      String
+  startedAt   DateTime              @default(now())
+  completedAt DateTime?
+  output      String?
+  error       String?
+  evidence    Json?
+  gate        EngineeringReleaseGate @relation(fields: [gateId], references: [id], onDelete: Cascade)
+  createdAt   DateTime              @default(now())
+
+  @@unique([gateId, attempt])
+  @@index([gateId, createdAt])
 }
