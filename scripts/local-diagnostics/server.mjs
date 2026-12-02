@@ -2,8 +2,10 @@ import { createServer } from "node:http";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { readFile, writeFile, appendFile } from "node:fs/promises";
+import { readFile, writeFile, mkdir, open, lstat, chmod } from "node:fs/promises";
+import { constants as fsConstants } from "node:fs";
 import path from "node:path";
+import { handleGit, handleConfiguration } from "./engineering-operations.mjs";
 
 const run = promisify(execFile);
 const token = process.env.LOCAL_DIAGNOSTICS_TOKEN;
@@ -246,6 +248,100 @@ async function repair(component) {
 }
 
 
+const aiRepairComponents = new Set([
+  "website", "nextFramework", "apiRuntime", "worker",
+  "workerHeartbeat", "revive", "reviveDatabase", "mediamtx"
+]);
+
+async function runCodeScan() {
+  let stdout = "";
+
+  try {
+    const result = await run(
+      process.execPath,
+      ["scripts/local-diagnostics/application-code-scan.mjs"],
+      {
+        cwd: process.cwd(),
+        timeout: 390000,
+        maxBuffer: 8 * 1024 * 1024
+      }
+    );
+    stdout = result.stdout || "";
+  } catch (error) {
+    stdout = error?.stdout || "";
+    if (!stdout) throw new Error("Application code scanner failed.");
+  }
+
+  let report;
+  try {
+    report = JSON.parse(stdout);
+  } catch {
+    throw new Error("Application code scanner returned invalid JSON.");
+  }
+
+  if (
+    report?.scanner !== "AS Sentinel Application Code Scanner" ||
+    !Array.isArray(report.checks) ||
+    typeof report.filesInspected !== "number"
+  ) {
+    throw new Error("Application code scanner returned an invalid report.");
+  }
+
+  return report;
+}
+
+async function appendAiAudit(event) {
+  if (
+    !event ||
+    event.action !== "allowlisted-local-restart" ||
+    event.administratorConfirmed !== true ||
+    typeof event.component !== "string" ||
+    !aiRepairComponents.has(event.component) ||
+    typeof event.status !== "string" ||
+    typeof event.repaired !== "boolean"
+  ) {
+    throw new Error("Invalid AI repair audit event.");
+  }
+
+  const auditFile = path.resolve(
+    process.cwd(), "..", "ai", "reports", "ai-command-centre-audit.jsonl"
+  );
+
+  const record = {
+    at: new Date().toISOString(),
+    action: event.action,
+    component: event.component,
+    administratorConfirmed: true,
+    status: event.status.slice(0, 40),
+    repaired: event.repaired
+  };
+
+  const auditDirectory = path.dirname(auditFile);
+  await mkdir(auditDirectory, { recursive: true, mode: 0o700 });
+  await chmod(auditDirectory, 0o700);
+  const directoryInfo = await lstat(auditDirectory);
+  if (!directoryInfo.isDirectory() || directoryInfo.isSymbolicLink()) {
+    throw new Error("Unsafe AI audit directory.");
+  }
+  try {
+    const existing = await lstat(auditFile);
+    if (!existing.isFile() || existing.isSymbolicLink()) throw new Error("Unsafe AI audit file.");
+  } catch (error) {
+    if (error?.code !== "ENOENT") throw error;
+  }
+  const handle = await open(auditFile, fsConstants.O_WRONLY | fsConstants.O_APPEND | fsConstants.O_CREAT | fsConstants.O_NOFOLLOW, 0o600);
+  try {
+    await handle.chmod(0o600);
+    await handle.writeFile(JSON.stringify(record) + "\n", "utf8");
+    await handle.sync();
+  } finally {
+    await handle.close();
+  }
+
+  return { ok: true, recorded: true };
+}
+
+
 // Passive local health monitor only. It never restarts services automatically.
 // All repairs must be initiated by an authenticated administrator through /repair
 // after an explicit confirmation in the Admin UI.
@@ -327,7 +423,7 @@ const server = createServer(async (req, res) => {
     return;
   }
 
-  if (req.method !== "POST" || !["/diagnose", "/repair", "/preview"].includes(req.url)) {
+  if (req.method !== "POST" || !["/diagnose", "/repair", "/preview", "/code-scan", "/audit", "/git", "/configuration"].includes(req.url)) {
     res.writeHead(404).end(JSON.stringify({ error: "Not found" }));
     return;
   }
@@ -372,7 +468,7 @@ const server = createServer(async (req, res) => {
   let body = "";
   for await (const chunk of req) {
     body += chunk;
-    if (body.length > 16384) {
+    if (body.length > 65536) {
       res.writeHead(413).end(JSON.stringify({ error: "Request too large" }));
       return;
     }
@@ -380,6 +476,30 @@ const server = createServer(async (req, res) => {
 
   try {
     const payload = JSON.parse(body);
+
+    if (req.url === "/code-scan") {
+      const report = await runCodeScan();
+      res.writeHead(200).end(JSON.stringify(report));
+      return;
+    }
+
+    if (req.url === "/audit") {
+      const result = await appendAiAudit(payload.event);
+      res.writeHead(200).end(JSON.stringify(result));
+      return;
+    }
+
+    if (req.url === "/git") {
+      const result = await handleGit(payload);
+      res.writeHead(200).end(JSON.stringify(result));
+      return;
+    }
+
+    if (req.url === "/configuration") {
+      const result = await handleConfiguration(payload.action === "get" ? "GET" : "POST", payload);
+      res.writeHead(200).end(JSON.stringify(result));
+      return;
+    }
 
     if (req.url === "/preview") {
       const action = payload.action;
@@ -422,9 +542,11 @@ const server = createServer(async (req, res) => {
     const result = await inspect(payload.component);
     res.writeHead(200).end(JSON.stringify(result));
   } catch (error) {
-    res.writeHead(200).end(JSON.stringify({
+    const statusCode = Number.isInteger(error?.statusCode) ? error.statusCode : 500;
+    res.writeHead(statusCode).end(JSON.stringify({
       status: "error",
-      detail: error instanceof Error ? error.message : "Host diagnostic failed.",
+      error: error instanceof Error ? error.message : "Host operation failed.",
+      detail: error instanceof Error ? error.message : "Host operation failed.",
       issues: ["Review host service and container logs."]
     }));
   }

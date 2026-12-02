@@ -20,6 +20,8 @@ const MAX_SIZE = 10 * 1024 * 1024;
 
 export async function POST(request: Request) {
   let client: ReturnType<typeof createB2Client> | undefined;
+  let uploadId: string | undefined;
+  let ownerId: string | undefined;
 
   try {
     const session = await auth.api.getSession({ headers: await headers() });
@@ -113,6 +115,12 @@ export async function POST(request: Request) {
       expiresIn: 900,
     });
   } catch (error) {
+    if (uploadId && ownerId) {
+      await prisma.promotionCreativeUpload.updateMany({
+        where: { id: uploadId, userId: ownerId, status: "UPLOADING" },
+        data: { status: "FAILED" },
+      }).catch(() => undefined);
+    }
     console.error("Promotion image upload initialization failed:", error);
     return NextResponse.json({ error: "Could not start image upload." }, { status: 500 });
   } finally {

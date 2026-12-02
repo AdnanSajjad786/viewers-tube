@@ -36,6 +36,9 @@ export async function GET() {
         id: true,
         title: true,
         description: true,
+        hashtags: true,
+        videoTags: true,
+        collaborators: true,
         isShort: true,
         status: true,
         visibility: true,
@@ -44,11 +47,23 @@ export async function GET() {
         language: true,
         category: true,
         thumbnailUrl: true,
+        audience: true,
+        ageRestricted: true,
+        paidPromotion: true,
+        brandPartnership: true,
+        aiDisclosure: true,
+        recordingDate: true,
+        recordingLocation: true,
+        license: true,
+        embeddingAllowed: true,
+        notificationsEnabled: true,
+        remixAllowed: true,
+        commentsEnabled: true,
         createdAt: true,
         channel: { select: { name: true, owner: { select: { id: true, displayName: true } } } },
         storageConnection: { select: { label: true, bucketName: true } },
         transcodeJob: { select: { status: true } },
-        _count: { select: { renditions: true, comments: true, likes: true } },
+        _count: { select: { renditions: true, comments: true, likes: { where: { reaction: "LIKE" } } } },
       },
     });
 
@@ -56,7 +71,11 @@ export async function GET() {
       role: user.role,
       videos: videos.map((video) => ({
         ...video,
+        thumbnailUrl: video.thumbnailUrl || (video.status === "READY"
+          ? `/api/videos/${encodeURIComponent(video.id)}/thumbnail`
+          : null),
         createdAt: video.createdAt.toISOString(),
+        recordingDate: video.recordingDate?.toISOString() ?? null,
         ownerName: video.channel.owner.displayName,
         channelName: video.channel.name,
         storageLabel: video.storageConnection?.label || video.storageConnection?.bucketName || "No storage connection",
@@ -67,6 +86,14 @@ export async function GET() {
     }, { headers: { "Cache-Control": "private, no-store" } });
   } catch (error) {
     console.error("Studio video listing failed:", error);
-    return NextResponse.json({ error: "Could not load Studio videos." }, { status: 500 });
+    const diagnostic = error instanceof Error
+      ? `${error.name}: ${error.message}`
+      : String(error);
+    return NextResponse.json({
+      error: "Could not load Studio videos.",
+      ...(process.env.NODE_ENV !== "production"
+        ? { diagnostic }
+        : {}),
+    }, { status: 500 });
   }
 }

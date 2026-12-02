@@ -4,6 +4,7 @@ import { randomBytes } from "node:crypto";
 import { auth } from "@/lib/auth";
 import { isEligibleStudioUserById } from "@/lib/creator-access";
 import { prisma } from "@/lib/prisma";
+import { notifyUser } from "@/lib/notifications";
 import { createStreamSecret } from "@/lib/live-stream-auth";
 import { checkRateLimit } from "@/lib/api-protection";
 
@@ -20,8 +21,24 @@ async function getStudioUser() {
   return user;
 }
 
+function publicBase(name: string, protocols: string[]) {
+  const value = process.env[name]?.trim();
+  if (!value) return null;
+  try {
+    const url = new URL(value);
+    if (!protocols.includes(url.protocol) || url.username || url.password) return null;
+    return url.toString().replace(/\/$/, "");
+  } catch { return null; }
+}
+
 async function getLivePathNames() {
-  const base = (process.env.MEDIAMTX_API_URL || "http://127.0.0.1:9997").replace(/\/$/, "");
+  // Never resolve localhost from the deployed Cloudflare Worker: it is the
+  // Worker runtime, not the creator's MediaMTX host.
+  const configuredBase = process.env.MEDIAMTX_API_URL?.trim();
+  const base = (configuredBase || (process.env.NODE_ENV === "development"
+    ? "http://127.0.0.1:9997"
+    : "")).replace(/\/$/, "");
+  if (!base) return new Set<string>();
   try {
     const response = await fetch(`${base}/v3/paths/list`, {
       cache: "no-store",
@@ -40,11 +57,11 @@ export async function GET() {
     const user = await getStudioUser();
     if (!user) return NextResponse.json({ error: "Creator or admin sign-in required." }, { status: 401 });
     const channel = await prisma.channel.findUnique({ where: { userId: user.id }, select: { id: true } });
-    if (!channel) return NextResponse.json({ streams: [], message: "Create a creator channel before starting a live stream." });
+    if (!channel && user.role !== "ADMIN") return NextResponse.json({ streams: [], message: "Create a creator channel before starting a live stream." });
 
     const [streams, livePaths] = await Promise.all([
       prisma.liveStream.findMany({
-        where: { channelId: channel.id },
+        where: user.role === "ADMIN" ? {} : { channelId: channel!.id },
         orderBy: { createdAt: "desc" },
         take: 50,
         select: { id: true, title: true, description: true, streamPath: true, visibility: true, enabled: true, createdAt: true, endedAt: true },
@@ -58,7 +75,9 @@ export async function GET() {
         createdAt: stream.createdAt.toISOString(),
         endedAt: stream.endedAt?.toISOString() || null,
         isLive: stream.enabled && livePaths.has(stream.streamPath),
-        playbackUrl: `http://localhost:8888/${stream.streamPath}/index.m3u8`,
+        playbackUrl: publicBase("MEDIAMTX_HLS_PUBLIC_URL", ["https:"])
+          ? `${publicBase("MEDIAMTX_HLS_PUBLIC_URL", ["https:"])}/${stream.streamPath}/index.m3u8`
+          : "",
       })),
     }, { headers: { "Cache-Control": "private, no-store" } });
   } catch (error) {
@@ -75,6 +94,13 @@ export async function POST(request: Request) {
     if (!user) return NextResponse.json({ error: "Creator or admin sign-in required." }, { status: 401 });
     const channel = await prisma.channel.findUnique({ where: { userId: user.id }, select: { id: true } });
     if (!channel) return NextResponse.json({ error: "A creator channel is required to broadcast." }, { status: 403 });
+    const rtmpBase = publicBase("MEDIAMTX_RTMP_PUBLIC_URL", ["rtmp:", "rtmps:"]);
+    const whipBase = publicBase("MEDIAMTX_WHIP_PUBLIC_URL", ["https:"]);
+    if (!rtmpBase && !whipBase) {
+      return NextResponse.json({
+        error: "Live broadcasting is not configured. Set a public RTMP(S) endpoint for OBS, a public HTTPS WHIP endpoint for browser broadcasting, or both.",
+      }, { status: 503 });
+    }
 
     const body = await request.json();
     const title = typeof body.title === "string" ? body.title.trim() : "";
@@ -91,12 +117,32 @@ export async function POST(request: Request) {
       select: { id: true, title: true, streamPath: true, visibility: true, createdAt: true },
     });
 
-    const publishUrl = `rtmp://localhost:1935/${streamPath}?user=${streamPath}&pass=${encodeURIComponent(secret)}`;
+    const publishUrl = `${rtmpBase}/${streamPath}?user=${encodeURIComponent(streamPath)}&pass=${encodeURIComponent(secret)}`;
+
+    await notifyUser({
+      userId: user.id,
+      type: "LIVE_STREAM_CREATED",
+      title: "Live stream created",
+      message: `Your live stream "${stream.title}" has been created and is ready to configure.`,
+      href: "/studio?tab=Live",
+      preference: "notifyLiveEvents",
+    });
+
     return NextResponse.json({
       stream: { ...stream, createdAt: stream.createdAt.toISOString() },
       publishUrl,
-      playbackUrl: `http://localhost:8888/${streamPath}/index.m3u8`,
-      warning: "The publishing URL contains a secret. Copy it now and do not share it. It will not be shown again.",
+      playbackUrl: publicBase("MEDIAMTX_HLS_PUBLIC_URL", ["https:"])
+        ? `${publicBase("MEDIAMTX_HLS_PUBLIC_URL", ["https:"])}/${streamPath}/index.m3u8`
+        : "",
+      watchUrl: `/watch?provider=viewers_tube_live&id=${encodeURIComponent(stream.id)}`,
+      capabilities: {
+        browser: !!whipBase,
+        obs: !!rtmpBase,
+        playback: !!publicBase("MEDIAMTX_HLS_PUBLIC_URL", ["https:"]),
+      },
+      warning: publishUrl
+        ? "The OBS publishing URL contains a secret. Copy it now and keep it private. It will not be shown again."
+        : "Browser publishing is available. OBS publishing is not configured for this stream.",
     }, { status: 201, headers: { "Cache-Control": "no-store" } });
   } catch (error) {
     console.error("Live stream creation failed:", error);

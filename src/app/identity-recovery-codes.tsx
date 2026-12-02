@@ -3,16 +3,47 @@
 import { useState } from "react";
 
 type AccountType = "ADMIN" | "CREATOR";
-async function readApiResponse(response: Response): Promise<any> {
+
+type RecoveryApiResponse = {
+  error?: string;
+  codes?: string[];
+  confirmationToken?: string;
+  warning?: string;
+  message?: string;
+};
+
+async function readApiResponse(response: Response): Promise<RecoveryApiResponse> {
   const raw = await response.text();
+
   if (!raw.trim()) {
     throw new Error(`The server returned an empty response (HTTP ${response.status}).`);
   }
+
+  let parsed: unknown;
   try {
-    return JSON.parse(raw);
+    parsed = JSON.parse(raw);
   } catch {
     throw new Error(`The server returned an invalid response (HTTP ${response.status}).`);
   }
+
+  if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
+    throw new Error(`The server returned an unexpected response format (HTTP ${response.status}).`);
+  }
+
+  const result = parsed as Record<string, unknown>;
+
+  if (
+    (result.error !== undefined && typeof result.error !== "string") ||
+    (result.codes !== undefined &&
+      (!Array.isArray(result.codes) || !result.codes.every((code) => typeof code === "string"))) ||
+    (result.confirmationToken !== undefined && typeof result.confirmationToken !== "string") ||
+    (result.warning !== undefined && typeof result.warning !== "string") ||
+    (result.message !== undefined && typeof result.message !== "string")
+  ) {
+    throw new Error(`The server returned invalid response fields (HTTP ${response.status}).`);
+  }
+
+  return result as RecoveryApiResponse;
 }
 
 
@@ -34,6 +65,16 @@ export function IdentityRecoveryCodes({ accountType }: { accountType: AccountTyp
       });
       const result = await readApiResponse(response);
       if (!response.ok) throw new Error(result.error || "Could not generate recovery codes.");
+      if (
+        !Array.isArray(result.codes) ||
+        result.codes.length !== 10 ||
+        !result.codes.every((code) => typeof code === "string") ||
+        typeof result.confirmationToken !== "string" ||
+        typeof result.warning !== "string"
+      ) {
+        throw new Error("The server returned incomplete recovery-code data. Please try again.");
+      }
+
       setCodes(result.codes);
       setConfirmationToken(result.confirmationToken);
       setMessage(result.warning);
@@ -52,6 +93,10 @@ export function IdentityRecoveryCodes({ accountType }: { accountType: AccountTyp
       });
       const result = await readApiResponse(response);
       if (!response.ok) throw new Error(result.error || "Could not activate recovery codes.");
+      if (typeof result.message !== "string") {
+        throw new Error("The server did not confirm recovery-code activation.");
+      }
+
       setMessage(result.message);
       setConfirmationToken("");
       setCodes([]);

@@ -51,8 +51,14 @@ export async function DELETE(_request: Request, context: Context) {
       data: { enabled: false, endedAt: new Date(), browserStreamKeyHash: null },
     });
 
-    const base = (process.env.MEDIAMTX_API_URL || "http://127.0.0.1:9997").replace(/\/$/, "");
+    // The Worker must never treat its own localhost as the MediaMTX host.
+    // In development only, the local engine may be reached through loopback.
+    const configuredBase = process.env.MEDIAMTX_API_URL?.trim();
+    const base = (configuredBase || (process.env.NODE_ENV === "development"
+      ? "http://127.0.0.1:9997"
+      : "")).replace(/\/$/, "");
 
+    if (base) {
     // Disconnect an active RTMP/OBS publisher.
     try {
       const response = await fetch(`${base}/v3/rtmp/conns/list`, {
@@ -110,6 +116,7 @@ export async function DELETE(_request: Request, context: Context) {
       }
     } catch (error) {
       console.warn("Could not actively disconnect the WebRTC publisher.", error);
+    }
     }
 
     return NextResponse.json({ success: true, stopped: true });

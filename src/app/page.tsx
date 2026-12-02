@@ -5,6 +5,7 @@ import Image from "next/image";
 import { authClient } from "@/lib/auth-client";
 import NativeVideoCarousel from "@/app/components/native-video-carousel";
 import PublicPodcastsSection from "@/app/components/public-podcasts-section";
+import PublicPostsSection from "@/app/components/public-posts-section";
 
 type Video = {
   id: string;
@@ -387,7 +388,7 @@ export default function Home() {
   }, [translated, videos, language]);
 
   return (
-    <main className="site-shell">
+    <main className="site-shell vt-cinematic-home">
       <header className="topbar">
         <a className="brand" href="#"><span className="brand-symbol">V</span><span>VIEWERS<span className="brand-accent">TUBE</span><small>WATCH · CREATE · SHARE</small></span></a>
         <nav className="main-nav"><a className="active" href="#discover">Discover</a><a href="#trending">Trending</a><a href="#creators">Creators</a><a href="/creator-guidelines">Creator Guidelines</a><a href="/studio">Studio</a>{session && (currentAccountRole === "ADMIN" || currentAccountRole === "CREATOR") && <a href="/repair-centre">Repair Centre</a>}</nav>
@@ -416,6 +417,47 @@ export default function Home() {
           )}
         </div>
       </header>
+
+
+
+      <section className="hero" id="discover">
+        <div className="hero-glow glow-a"/>
+        <div className="hero-copy">
+          <div className="eyebrow"><span className="live-dot"/> ONE WORLD. EVERY VIDEO.</div>
+          <h1>Every story.<br/>Everywhere.<br/><span>One place.</span></h1>
+          <p className="hero-description">Discover videos from around the world. Explore different platforms, languages and cultures through one unified experience.</p>
+          <div className="hero-actions"><a className="join-button large" href="#trending">Explore videos ↗</a><a className="text-link" href="#creators">I&apos;m a creator →</a></div>
+          <div className="hero-proof"><span className="proof-icon">◎</span> Discover content across video platforms</div>
+        </div>
+        <div className="hero-art">
+          <div className="orbit orbit-one"/><div className="orbit orbit-two"/>
+          <div className="hero-frame">
+            <div className="frame-top"><span>VT / GLOBAL DISCOVERY <span className="tv-owner-name">· ADNAN SAJJAD</span></span><span className="quality">ULTRA HD</span></div>
+            <div className="tv-display-row">
+              <div className="tv-speaker tv-speaker-left"><span/><span/><span/><span/><span/><i/></div>
+              <div className="hero-landscape">
+                <div className="tv-world-globe"><div className="tv-world-map"></div><div className="tv-world-orbit"></div></div>
+                <div className="tv-screen-glare"/>
+                <div className="tv-screen-stars"><i/><i/><i/><i/><i/><i/><i/><i/></div>
+                <div className="tv-brand-intro">
+                  <div className="tv-opening-line"><span className="tv-opening-not">NOT </span><span className="tv-word-i">I</span><span className="tv-opening-not">. NOT </span><span className="tv-word-you">YOU</span><span className="tv-opening-not">.</span></div>
+                  <div className="tv-we-logo"><span>V</span><i>=</i><strong>WE.</strong></div>
+                  <div className="tv-brand-title">VIEWERS <span>TUBE.</span></div>
+                  <div className="tv-brand-tagline">ONE WORLD. EVERY VOICE. EVERY STORY.</div>
+                  <div className="tv-brand-divider"/>
+                  <div className="tv-brand-actions">WATCH <b>·</b> CREATE <b>·</b> SHARE</div>
+                </div>
+                <div className="tv-screen-status"><i/> GLOBAL SIGNAL <span>4K UHD</span></div>
+              </div>
+              <div className="tv-speaker tv-speaker-right"><span/><span/><span/><span/><span/><i/></div>
+            </div>
+            <div className="frame-bottom"><span>01 — DISCOVER THE WORLD</span><span>WATCH ANYWHERE ↗</span></div>
+          </div>
+          <div className="float-card float-quality"><span>✦</span><div><strong>Global search</strong><small>MULTI-PLATFORM</small></div></div>
+          <div className="float-card float-ai"><span>文</span><div><strong>Language discovery</strong><small>EXPLORE THE WORLD</small></div></div>
+        </div>
+        <div className="hero-bottom"><span>WATCH · DISCOVER · CONNECT</span><span>SCROLL TO EXPLORE ↓</span><span>EST. 2026</span></div>
+      </section>
 
       <section className="quick-search" aria-label="Quick video search">
         <div className="quick-search-inner">
@@ -458,45 +500,6 @@ export default function Home() {
             Search videos across YouTube, Vimeo and Dailymotion
           </div>
         </div>
-      </section>
-
-      <section className="hero" id="discover">
-        <div className="hero-glow glow-a"/>
-        <div className="hero-copy">
-          <div className="eyebrow"><span className="live-dot"/> ONE WORLD. EVERY VIDEO.</div>
-          <h1>Every story.<br/>Everywhere.<br/><span>One place.</span></h1>
-          <p className="hero-description">Discover videos from around the world. Explore different platforms, languages and cultures through one unified experience.</p>
-          <div className="hero-actions"><a className="join-button large" href="#trending">Explore videos ↗</a><a className="text-link" href="#creators">I&apos;m a creator →</a></div>
-          <div className="hero-proof"><span className="proof-icon">◎</span> Discover content across video platforms</div>
-        </div>
-        <div className="hero-art">
-          <div className="orbit orbit-one"/><div className="orbit orbit-two"/>
-          <div className="hero-frame">
-            <div className="frame-top"><span>VT / GLOBAL DISCOVERY <span className="tv-owner-name">· ADNAN SAJJAD</span></span><span className="quality">ULTRA HD</span></div>
-            <div className="tv-display-row">
-              <div className="tv-speaker tv-speaker-left"><span/><span/><span/><span/><span/><i/></div>
-              <div className="hero-landscape">
-                <div className="tv-world-globe"><div className="tv-world-map"></div><div className="tv-world-orbit"></div></div>
-                <div className="tv-screen-glare"/>
-                <div className="tv-screen-stars"><i/><i/><i/><i/><i/><i/><i/><i/></div>
-                <div className="tv-brand-intro">
-                  <div className="tv-opening-line"><span className="tv-opening-not">NOT </span><span className="tv-word-i">I</span><span className="tv-opening-not">. NOT </span><span className="tv-word-you">YOU</span><span className="tv-opening-not">.</span></div>
-                  <div className="tv-we-logo"><span>V</span><i>=</i><strong>WE.</strong></div>
-                  <div className="tv-brand-title">VIEWERS <span>TUBE.</span></div>
-                  <div className="tv-brand-tagline">ONE WORLD. EVERY VOICE. EVERY STORY.</div>
-                  <div className="tv-brand-divider"/>
-                  <div className="tv-brand-actions">WATCH <b>·</b> CREATE <b>·</b> SHARE</div>
-                </div>
-                <div className="tv-screen-status"><i/> GLOBAL SIGNAL <span>4K UHD</span></div>
-              </div>
-              <div className="tv-speaker tv-speaker-right"><span/><span/><span/><span/><span/><i/></div>
-            </div>
-            <div className="frame-bottom"><span>01 — DISCOVER THE WORLD</span><span>WATCH ANYWHERE ↗</span></div>
-          </div>
-          <div className="float-card float-quality"><span>✦</span><div><strong>Global search</strong><small>MULTI-PLATFORM</small></div></div>
-          <div className="float-card float-ai"><span>文</span><div><strong>Language discovery</strong><small>EXPLORE THE WORLD</small></div></div>
-        </div>
-        <div className="hero-bottom"><span>WATCH · DISCOVER · CONNECT</span><span>SCROLL TO EXPLORE ↓</span><span>EST. 2026</span></div>
       </section>
 
       <NativeVideoCarousel videos={nativeVideos} loading={nativeLoading} />
@@ -799,6 +802,8 @@ export default function Home() {
       </section>
 
       <section className="creator-banner" id="creators"><div><div className="eyebrow">YOUR STORY DESERVES A STAGE</div><h2>Create without<br/><span>limits.</span></h2><p>Build your channel, share your work and grow a community around what you love.</p><a className="join-button large" href={creatorAction.href} aria-label={creatorAction.label}>{creatorAction.label}</a></div><div className="creator-side"><div className="creator-stat"><strong>01</strong><span>Your channel.<br/>Your identity.</span></div><div className="creator-stat"><strong>02</strong><span>Your audience.<br/>Your community.</span></div><div className="creator-stat"><strong>03</strong><span>Your creativity.<br/>Your future.</span></div></div></section>
+
+      <PublicPostsSection />
 
       <footer className="footer"><a className="brand" href="#"><span className="brand-symbol">V</span><span>VIEWERS<span className="brand-accent">TUBE</span><small>WATCH · CREATE · SHARE</small></span></a><div className="footer-credit">Created & founded by <strong>Adnan Sajjad</strong><br/><span>© 2026 Viewers Tube. All rights reserved.</span></div><div className="footer-links"><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/contact">Contact</a><a href="/creator-guidelines">Creator Guidelines</a></div></footer>
     </main>

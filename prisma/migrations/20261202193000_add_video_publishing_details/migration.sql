@@ -1,0 +1,13 @@
+ALTER TABLE "Video"
+  ADD COLUMN "audience" TEXT NOT NULL DEFAULT 'NOT_MADE_FOR_CHILDREN',
+  ADD COLUMN "ageRestricted" BOOLEAN NOT NULL DEFAULT false,
+  ADD COLUMN "paidPromotion" BOOLEAN NOT NULL DEFAULT false,
+  ADD COLUMN "brandPartnership" BOOLEAN NOT NULL DEFAULT false,
+  ADD COLUMN "aiDisclosure" BOOLEAN NOT NULL DEFAULT false,
+  ADD COLUMN "recordingDate" TIMESTAMP(3),
+  ADD COLUMN "recordingLocation" TEXT,
+  ADD COLUMN "license" TEXT NOT NULL DEFAULT 'STANDARD',
+  ADD COLUMN "embeddingAllowed" BOOLEAN NOT NULL DEFAULT true,
+  ADD COLUMN "notificationsEnabled" BOOLEAN NOT NULL DEFAULT true,
+  ADD COLUMN "remixAllowed" BOOLEAN NOT NULL DEFAULT true,
+  ADD COLUMN "commentsEnabled" BOOLEAN NOT NULL DEFAULT true;

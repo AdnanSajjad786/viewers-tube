@@ -67,6 +67,17 @@ export async function POST(request: Request) {
     }
     const title = typeof body.title === "string" ? body.title.trim() : "";
     const description = typeof body.description === "string" ? body.description.trim() : "";
+    const rawHashtags: unknown[] = Array.isArray(body.hashtags) ? body.hashtags : [];
+    const hashtags: string[] = Array.from(new Set<string>(
+      rawHashtags
+        .filter((tag: unknown): tag is string => typeof tag === "string")
+        .map((tag: string) => tag.trim().replace(/^#+/, "").toLowerCase())
+        .filter((tag: string) => /^[\p{L}\p{N}_-]{1,100}$/u.test(tag))
+    ));
+    const hashtagCharacters = hashtags.reduce<number>(
+      (total, tag) => total + tag.length + 1,
+      0
+    );
     const category = typeof body.category === "string" ? body.category.trim() : "";
     const language = typeof body.language === "string" ? body.language.trim() : "";
     const visibility = body.visibility;
@@ -78,8 +89,13 @@ export async function POST(request: Request) {
     }
     const contentType = typeof body.contentType === "string" ? body.contentType : "";
     const isShort = body.isShort === true;
+    const remixAllowed = body.remixAllowed === true;
     const size = Number(body.size);
 
+    if (rawHashtags.length > 200 || hashtagCharacters > 20000 ||
+        rawHashtags.some((tag: unknown) => typeof tag !== "string" || tag.length > 100)) {
+      return NextResponse.json({ error: "Use up to 200 valid hashtags, with a combined maximum of 20,000 characters." }, { status: 400 });
+    }
     if (!title || title.length > 180 || !description || description.length > 5000 ||
         category.length > 80 || language.length > 20 ||
         !["PUBLIC", "UNLISTED", "PRIVATE"].includes(visibility)) {
@@ -108,7 +124,9 @@ export async function POST(request: Request) {
         channelId: channel.id,
         title,
         description,
+        hashtags,
         isShort,
+        remixAllowed,
         category: category || null,
         language: language || null,
         visibility: scheduledAt ? "PRIVATE" : visibility,
@@ -129,13 +147,13 @@ export async function POST(request: Request) {
       ContentType: contentType,
     });
 
-    const uploadUrl = await getSignedUrl(client, command, { expiresIn: 900 });
+    const uploadUrl = await getSignedUrl(client, command, { expiresIn: 3600 });
 
     return NextResponse.json({
       videoId: video.id,
       uploadUrl,
       requiredHeaders: { "Content-Type": contentType },
-      expiresIn: 900,
+      expiresIn: 3600,
     });
   } catch (error) {
     console.error("Video upload initialization failed:", error instanceof Error ? error.message : "Unknown error");

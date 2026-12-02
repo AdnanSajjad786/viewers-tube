@@ -1,21 +1,18 @@
 import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
 import { headers } from "next/headers";
-import { createHmac, randomUUID } from "node:crypto";
+import { randomUUID } from "node:crypto";
 import { DeleteObjectCommand, PutObjectCommand } from "@aws-sdk/client-s3";
 import { createB2Client } from "@/lib/b2-client";
-import { appendFile } from "node:fs/promises";
-import { execFile } from "node:child_process";
-import { promisify } from "node:util";
+import { callLocalDiagnostics, diagnosticsConfigured } from "@/lib/local-diagnostics-vpc";
 import { auth } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
-const origins = new Set(["http://localhost:3001","http://127.0.0.1:3001","http://localhost:8787","http://127.0.0.1:8787"]);
+const origins = new Set(["http://localhost:3001","http://127.0.0.1:3001","http://localhost:8787","http://127.0.0.1:8787","https://web.adnansajjadnew786.workers.dev"]);
 const components = ["website","nextFramework","apiRuntime","worker","workerHeartbeat","revive","reviveDatabase","mediamtx"] as const;
 type Component = typeof components[number];
-const execFileAsync = promisify(execFile);
 
 async function currentAdminId(): Promise<string | null> {
   const h = await headers();
@@ -80,19 +77,14 @@ async function uploadChatAttachments(userId: string, conversationId: string, fil
 }
 function short(v: unknown) { return typeof v === "string" ? v.slice(0, 6000) : ""; }
 
-async function localAgent(component: Component, action: "diagnose"|"repair", origin: string) {
-  const secret = process.env.LOCAL_DIAGNOSTICS_TOKEN;
-  if (!secret || secret.length < 32) throw new Error("Local diagnostics token is not configured in the running web service.");
-  const expiry = Date.now() + 60000;
-  const signature = createHmac("sha256", secret).update(`${expiry}.${origin}`).digest("hex");
-  const response = await fetch(`http://127.0.0.1:8091/${action}`, {
-    method:"POST", cache:"no-store", signal:AbortSignal.timeout(30000),
-    headers:{"Content-Type":"application/json",Origin:origin,Authorization:`Bearer ${expiry}.${signature}`},
-    body:JSON.stringify(action === "repair" ? {component,confirm:"RESTART_LOCAL_COMPONENT"} : {component}),
-  });
-  const data = await response.json().catch(()=>({}));
-  if (!response.ok) throw new Error(data.error || `Local agent HTTP ${response.status}`);
-  return data;
+async function localAgent(component: Component, action: "diagnose"|"repair") {
+  return await callLocalDiagnostics(
+    action === "repair" ? "/repair" : "/diagnose",
+    action === "repair"
+      ? { component, confirm: "RESTART_LOCAL_COMPONENT" }
+      : { component },
+    30000,
+  );
 }
 
 export async function GET(req: Request) {
@@ -121,7 +113,7 @@ export async function GET(req: Request) {
   return NextResponse.json({
     gemini:!!process.env.GEMINI_API_KEY,
     openai:!!process.env.OPENAI_API_KEY,
-    localDiagnostics:!!process.env.LOCAL_DIAGNOSTICS_TOKEN,
+    localDiagnostics:await diagnosticsConfigured(),
     geminiModel:process.env.GEMINI_CHAT_MODEL || "gemini-3.5-flash-lite",
     openaiModel:process.env.OPENAI_MODEL || "gpt-6.2-astra",
     conversations, profiles,
@@ -351,40 +343,28 @@ async function geminiCodeAgent(prompt: string) {
 }
 
 async function runApplicationCodeScan() {
-  let stdout = "";
-  try {
-    const result = await execFileAsync(
-      process.execPath,
-      ["scripts/local-diagnostics/application-code-scan.mjs"],
-      {
-        cwd: process.cwd(),
-        timeout: 240000,
-        maxBuffer: 8 * 1024 * 1024,
-        windowsHide: true,
-      }
-    );
-    stdout = result.stdout;
-  } catch (error) {
-    const scanError = error as { stdout?: string; message?: string };
-    stdout = scanError.stdout || "";
-    if (!stdout) throw new Error(scanError.message || "Code scanner failed.");
+  const report = await callLocalDiagnostics<Record<string, unknown>>(
+    "/code-scan", {}, 400000,
+  );
+  if (
+    report.scanner !== "AS Sentinel Application Code Scanner" ||
+    !Array.isArray(report.checks) ||
+    typeof report.filesInspected !== "number" ||
+    typeof report.timestamp !== "string"
+  ) {
+    throw new Error("Linux application scanner returned an invalid report.");
   }
-
-  try {
-    return JSON.parse(stdout) as {
-      scanner: string;
-      version: string;
-      timestamp: string;
-      project: string;
-      filesInspected: number;
-      checks: Array<{name: string; passed: boolean; output?: string}>;
-      skippedChecks?: Array<{name: string; reason: string}>;
-      summary: {passed: number; failed: number};
-      safety: Record<string, boolean>;
-    };
-  } catch {
-    throw new Error("Code scanner did not return a valid JSON report.");
-  }
+  return report as {
+    scanner: string;
+    version: string;
+    timestamp: string;
+    project: string;
+    filesInspected: number;
+    checks: Array<{name: string; passed: boolean; output?: string}>;
+    skippedChecks?: Array<{name: string; reason: string}>;
+    summary: {passed: number; failed: number};
+    safety: Record<string, boolean>;
+  };
 }
 
 async function openai(prompt:string) {
@@ -469,16 +449,22 @@ export async function POST(req:Request) {
     if(body.action==="diagnose" || body.action==="repair") {
       if(!components.includes(body.component)) return NextResponse.json({error:"Component is not allowlisted."},{status:400});
       if(body.action==="repair" && body.confirm!=="RESTART_LOCAL_COMPONENT") return NextResponse.json({error:"Explicit confirmation required."},{status:400});
-      const result=await localAgent(body.component,body.action,origin);
+      const result=await localAgent(body.component,body.action);
       if (body.action === "repair") {
         try {
-          await appendFile("/home/adnan/viewers-tube/ai/reports/ai-command-centre-audit.jsonl", JSON.stringify({
+          await callLocalDiagnostics("/audit", { event: {
             at: new Date().toISOString(), action: "allowlisted-local-restart", component: body.component,
-            administratorConfirmed: true, status: result.status || "unknown", repaired: Boolean(result.repaired),
-          }) + "\n", { mode: 0o600 });
+            administratorConfirmed: true, status: typeof result.status === "string" ? result.status : "unknown",
+            repaired: result.repaired === true,
+          } }, 15000);
         } catch (auditError) {
           console.error("AI Command Centre audit append failed:", auditError instanceof Error ? auditError.message : "unknown error");
+          return NextResponse.json({
+            ...result,
+            audit: { recorded: false, error: auditError instanceof Error ? auditError.message : "Audit write failed." },
+          }, { status: 502, headers: { "Cache-Control": "no-store, private" } });
         }
+        return NextResponse.json({ ...result, audit: { recorded: true } }, { headers: { "Cache-Control": "no-store, private" } });
       }
       return NextResponse.json(result,{headers:{"Cache-Control":"no-store, private"}});
     }

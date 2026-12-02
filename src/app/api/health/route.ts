@@ -7,9 +7,12 @@ export async function GET() {
     await prisma.$queryRaw`SELECT 1`;
     return NextResponse.json({ status: "ok", database: "connected" });
   } catch (error) {
-    console.error("[health] Prisma database error:", error);
+    const e = error instanceof Error ? error : new Error(String(error));
+    console.error("[health] Prisma database error:", e.name, e.message, e.stack);
     return NextResponse.json(
-      { status: "error", database: "unavailable" },
+      { status: "error", database: "unavailable", diagnostic: {
+        name: e.name, message: e.message, stack: (e.stack || "").slice(0, 1800)
+      }},
       { status: 503 }
     );
   }

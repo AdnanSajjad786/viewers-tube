@@ -83,6 +83,28 @@ export async function POST(request: Request, context: Context) {
       );
     }
 
+    // Validate the public WHIP endpoint before rotating or issuing credentials.
+    const whipBase = process.env.MEDIAMTX_WHIP_PUBLIC_URL?.trim();
+    let whipUrl: string;
+
+    try {
+      if (!whipBase) throw new Error("Missing WHIP endpoint");
+      const base = new URL(whipBase);
+      if (
+        base.protocol !== "https:" ||
+        base.username ||
+        base.password
+      ) {
+        throw new Error("Invalid WHIP endpoint");
+      }
+      whipUrl = new URL(`/${stream.streamPath}/whip`, base).toString();
+    } catch {
+      return NextResponse.json(
+        { error: "Browser broadcasting is not configured. Set MEDIAMTX_WHIP_PUBLIC_URL to a valid public HTTPS endpoint." },
+        { status: 503, headers: { "Cache-Control": "no-store" } },
+      );
+    }
+
     const { secret, hash } = createStreamSecret();
 
     await prisma.liveStream.update({
@@ -95,6 +117,7 @@ export async function POST(request: Request, context: Context) {
         username: stream.streamPath,
         password: secret,
         whipPath: `/${stream.streamPath}/whip`,
+        whipUrl,
       },
       {
         headers: { "Cache-Control": "no-store" },

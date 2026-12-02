@@ -19,6 +19,7 @@ type LiveStream = {
 type CreatedStream = {
   publishUrl: string;
   playbackUrl: string;
+  watchUrl: string;
   warning: string;
 };
 
@@ -248,7 +249,10 @@ export function StudioLivePanel() {
         });
       }
 
-      const whipUrl = `http://localhost:8889${credentials.whipPath}`;
+      const whipUrl = typeof credentials.whipUrl === "string" ? credentials.whipUrl : "";
+      if (!whipUrl || !whipUrl.startsWith("https://")) {
+        throw new Error("Browser broadcasting is not configured. Ask the administrator to set MEDIAMTX_WHIP_PUBLIC_URL.");
+      }
       const authorization = btoa(`${credentials.username}:${credentials.password}`);
 
       const response = await fetch(whipUrl, {
@@ -305,9 +309,10 @@ export function StudioLivePanel() {
       if (!response.ok) throw new Error(data.error || "Could not create stream.");
 
       setCreated({
-        publishUrl: data.publishUrl,
-        playbackUrl: data.playbackUrl,
-        warning: data.warning,
+        publishUrl: typeof data.publishUrl === "string" ? data.publishUrl : "",
+        playbackUrl: typeof data.playbackUrl === "string" ? data.playbackUrl : "",
+        watchUrl: typeof data.watchUrl === "string" ? data.watchUrl : "",
+        warning: typeof data.warning === "string" ? data.warning : "Stream created.",
       });
       setTitle("");
       setDescription("");
@@ -463,14 +468,28 @@ export function StudioLivePanel() {
 
       {created && (
         <div className="space-y-2 rounded-lg border border-cyan-300/25 bg-cyan-300/5 p-3">
-          <p className="text-xs font-semibold text-cyan-200">Your one-time OBS publishing URL</p>
-          <code className="block break-all rounded bg-black/30 p-2 text-[11px] text-white">{created.publishUrl}</code>
+          {created.publishUrl ? (
+            <>
+              <p className="text-xs font-semibold text-cyan-200">One-time OBS publishing URL</p>
+              <code className="block break-all rounded bg-black/30 p-2 text-[11px] text-white">{created.publishUrl}</code>
+              <button onClick={() => void copy(created.publishUrl)} className="rounded border border-white/15 px-3 py-1.5 text-xs">Copy OBS URL</button>
+              <p className="text-[11px] text-slate-400">In OBS: Settings → Stream → Service: Custom. Paste the full URL as the server URL and leave Stream Key empty.</p>
+            </>
+          ) : (
+            <p className="text-xs text-cyan-100">Browser publishing is available. OBS publishing has not been configured.</p>
+          )}
           <div className="flex flex-wrap gap-2">
-            <button onClick={() => void copy(created.publishUrl)} className="rounded border border-white/15 px-3 py-1.5 text-xs">Copy OBS URL</button>
-            <button onClick={() => void copy(created.playbackUrl)} className="rounded border border-white/15 px-3 py-1.5 text-xs">Copy playback URL</button>
+            {created.playbackUrl && (
+              <button onClick={() => void copy(created.playbackUrl)} className="rounded border border-white/15 px-3 py-1.5 text-xs">Copy HLS URL</button>
+            )}
+            {created.watchUrl && (
+              <>
+                <a href={created.watchUrl} target="_blank" rel="noreferrer" className="rounded border border-white/15 px-3 py-1.5 text-xs text-cyan-100">Open VIEWERS TUBE player</a>
+                <button onClick={() => void copy(new URL(created.watchUrl, window.location.origin).toString())} className="rounded border border-white/15 px-3 py-1.5 text-xs">Copy watch link</button>
+              </>
+            )}
           </div>
           <p className="text-[11px] text-amber-200">{created.warning}</p>
-          <p className="text-[11px] text-slate-400">In OBS: Settings → Stream → Service: Custom. Paste the full URL as the server URL and leave Stream Key empty.</p>
         </div>
       )}
 
@@ -495,13 +514,21 @@ export function StudioLivePanel() {
                 <td className="px-3 py-2">
                   <span className="font-medium text-white">{stream.title}</span>
                   <span className="mt-0.5 block font-mono text-[10px] text-slate-500">{stream.streamPath}</span>
+                  <a
+                    href={`/watch?provider=viewers_tube_live&id=${encodeURIComponent(stream.id)}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-1 inline-block text-[10px] text-cyan-200 underline"
+                  >
+                    Open VIEWERS TUBE player
+                  </a>
                 </td>
                 <td className="px-3 py-2 text-slate-300">Public</td>
                 <td className="px-3 py-2">
                   {stream.isLive ? <span className="font-semibold text-rose-300">LIVE</span> : stream.enabled ? <span className="text-amber-200">Waiting for publisher</span> : <span className="text-slate-500">Stopped</span>}
                 </td>
                 <td className="px-3 py-2">
-                  <button onClick={() => void copy(stream.playbackUrl)} className="text-cyan-200 underline">Copy HLS URL</button>
+                  <button disabled={!stream.playbackUrl} onClick={() => void copy(stream.playbackUrl)} className="text-cyan-200 underline disabled:opacity-40">{stream.playbackUrl ? "Copy HLS URL" : "HLS endpoint not configured"}</button>
                 </td>
                 <td className="space-x-2 px-3 py-2">
                   {stream.enabled && (
@@ -535,7 +562,7 @@ export function StudioLivePanel() {
       </div>
 
       <p className="text-[11px] leading-relaxed text-slate-500">
-        Browser camera publishing currently targets this laptop&apos;s local MediaMTX server. Public internet broadcasting requires a public server address, HTTPS/reverse proxy, firewall configuration and sufficient upload bandwidth.
+        Browser camera publishing requires a configured public HTTPS WHIP endpoint. OBS publishing requires a configured public RTMP(S) endpoint.
       </p>
     </div>
   );

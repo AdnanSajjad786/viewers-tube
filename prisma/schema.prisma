@@ -89,55 +89,69 @@ enum LiveStreamVisibility {
 }
 
 model User {
-  id                             String                   @id @default(cuid())
-  email                          String                   @unique
-  username                       String                   @unique
-  passwordHash                   String?
-  displayName                    String
-  firstName                      String?
-  lastName                       String?
-  dateOfBirth                    String?
-  gender                         String?
-  country                        String?
-  emailVerified                  Boolean                  @default(false)
-  image                          String?
-  role                           UserRole                 @default(VIEWER)
-  signupType                     AccountType              @default(VIEWER)
-  creatorAgreementVersion        String?
-  creatorAgreementAcceptedAt     DateTime?
-  creatorApplicationStatus       CreatorApplicationStatus @default(NOT_APPLIED)
-  creatorApplicationSubmittedAt  DateTime?
-  creatorApplicationReviewedAt   DateTime?
-  creatorApplicationReviewedById String?
-  creatorApplicationReviewNote   String?
-  creatorSuspendedUntil          DateTime?
-  creatorTerminatedAt            DateTime?
-  creatorEmailVerifiedNotifiedAt DateTime?
+  id                               String                      @id @default(cuid())
+  email                            String                      @unique
+  username                         String                      @unique
+  passwordHash                     String?
+  displayName                      String
+  firstName                        String?
+  lastName                         String?
+  dateOfBirth                      String?
+  gender                           String?
+  country                          String?
+  emailVerified                    Boolean                     @default(false)
+  image                            String?
+  role                             UserRole                    @default(VIEWER)
+  signupType                       AccountType                 @default(VIEWER)
+  creatorAgreementVersion          String?
+  creatorAgreementAcceptedAt       DateTime?
+  creatorApplicationStatus         CreatorApplicationStatus    @default(NOT_APPLIED)
+  creatorApplicationSubmittedAt    DateTime?
+  creatorApplicationReviewedAt     DateTime?
+  creatorApplicationReviewedById   String?
+  creatorApplicationReviewNote     String?
+  creatorSuspendedUntil            DateTime?
+  creatorTerminatedAt              DateTime?
+  creatorEmailVerifiedNotifiedAt   DateTime?
   creatorStorageVerifiedNotifiedAt DateTime?
-  createdAt                      DateTime                 @default(now())
-  updatedAt                      DateTime                 @updatedAt
-  channel                        Channel?
-  likes                          VideoLike[]
-  comments                       Comment[]
-  subscriptions                  Subscription[]
-  accounts                       Account[]
-  sessions                       Session[]
-  moderationStrikes              ModerationStrike[]       @relation("StrikeOwner")
-  moderationAppeals              ModerationAppeal[]       @relation("AppealAuthor")
-  creatorTerminations            CreatorTermination[]     @relation("CreatorTerminationOwner")
-  storageConnections             StorageConnection[]
-  promotionAccessRequests        PromotionAccessRequest[] @relation("PromotionApplicant")
-  reviewedPromotionRequests      PromotionAccessRequest[] @relation("PromotionRequestReviewer")
-  promotionCampaigns             PromotionCampaign[]
-  promotionReviews               PromotionReview[]        @relation("PromotionReviewer")
-  identityRecoveryCodes          IdentityRecoveryCode[]
-  identityRecoverySessions       IdentityRecoverySession[]
-  identityRecoveryChallenges     IdentityRecoveryChallenge[]
-  identityUpdateChallenges       IdentityUpdateChallenge[]
-  identityRecoveryAudits          IdentityRecoveryAudit[]
-  aiConversations                 AIConversation[]
-  aiProviderProfiles              AIProviderProfile[]
+  createdAt                        DateTime                    @default(now())
+  updatedAt                        DateTime                    @updatedAt
+  channel                          Channel?
+  likes                            VideoLike[]
+  videoReports                     VideoReport[]
+  comments                         Comment[]
+  subscriptions                    Subscription[]
+  accounts                         Account[]
+  sessions                         Session[]
+  moderationStrikes                ModerationStrike[]          @relation("StrikeOwner")
+  moderationAppeals                ModerationAppeal[]          @relation("AppealAuthor")
+  creatorTerminations              CreatorTermination[]        @relation("CreatorTerminationOwner")
+  storageConnections               StorageConnection[]
+  promotionAccessRequests          PromotionAccessRequest[]    @relation("PromotionApplicant")
+  reviewedPromotionRequests        PromotionAccessRequest[]    @relation("PromotionRequestReviewer")
+  promotionCampaigns               PromotionCampaign[]
+  promotionReviews                 PromotionReview[]           @relation("PromotionReviewer")
+  identityRecoveryCodes            IdentityRecoveryCode[]
+  identityRecoverySessions         IdentityRecoverySession[]
+  identityRecoveryChallenges       IdentityRecoveryChallenge[]
+  identityUpdateChallenges         IdentityUpdateChallenge[]
+  identityRecoveryAudits           IdentityRecoveryAudit[]
+  aiConversations                  AIConversation[]
+  aiProviderProfiles               AIProviderProfile[]
   aiChatAttachments                AIChatAttachment[]
+  bookmarks                        Bookmark[]
+  watchHistoryPaused               Boolean                     @default(false)
+  watchHistory                     WatchHistory[]
+  notifications                    Notification[]
+  playbackEvents                   VideoPlaybackEvent[]
+  creatorDefaultVisibility         String                      @default("PUBLIC")
+  creatorDefaultLanguage           String                      @default("en")
+  creatorCommentsEnabled           Boolean                     @default(true)
+  notifyUploadStatus               Boolean                     @default(true)
+  notifyLiveEvents                 Boolean                     @default(true)
+  notifyPublishing                 Boolean                     @default(true)
+  playlists                        Playlist[]
+  studioWorkspaceItems             StudioWorkspaceItem[]
 
   @@index([creatorApplicationStatus, creatorApplicationSubmittedAt])
 }
@@ -230,15 +244,15 @@ model StorageConnection {
 }
 
 model AIProviderProfile {
-  id          String           @id @default(cuid())
-  userId      String
-  provider    String
-  label       String
-  accountHint String?
-  isDefault   Boolean          @default(false)
-  createdAt   DateTime         @default(now())
-  updatedAt   DateTime         @updatedAt
-  owner       User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id            String           @id @default(cuid())
+  userId        String
+  provider      String
+  label         String
+  accountHint   String?
+  isDefault     Boolean          @default(false)
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+  owner         User             @relation(fields: [userId], references: [id], onDelete: Cascade)
   conversations AIConversation[]
 
   @@unique([userId, provider, label])
@@ -246,16 +260,16 @@ model AIProviderProfile {
 }
 
 model AIConversation {
-  id        String              @id @default(cuid())
-  userId    String
-  provider  String
-  profileId String?
-  title     String              @default("New conversation")
-  createdAt DateTime            @default(now())
-  updatedAt DateTime            @updatedAt
-  owner     User                @relation(fields: [userId], references: [id], onDelete: Cascade)
-  profile   AIProviderProfile?  @relation(fields: [profileId], references: [id], onDelete: SetNull)
-  messages  AIMessage[]
+  id          String             @id @default(cuid())
+  userId      String
+  provider    String
+  profileId   String?
+  title       String             @default("New conversation")
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @updatedAt
+  owner       User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  profile     AIProviderProfile? @relation(fields: [profileId], references: [id], onDelete: SetNull)
+  messages    AIMessage[]
   attachments AIChatAttachment[]
 
   @@index([userId, provider, updatedAt])
@@ -263,32 +277,32 @@ model AIConversation {
 }
 
 model AIMessage {
-  id             String              @id @default(cuid())
+  id             String             @id @default(cuid())
   conversationId String
   role           String
-  content        String              @db.Text
-  createdAt      DateTime            @default(now())
-  conversation   AIConversation      @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  content        String             @db.Text
+  createdAt      DateTime           @default(now())
+  conversation   AIConversation     @relation(fields: [conversationId], references: [id], onDelete: Cascade)
   attachments    AIChatAttachment[]
 
   @@index([conversationId, createdAt])
 }
 
 model AIChatAttachment {
-  id                 String            @id @default(cuid())
-  userId             String
-  conversationId     String
-  messageId          String?
+  id                  String            @id @default(cuid())
+  userId              String
+  conversationId      String
+  messageId           String?
   storageConnectionId String
-  objectKey          String            @unique
-  fileName           String
-  mimeType           String
-  sizeBytes          BigInt
-  createdAt          DateTime          @default(now())
-  owner              User              @relation(fields: [userId], references: [id], onDelete: Cascade)
-  conversation       AIConversation   @relation(fields: [conversationId], references: [id], onDelete: Cascade)
-  message            AIMessage?       @relation(fields: [messageId], references: [id], onDelete: SetNull)
-  storageConnection  StorageConnection @relation(fields: [storageConnectionId], references: [id], onDelete: Restrict)
+  objectKey           String            @unique
+  fileName            String
+  mimeType            String
+  sizeBytes           BigInt
+  createdAt           DateTime          @default(now())
+  owner               User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  conversation        AIConversation    @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  message             AIMessage?        @relation(fields: [messageId], references: [id], onDelete: SetNull)
+  storageConnection   StorageConnection @relation(fields: [storageConnectionId], references: [id], onDelete: Restrict)
 
   @@index([userId, createdAt])
   @@index([conversationId])
@@ -296,39 +310,96 @@ model AIChatAttachment {
 }
 
 model Video {
-  id                  String             @id @default(cuid())
-  channelId           String
-  title               String
-  description         String?
-  isShort             Boolean            @default(false)
-  videoUrl            String?
-  storageConnectionId String?
-  storageKey          String?
-  contentType         String?
-  sizeBytes           BigInt?
-  thumbnailUrl        String?
-  language            String?
-  category            String?
-  status              VideoStatus        @default(PROCESSING)
-  visibility          VideoVisibility    @default(PUBLIC)
-  scheduledAt         DateTime?
-  scheduledVisibility VideoVisibility?
-  createdAt           DateTime           @default(now())
-  updatedAt           DateTime           @updatedAt
-  removedAt           DateTime?
-  removalReason       String?
-  channel             Channel            @relation(fields: [channelId], references: [id])
-  storageConnection   StorageConnection? @relation(fields: [storageConnectionId], references: [id], onDelete: Restrict)
-  renditions          VideoRendition[]
-  transcodeJob        TranscodeJob?
-  likes               VideoLike[]
-  comments            Comment[]
-  moderationStrikes   ModerationStrike[]
+  id                   String               @id @default(cuid())
+  channelId            String
+  title                String
+  description          String?
+  hashtags             String[]             @default([])
+  videoTags            String[]             @default([])
+  collaborators        String[]             @default([])
+  isShort              Boolean              @default(false)
+  videoUrl             String?
+  storageConnectionId  String?
+  storageKey           String?
+  contentType          String?
+  sizeBytes            BigInt?
+  thumbnailUrl         String?
+  audience             String               @default("NOT_MADE_FOR_CHILDREN")
+  ageRestricted        Boolean              @default(false)
+  paidPromotion        Boolean              @default(false)
+  brandPartnership     Boolean              @default(false)
+  aiDisclosure         Boolean              @default(false)
+  recordingDate        DateTime?
+  recordingLocation    String?
+  license              String               @default("STANDARD")
+  embeddingAllowed     Boolean              @default(true)
+  notificationsEnabled Boolean              @default(true)
+  remixAllowed         Boolean              @default(true)
+  remixOfId            String?
+  commentsEnabled      Boolean              @default(true)
+  language             String?
+  category             String?
+  status               VideoStatus          @default(PROCESSING)
+  visibility           VideoVisibility      @default(PUBLIC)
+  scheduledAt          DateTime?
+  scheduledVisibility  VideoVisibility?
+  createdAt            DateTime             @default(now())
+  updatedAt            DateTime             @updatedAt
+  removedAt            DateTime?
+  removalReason        String?
+  channel              Channel              @relation(fields: [channelId], references: [id])
+  remixOf              Video?               @relation("VideoRemixes", fields: [remixOfId], references: [id], onDelete: SetNull)
+  remixes              Video[]              @relation("VideoRemixes")
+  storageConnection    StorageConnection?   @relation(fields: [storageConnectionId], references: [id], onDelete: Restrict)
+  renditions           VideoRendition[]
+  transcodeJob         TranscodeJob?
+  likes                VideoLike[]
+  reports              VideoReport[]
+  comments             Comment[]
+  moderationStrikes    ModerationStrike[]
+  bookmarks            Bookmark[]
+  watchHistory         WatchHistory[]
+  playbackEvents       VideoPlaybackEvent[]
+  playlistItems        PlaylistItem[]
+  subtitles            VideoSubtitle[]
+  chapters             VideoChapter[]
+  elements             VideoElement[]
+  publishingEvents     VideoPublishingEvent[]
 
   @@index([category, createdAt])
   @@index([isShort, createdAt])
   @@index([status, visibility])
   @@index([storageConnectionId])
+  @@index([remixOfId])
+}
+
+model VideoSubtitle {
+  id           String   @id @default(cuid())
+  videoId      String
+  languageCode String
+  languageName String
+  label        String
+  format       String
+  content      String   @db.Text
+  isDefault    Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  video        Video    @relation(fields: [videoId], references: [id], onDelete: Cascade)
+
+  @@index([videoId, languageCode])
+}
+
+model VideoChapter {
+  id        String   @id @default(cuid())
+  videoId   String
+  title     String
+  startMs   Int
+  position  Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  video     Video    @relation(fields: [videoId], references: [id], onDelete: Cascade)
+
+  @@unique([videoId, position])
+  @@index([videoId, startMs])
 }
 
 model ExternalVideo {
@@ -352,14 +423,58 @@ model ExternalVideo {
   @@index([provider, createdAt])
 }
 
+model Bookmark {
+  id              String        @id @default(cuid())
+  userId          String
+  provider        VideoProvider
+  sourceKey       String
+  videoId         String?
+  externalVideoId String?
+  title           String
+  creator         String
+  description     String?
+  thumbnailUrl    String?
+  canonicalUrl    String
+  collectionName  String        @default("Watch later")
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  user  User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  video Video? @relation(fields: [videoId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, sourceKey])
+  @@index([userId, collectionName, createdAt])
+  @@index([videoId])
+  @@index([provider, externalVideoId])
+}
+
 model VideoLike {
   userId    String
   videoId   String
+  reaction  String   @default("LIKE")
   createdAt DateTime @default(now())
   user      User     @relation(fields: [userId], references: [id])
   video     Video    @relation(fields: [videoId], references: [id])
 
   @@id([userId, videoId])
+  @@index([videoId, reaction])
+}
+
+model VideoReport {
+  id           String    @id @default(cuid())
+  userId       String
+  videoId      String
+  reason       String
+  details      String?
+  status       String    @default("PENDING")
+  createdAt    DateTime  @default(now())
+  reviewedAt   DateTime?
+  reviewerNote String?
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  video        Video     @relation(fields: [videoId], references: [id], onDelete: Cascade)
+
+  @@index([videoId, status, createdAt])
+  @@index([userId, createdAt])
 }
 
 model Subscription {
@@ -762,18 +877,17 @@ model PlatformIncident {
   @@index([actorUserId, lastSeenAt])
 }
 
-
 model IdentityRecoveryCode {
-  id          String   @id @default(cuid())
-  userId      String
-  accountType String
-  codeHash    String   @unique
-  expiresAt   DateTime
-  usedAt      DateTime?
-  activatedAt DateTime?
+  id                  String    @id @default(cuid())
+  userId              String
+  accountType         String
+  codeHash            String    @unique
+  expiresAt           DateTime
+  usedAt              DateTime?
+  activatedAt         DateTime?
   generationTokenHash String?
-  createdAt   DateTime @default(now())
-  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt           DateTime  @default(now())
+  user                User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, accountType, usedAt])
   @@index([expiresAt])
@@ -782,32 +896,32 @@ model IdentityRecoveryCode {
 }
 
 model IdentityRecoverySession {
-  id          String   @id @default(cuid())
+  id          String    @id @default(cuid())
   userId      String
   accountType String
-  tokenHash   String   @unique
+  tokenHash   String    @unique
   expiresAt   DateTime
   usedAt      DateTime?
   ipAddress   String?
   userAgent   String?
-  createdAt   DateTime @default(now())
-  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt   DateTime  @default(now())
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, accountType, usedAt])
   @@index([expiresAt])
 }
 
 model IdentityRecoveryChallenge {
-  id          String   @id @default(cuid())
+  id          String    @id @default(cuid())
   userId      String
   accountType String
   newEmail    String
   codeHash    String
-  attempts    Int      @default(0)
+  attempts    Int       @default(0)
   expiresAt   DateTime
   usedAt      DateTime?
-  createdAt   DateTime @default(now())
-  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt   DateTime  @default(now())
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, accountType, usedAt])
   @@index([newEmail])
@@ -815,16 +929,16 @@ model IdentityRecoveryChallenge {
 }
 
 model IdentityUpdateChallenge {
-  id          String   @id @default(cuid())
+  id          String    @id @default(cuid())
   userId      String
   accountType String
   newEmail    String?
   codeHash    String
-  attempts    Int      @default(0)
+  attempts    Int       @default(0)
   expiresAt   DateTime
   usedAt      DateTime?
-  createdAt   DateTime @default(now())
-  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt   DateTime  @default(now())
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, accountType, usedAt])
   @@index([newEmail])
@@ -858,56 +972,201 @@ model IdentityRecoveryAttempt {
 // Persistent Engineering Control Centre release history.
 // Evidence fields must contain safe summaries only; never store secrets.
 model EngineeringRelease {
-  id          String                  @id @default(cuid())
-  status      String                  @default("RUNNING")
-  startedAt   DateTime                @default(now())
+  id          String                   @id @default(cuid())
+  status      String                   @default("RUNNING")
+  startedAt   DateTime                 @default(now())
   completedAt DateTime?
   gitBranch   String?
   gitCommit   String?
   summary     String?
   gates       EngineeringReleaseGate[]
-  createdAt   DateTime                @default(now())
-  updatedAt   DateTime                @updatedAt
+  createdAt   DateTime                 @default(now())
+  updatedAt   DateTime                 @updatedAt
 
   @@index([status, startedAt])
   @@index([completedAt])
 }
 
 model EngineeringReleaseGate {
-  id          String                    @id @default(cuid())
-  releaseId   String
-  gateNumber  Int
-  gateKey     String
-  title       String
-  status      String                    @default("PENDING")
-  startedAt   DateTime?
-  completedAt DateTime?
-  output      String?
-  error       String?
-  evidence    Json?
+  id           String                   @id @default(cuid())
+  releaseId    String
+  gateNumber   Int
+  gateKey      String
+  title        String
+  status       String                   @default("PENDING")
+  startedAt    DateTime?
+  completedAt  DateTime?
+  output       String?
+  error        String?
+  evidence     Json?
   attemptCount Int                      @default(0)
-  release     EngineeringRelease        @relation(fields: [releaseId], references: [id], onDelete: Cascade)
-  attempts    EngineeringGateAttempt[]
-  createdAt   DateTime                  @default(now())
-  updatedAt   DateTime                  @updatedAt
+  release      EngineeringRelease       @relation(fields: [releaseId], references: [id], onDelete: Cascade)
+  attempts     EngineeringGateAttempt[]
+  createdAt    DateTime                 @default(now())
+  updatedAt    DateTime                 @updatedAt
 
   @@unique([releaseId, gateNumber])
   @@index([releaseId, status])
 }
 
 model EngineeringGateAttempt {
-  id          String                @id @default(cuid())
+  id          String                 @id @default(cuid())
   gateId      String
   attempt     Int
   status      String
-  startedAt   DateTime              @default(now())
+  startedAt   DateTime               @default(now())
   completedAt DateTime?
   output      String?
   error       String?
   evidence    Json?
   gate        EngineeringReleaseGate @relation(fields: [gateId], references: [id], onDelete: Cascade)
-  createdAt   DateTime              @default(now())
+  createdAt   DateTime               @default(now())
 
   @@unique([gateId, attempt])
   @@index([gateId, createdAt])
+}
+
+model WatchHistory {
+  id              String   @id @default(cuid())
+  userId          String
+  videoId         String
+  progressSeconds Int      @default(0)
+  durationSeconds Int?
+  watchedAt       DateTime @default(now())
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  video Video @relation(fields: [videoId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, videoId])
+  @@index([userId, watchedAt])
+  @@index([videoId])
+}
+
+model Notification {
+  id        String    @id @default(cuid())
+  userId    String
+  type      String
+  title     String
+  message   String
+  href      String?
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([userId, readAt])
+}
+
+model VideoPlaybackEvent {
+  id             String   @id @default(cuid())
+  userId         String
+  videoId        String
+  sessionKey     String
+  watchedSeconds Int      @default(0)
+  startedAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  video Video @relation(fields: [videoId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, videoId, sessionKey])
+  @@index([videoId, startedAt])
+  @@index([userId, startedAt])
+}
+
+model Playlist {
+  id          String         @id @default(cuid())
+  userId      String
+  title       String
+  description String?
+  visibility  String         @default("PRIVATE")
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+  owner       User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items       PlaylistItem[]
+
+  @@index([userId, updatedAt])
+}
+
+model PlaylistItem {
+  id         String   @id @default(cuid())
+  playlistId String
+  videoId    String
+  position   Int      @default(0)
+  createdAt  DateTime @default(now())
+  playlist   Playlist @relation(fields: [playlistId], references: [id], onDelete: Cascade)
+  video      Video    @relation(fields: [videoId], references: [id], onDelete: Cascade)
+
+  @@unique([playlistId, videoId])
+  @@index([playlistId, position])
+  @@index([videoId])
+}
+
+enum StudioWorkspaceType {
+  POST
+  COLLABORATION
+  IDEA
+}
+
+model StudioWorkspaceItem {
+  id           String              @id @default(cuid())
+  ownerId      String
+  type         StudioWorkspaceType
+  title        String
+  body         String              @default("")
+  tags         String[]            @default([])
+  status       String              @default("DRAFT")
+  visibility   String              @default("PRIVATE")
+  publishedAt  DateTime?
+  partnerName  String?
+  partnerEmail String?
+  createdAt    DateTime            @default(now())
+  updatedAt    DateTime            @updatedAt
+  owner        User                @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+
+  @@index([ownerId, type, updatedAt])
+  @@index([type, status, visibility, publishedAt])
+  @@index([type, status, updatedAt])
+  @@index([partnerEmail])
+}
+
+
+model VideoElement {
+  id           String   @id
+  videoId      String
+  type         String
+  title        String
+  targetVideoId String?
+  targetUrl    String?
+  startMs      Int
+  durationMs   Int      @default(10000)
+  position     Int
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  video        Video    @relation(fields: [videoId], references: [id], onDelete: Cascade)
+
+  @@index([videoId, position])
+  @@index([targetVideoId])
+}
+
+
+model VideoPublishingEvent {
+  id                       String          @id @default(cuid())
+  videoId                  String
+  actorId                  String
+  previousVisibility       VideoVisibility
+  previousScheduledAt      DateTime?
+  previousScheduledVisibility VideoVisibility?
+  newVisibility            VideoVisibility
+  newScheduledAt           DateTime?
+  newScheduledVisibility   VideoVisibility?
+  createdAt                DateTime        @default(now())
+  rolledBackAt             DateTime?
+  video                    Video           @relation(fields: [videoId], references: [id], onDelete: Cascade)
+
+  @@index([videoId, createdAt])
+  @@index([actorId, createdAt])
 }

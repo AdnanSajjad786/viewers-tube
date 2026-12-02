@@ -182,7 +182,7 @@ export async function GET(request: NextRequest) {
       const token = process.env.VIMEO_ACCESS_TOKEN;
       if (!token) throw new Error("Vimeo access token is missing. Check .env.local.");
       const url = new URL("https://api.vimeo.com/videos");
-      url.searchParams.set("query", isDiscovery ? discoveryQuery : searchQuery);
+      url.searchParams.set("query", isDiscovery ? (category ? discoveryQuery : "latest") : searchQuery);
       url.searchParams.set("per_page", "12");
       url.searchParams.set("sort", isDiscovery ? "date" : "relevant");
       if (isDiscovery) url.searchParams.set("direction", "desc");

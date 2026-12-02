@@ -63,6 +63,14 @@ export function MemberPageFooter() {
           <Link href="/terms" className="hover:text-cyan-300">Terms</Link>
           <Link href="/privacy" className="hover:text-cyan-300">Privacy</Link>
           <Link href="/contact" className="hover:text-cyan-300">Contact</Link>
+          <a
+            href="https://linktr.ee/adnansajjad786"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-cyan-300"
+          >
+            Adnan Sajjad · Linktree ↗
+          </a>
         </nav>
       </div>
     </footer>

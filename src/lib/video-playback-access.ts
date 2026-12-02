@@ -34,6 +34,22 @@ export async function getPlayableVideo(id: string) {
 
   if (video.visibility === "PRIVATE" && !isOwner && !isAdmin) return null;
 
+  if (video.ageRestricted && !isOwner && !isAdmin) {
+    const viewer = session?.user?.id
+      ? await prisma.user.findUnique({
+          where: { id: session.user.id },
+          select: { dateOfBirth: true },
+        })
+      : null;
+    const dob = viewer?.dateOfBirth ? new Date(viewer.dateOfBirth) : null;
+    if (!dob || Number.isNaN(dob.getTime())) return null;
+    const now = new Date();
+    let age = now.getFullYear() - dob.getFullYear();
+    if (now.getMonth() < dob.getMonth() ||
+        (now.getMonth() === dob.getMonth() && now.getDate() < dob.getDate())) age -= 1;
+    if (age < 18) return null;
+  }
+
   if (video.channel.owner.role === "CREATOR") {
     const owner = await prisma.user.findUnique({
       where: { id: video.channel.owner.id },

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { headers } from "next/headers";
 import { auth } from "@/lib/auth";
+import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -21,7 +22,16 @@ export async function POST() {
   }
 
   const session = await auth.api.getSession({ headers: requestHeaders });
-  if (session?.user?.role !== "ADMIN") {
+  if (!session?.user?.id) {
+    return NextResponse.json({ error: "Administrator access required." }, { status: 403 });
+  }
+
+  const user = await prisma.user.findUnique({
+    where: { id: session.user.id },
+    select: { role: true },
+  });
+
+  if (user?.role !== "ADMIN") {
     return NextResponse.json({ error: "Administrator access required." }, { status: 403 });
   }
 

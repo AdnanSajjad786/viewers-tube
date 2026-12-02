@@ -10,6 +10,8 @@ export const runtime = "nodejs";
 
 export async function POST(request: Request) {
   let client: ReturnType<typeof createB2Client> | undefined;
+  let uploadId: string | undefined;
+  let ownerId: string | undefined;
 
   try {
     const session = await auth.api.getSession({ headers: await headers() });
@@ -17,9 +19,11 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Creator account is not eligible." }, { status: 403 });
     }
     if (!session) return NextResponse.json({ error: "Sign in required." }, { status: 401 });
+    ownerId = session.user.id;
+    ownerId = session.user.id;
 
     const body = await request.json();
-    const uploadId = typeof body.uploadId === "string" ? body.uploadId : "";
+    uploadId = typeof body.uploadId === "string" ? body.uploadId : "";
     if (!uploadId) return NextResponse.json({ error: "Invalid upload ID." }, { status: 400 });
 
     const upload = await prisma.promotionCreativeUpload.findFirst({
@@ -40,7 +44,7 @@ export async function POST(request: Request) {
     const result = await client.send(new HeadObjectCommand({
       Bucket: storage.bucketName,
       Key: upload.storageKey,
-    }));
+    }), { abortSignal: AbortSignal.timeout(30_000) });
 
     if (!result.ContentLength ||
         BigInt(result.ContentLength) !== upload.sizeBytes ||
@@ -59,6 +63,12 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ success: true, uploadId: upload.id });
   } catch (error) {
+    if (uploadId && ownerId) {
+      await prisma.promotionCreativeUpload.updateMany({
+        where: { id: uploadId, userId: ownerId, status: "UPLOADING" },
+        data: { status: "FAILED" },
+      }).catch(() => undefined);
+    }
     console.error("Promotion image upload verification failed:", error);
     return NextResponse.json({ error: "Could not verify uploaded image." }, { status: 500 });
   } finally {

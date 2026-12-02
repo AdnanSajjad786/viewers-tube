@@ -34,7 +34,7 @@ export default function ConfigurationRecoveryPanel() {
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Automatic snapshot check failed.");
-      if (result.created) setMessage("Automatic verified restore point updated.");
+      if (result.created) setMessage("New automatic restore point saved and verified.");
       await refresh();
     } catch (e) { setError(e instanceof Error ? e.message : "Automatic snapshot check failed."); }
   }, [refresh]);
@@ -48,7 +48,7 @@ export default function ConfigurationRecoveryPanel() {
   async function act(action: "save" | "restore") {
     if (busy) return;
     if (action === "restore" && !window.confirm(
-      "RESTORE LAST KNOWN CONFIGURATION?\n\nThe current configuration will first be preserved as a temporary safety copy. Files will be checksum-verified after restoration, and the safety copy will be removed only after successful verification. This does not restore source code, secrets, databases or environment files. Continue?"
+      "RESTORE LAST KNOWN CONFIGURATION?\n\nThe current configuration will first be preserved as a permanent retained pre-restore safety copy. Files will be checksum-verified after restoration. The safety copy and all previous restore points will be retained. This does not restore source code, secrets, databases or environment files. Continue?"
     )) return;
     setBusy(true); setError(""); setMessage("");
     try {
@@ -70,7 +70,7 @@ export default function ConfigurationRecoveryPanel() {
         <div>
           <p className="text-xs font-bold uppercase tracking-wider text-emerald-300">Protected local restore points</p>
           <h2 className="mt-1 text-xl font-bold text-emerald-100">Configuration Recovery Centre</h2>
-          <p className="mt-1 text-sm text-slate-400">Latest verified automatic snapshot · SHA-256 checks · pre-restore safety copy.</p>
+          <p className="mt-1 text-sm text-slate-400">Latest verified automatic snapshot · SHA-256 checks · retained pre-restore safety copy.</p>
         </div>
         <button onClick={() => void refresh()} disabled={busy} className="rounded-lg border border-white/20 px-3 py-2 text-sm">Refresh</button>
       </div>
@@ -97,7 +97,7 @@ export default function ConfigurationRecoveryPanel() {
         <h3 className="text-sm font-semibold">Included configuration files</h3>
         <ul className="mt-2 grid gap-1 sm:grid-cols-2">{(data?.files ?? []).map(f => <li key={f} className="break-all font-mono text-xs text-slate-400">{f}</li>)}</ul>
       </div>
-      <p className="mt-4 text-xs leading-5 text-slate-500">Automatic checks run every 30 seconds while this dashboard is open. The newest verified automatic snapshot replaces the previous one only after verification. Storage is local and outside the source tree. Environment files, credentials, secrets, databases and application source are excluded. Restore does not run migrations, install packages, restart services or deploy.</p>
+      <p className="mt-4 text-xs leading-5 text-slate-500">Automatic checks run every 30 seconds while this dashboard is open. Every verified restore point is retained; automatic checks create a new point only when the approved configuration changes. Storage is local and outside the source tree. Environment files, credentials, secrets, databases and application source are excluded. Restore does not run migrations, install packages, restart services or deploy.</p>
     </section>
   );
 }

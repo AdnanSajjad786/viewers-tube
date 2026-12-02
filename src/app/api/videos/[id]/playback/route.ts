@@ -25,7 +25,7 @@ export async function GET(
       },
     });
 
-    if (!video || video.status !== "READY" || !video.storageConnection || !video.storageKey) {
+    if (!video || video.status !== "READY" || video.removedAt !== null || !video.storageConnection || !video.storageKey) {
       return NextResponse.json({ error: "Video is unavailable." }, { status: 404 });
     }
 
@@ -43,6 +43,26 @@ export async function GET(
       !isAdmin
     ) {
       return NextResponse.json({ error: "Video is private." }, { status: 403 });
+    }
+
+    if (video.ageRestricted && !isOwner && !isAdmin) {
+      const viewer = session?.user?.id
+        ? await prisma.user.findUnique({
+            where: { id: session.user.id },
+            select: { dateOfBirth: true },
+          })
+        : null;
+      const dob = viewer?.dateOfBirth ? new Date(viewer.dateOfBirth) : null;
+      if (!dob || Number.isNaN(dob.getTime())) {
+        return NextResponse.json({ error: "Age verification is required for this video." }, { status: 403 });
+      }
+      const now = new Date();
+      let age = now.getFullYear() - dob.getFullYear();
+      if (now.getMonth() < dob.getMonth() ||
+          (now.getMonth() === dob.getMonth() && now.getDate() < dob.getDate())) age -= 1;
+      if (age < 18) {
+        return NextResponse.json({ error: "This video is restricted to adult viewers." }, { status: 403 });
+      }
     }
 
     if (video.channel.owner.role === "CREATOR") {
@@ -68,7 +88,7 @@ export async function GET(
         Bucket: connection.bucketName,
         Key: video.storageKey,
       }),
-      { expiresIn: 120 }
+      { expiresIn: 86400 }
     );
 
     const adaptiveReady =
@@ -77,7 +97,7 @@ export async function GET(
 
     return NextResponse.json({
       url,
-      expiresIn: 120,
+      expiresIn: 86400,
       hlsUrl: adaptiveReady
         ? `/api/videos/${encodeURIComponent(video.id)}/hls/master`
         : null,

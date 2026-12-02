@@ -1,6 +1,12 @@
 import Link from "next/link";
+import { MemberPageHeader, MemberPageFooter } from "@/components/member-page-chrome";
+import { WatchPageActions } from "./watch-page-actions";
+import { WatchInteractions } from "./watch-interactions";
 import { prisma } from "@/lib/prisma";
+import { headers } from "next/headers";
+import { auth } from "@/lib/auth";
 import { NativeVideoPlayer } from "./native-video-player";
+import { NativeLivePlayer } from "./native-live-player";
 
 
 type SearchParams = {
@@ -8,11 +14,24 @@ type SearchParams = {
   id?: string;
   title?: string;
   creator?: string;
+  embed?: string;
 };
 
 function getPlayer(providerInput: string, idInput: string) {
   const provider = providerInput.toLowerCase().trim();
   const rawId = idInput.trim();
+
+  if (provider === "twitch") {
+    if (!/^[A-Za-z0-9_]{1,25}$/.test(rawId)) return null;
+    const channel = encodeURIComponent(rawId);
+    const parent = "web.adnansajjadnew786.workers.dev";
+
+    return {
+      name: "Twitch",
+      embed: `https://player.twitch.tv/?channel=${channel}&parent=${parent}&autoplay=false&muted=true`,
+      original: `https://www.twitch.tv/${channel}`,
+    };
+  }
 
   if (provider === "youtube") {
     if (!/^[A-Za-z0-9_-]{11}$/.test(rawId)) return null;
@@ -67,28 +86,103 @@ export default async function WatchPage({
         select: {
           id: true,
           title: true,
+          description: true,
+          ageRestricted: true,
+          embeddingAllowed: true,
+          paidPromotion: true,
+          brandPartnership: true,
+          aiDisclosure: true,
+          collaborators: true,
           status: true,
           visibility: true,
+          scheduledAt: true,
+          removedAt: true,
+          channel: { select: {
+            id: true,
+            name: true,
+            owner: { select: { id: true, role: true, creatorCommentsEnabled: true, creatorTerminatedAt: true } },
+          } },
+        },
+      })
+    : null;
+
+  const viewerSession = nativeVideo ? await auth.api.getSession({ headers: await headers() }) : null;
+  const viewerAccount = viewerSession?.user?.id
+    ? await prisma.user.findUnique({
+        where: { id: viewerSession.user.id },
+        select: { dateOfBirth: true, role: true },
+      })
+    : null;
+  const viewerBirthDate = viewerAccount?.dateOfBirth ? new Date(viewerAccount.dateOfBirth) : null;
+  const viewerAge = viewerBirthDate && !Number.isNaN(viewerBirthDate.getTime())
+    ? (() => {
+        const now = new Date();
+        let age = now.getFullYear() - viewerBirthDate.getFullYear();
+        if (now.getMonth() < viewerBirthDate.getMonth() ||
+            (now.getMonth() === viewerBirthDate.getMonth() && now.getDate() < viewerBirthDate.getDate())) age -= 1;
+        return age;
+      })()
+    : null;
+  const isVideoOwner = !!(viewerSession?.user?.id && nativeVideo &&
+    nativeVideo.channel.owner.id === viewerSession.user.id);
+  const ageGateBlocked = !!nativeVideo?.ageRestricted &&
+    viewerAge !== null && viewerAge < 18 && !isVideoOwner && viewerAccount?.role !== "ADMIN";
+  const ageGateUnverified = !!nativeVideo?.ageRestricted &&
+    viewerAge === null && !isVideoOwner && viewerAccount?.role !== "ADMIN";
+  const embedBlocked = params.embed === "1" && !!nativeVideo && !nativeVideo.embeddingAllowed;
+
+  const nativeLive = provider === "viewers_tube_live" && params.id
+    ? await prisma.liveStream.findUnique({
+        where: { id: params.id },
+        select: {
+          id: true,
+          title: true,
+          visibility: true,
+          enabled: true,
           channel: { select: { name: true } },
         },
       })
     : null;
 
   const nativeReady = nativeVideo?.status === "READY" &&
-    nativeVideo.visibility !== "PRIVATE";
+    nativeVideo.visibility !== "PRIVATE" &&
+    nativeVideo.removedAt === null &&
+    (!nativeVideo.scheduledAt || nativeVideo.scheduledAt <= new Date()) &&
+    nativeVideo.channel.owner.creatorTerminatedAt === null;
+  const nativeLiveReady = !!nativeLive &&
+    nativeLive.enabled &&
+    nativeLive.visibility === "PUBLIC";
 
   const player = getPlayer(provider, params.id || "");
-  const title = (nativeReady ? nativeVideo.title : params.title || "Video").slice(0, 200);
-  const creator = (nativeReady ? nativeVideo.channel.name : params.creator || "").slice(0, 120);
+  const title = (nativeReady ? nativeVideo.title
+    : nativeLiveReady ? nativeLive.title
+    : params.title || "Video").slice(0, 200);
+  const creator = (nativeReady ? nativeVideo.channel.name
+    : nativeLiveReady ? nativeLive.channel.name
+    : params.creator || "").slice(0, 120);
 
   return (
+    <>
+    <MemberPageHeader variant="account" />
     <main className="watch-page" style={{ minHeight: "100vh", background: "#080b12", color: "#f5f7fb", padding: "32px 5%", fontFamily: "Arial, sans-serif" }}>
       <Link href="/" style={{ color: "#9ba9ff", textDecoration: "none" }}>← Back to Viewers Tube</Link>
       <div className="watch-content" style={{ maxWidth: 1100, margin: "28px auto" }}>
-        <h1 style={{ fontSize: "clamp(24px, 4vw, 38px)", marginBottom: 8 }}>{title}</h1>
-        {creator && <p style={{ color: "#aab2c5", marginBottom: 22 }}>{creator}</p>}
-        {provider === "viewers_tube" ? (
-          nativeReady && nativeVideo ? (
+        {provider === "viewers_tube_live" ? (
+          nativeLiveReady && nativeLive ? (
+            <NativeLivePlayer streamId={nativeLive.id} />
+          ) : (
+            <p style={{ marginTop: 24, color: "#ffb5b5" }}>
+              This VIEWERS TUBE live broadcast is unavailable or has ended.
+            </p>
+          )
+        ) : provider === "viewers_tube" ? (
+          embedBlocked ? (
+            <p style={{ marginTop: 24, color: "#ffb5b5" }}>The creator has disabled embedded playback for this video.</p>
+          ) : ageGateBlocked || ageGateUnverified ? (
+            <p style={{ marginTop: 24, color: "#ffcf8a" }}>
+              This video is age-restricted. {ageGateUnverified ? "Sign in with an account that has a verified date of birth to continue." : "You must be at least 18 to watch this video."}
+            </p>
+          ) : nativeReady && nativeVideo ? (
             <>
               <NativeVideoPlayer videoId={nativeVideo.id} />
               <p style={{ color: "#aab2c5", lineHeight: 1.6, marginTop: 18 }}>
@@ -106,12 +200,9 @@ export default async function WatchPage({
               <div style={{ padding: 28, background: "#151c2b", borderRadius: 14 }}>
                 <h2>TeraBox video</h2>
                 <p style={{ color: "#aab2c5", margin: "12px 0 20px" }}>
-                  This video is hosted on TeraBox. Open it there to watch.
+                  TeraBox playback is not currently supported inside the Viewers Tube player. No external viewing redirect is provided.
                 </p>
-                <a href={player.original} target="_blank" rel="noopener noreferrer"
-                  style={{ display: "inline-block", padding: "12px 18px", borderRadius: 9, background: "#5265df", color: "white", textDecoration: "none" }}>
-                  Open video on TeraBox ↗
-                </a>
+
               </div>
             ) : (
             <>
@@ -128,9 +219,7 @@ export default async function WatchPage({
             <p style={{ color: "#aab2c5", lineHeight: 1.6, marginTop: 18 }}>
               Playing through the official {player.name} player. The video remains hosted by its original owner. Some videos may not allow embedding.
             </p>
-            <a href={player.original} target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", marginTop: 8, padding: "12px 18px", borderRadius: 9, background: "#242b3d", color: "white", textDecoration: "none" }}>
-              Open original on {player.name} ↗
-            </a>
+
             </>
             )}
           </>
@@ -139,7 +228,40 @@ export default async function WatchPage({
             This video link or provider is not supported. Return to Viewers Tube and select another video.
           </p>
         )}
+        <section className="watch-video-information">
+          <h1 style={{ fontSize: "clamp(21px, 3vw, 32px)", margin: "24px 0 8px", lineHeight: 1.25 }}>
+            {title}
+          </h1>
+          {creator && <p style={{ color: "#aab2c5", margin: "0 0 12px" }}>{creator}</p>}
+          {nativeReady && nativeVideo && nativeVideo.collaborators.length > 0 && (
+            <p style={{ color: "#aab2c5", fontSize: 13, margin: "8px 0" }}>
+              In collaboration with: {nativeVideo.collaborators.join(", ")}
+            </p>
+          )}
+          {nativeReady && nativeVideo && (nativeVideo.paidPromotion || nativeVideo.brandPartnership || nativeVideo.aiDisclosure) && (
+            <div aria-label="Video disclosures" style={{ display: "flex", flexWrap: "wrap", gap: 8, margin: "12px 0", color: "#f5d58a", fontSize: 13 }}>
+              {nativeVideo.paidPromotion && <span>Paid promotion</span>}
+              {nativeVideo.brandPartnership && <span>Brand partnership</span>}
+              {nativeVideo.aiDisclosure && <span>AI-generated or altered content</span>}
+            </div>
+          )}
+          <WatchPageActions
+            title={title}
+            shareUrl={`/watch?provider=${encodeURIComponent(provider)}&id=${encodeURIComponent(params.id || "")}`}
+          />
+          {nativeReady && nativeVideo && !ageGateBlocked && !ageGateUnverified && !embedBlocked && (
+            <WatchInteractions
+              videoId={nativeVideo.id}
+              title={title}
+              creator={creator}
+              description={nativeVideo.description}
+              commentsEnabled={nativeVideo.channel.owner.creatorCommentsEnabled}
+            />
+          )}
+        </section>
       </div>
     </main>
+    <MemberPageFooter />
+    </>
   );
 }

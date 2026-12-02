@@ -4,7 +4,7 @@ import type { PrismaClient as PrismaClientType } from "@/generated/prisma/client
 let neonWebSocketSetup: Promise<void> | undefined;
 let nodePrismaClient: PrismaClientType | undefined;
 const clients = new WeakMap<object, PrismaClientType>();
-async function getPrismaClient(): Promise<PrismaClientType> {
+export async function getPrismaClient(): Promise<PrismaClientType> {
   const adapter = () =>
     new PrismaNeon({
       connectionString: process.env.DATABASE_URL!,

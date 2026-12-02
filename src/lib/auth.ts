@@ -11,6 +11,12 @@ const googleClientId = process.env.GOOGLE_CLIENT_ID;
 const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET;
 
 export const auth = betterAuth({
+  logger: {
+    level: "debug",
+    log: (level, message) => {
+      console.error("[BETTER_AUTH_DIAG]", level, String(message).slice(0, 1200));
+    },
+  },
   database: prismaAdapter(prisma, {
     provider: "postgresql",
   }),

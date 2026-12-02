@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { auth } from "@/lib/auth";
 import { isEligibleStudioUserById } from "@/lib/creator-access";
 import { prisma } from "@/lib/prisma";
+import { notifyUser } from "@/lib/notifications";
 import { S3Client, HeadObjectCommand } from "@aws-sdk/client-s3";
 
 
@@ -17,7 +18,75 @@ export async function POST(request: Request) {
     }
     if (!session) return NextResponse.json({ error: "Sign in required." }, { status: 401 });
 
-    const { videoId } = await request.json();
+    const body = await request.json() as Record<string, unknown>;
+    const videoId = body.videoId;
+
+    if (typeof videoId !== "string" || videoId.length > 100) {
+      return NextResponse.json({ error: "Invalid video ID." }, { status: 400 });
+    }
+
+    const rawSubtitles = Array.isArray(body.subtitles) ? body.subtitles : [];
+    const rawChapters = Array.isArray(body.chapters) ? body.chapters : [];
+
+    if (rawSubtitles.length > 10 || rawChapters.length > 100) {
+      return NextResponse.json({ error: "Too many subtitle tracks or chapters." }, { status: 400 });
+    }
+
+    const cleanSubtitles: {
+      languageCode: string; languageName: string; label: string;
+      format: string; content: string; isDefault: boolean;
+    }[] = [];
+
+    for (const raw of rawSubtitles) {
+      if (!raw || typeof raw !== "object") {
+        return NextResponse.json({ error: "Invalid subtitle track." }, { status: 400 });
+      }
+      const item = raw as Record<string, unknown>;
+      const languageCode = typeof item.languageCode === "string" ? item.languageCode.trim() : "";
+      const languageName = typeof item.languageName === "string" ? item.languageName.trim() : "";
+      const label = typeof item.label === "string" ? item.label.trim() : "";
+      const format = typeof item.format === "string" ? item.format.toUpperCase() : "";
+      const content = typeof item.content === "string" ? item.content : "";
+      if (!/^[a-zA-Z0-9-]{2,20}$/.test(languageCode) ||
+          !languageName || languageName.length > 60 ||
+          !label || label.length > 80 ||
+          !["SRT", "VTT"].includes(format) ||
+          !content.trim() || content.length > 1024 * 1024 ||
+          !/(-->|WEBVTT)/i.test(content)) {
+        return NextResponse.json({ error: "A subtitle track has invalid details or content." }, { status: 400 });
+      }
+      cleanSubtitles.push({
+        languageCode, languageName, label, format, content,
+        isDefault: item.isDefault === true,
+      });
+    }
+
+    if (cleanSubtitles.filter(item => item.isDefault).length > 1) {
+      return NextResponse.json({ error: "Only one subtitle track can be the default." }, { status: 400 });
+    }
+
+    const cleanChapters: { title: string; startMs: number; position: number }[] = [];
+    for (let index = 0; index < rawChapters.length; index++) {
+      const raw = rawChapters[index];
+      if (!raw || typeof raw !== "object") {
+        return NextResponse.json({ error: "Invalid chapter." }, { status: 400 });
+      }
+      const item = raw as Record<string, unknown>;
+      const title = typeof item.title === "string" ? item.title.trim() : "";
+      const startMs = item.startMs;
+      if (!title || title.length > 120 ||
+          typeof startMs !== "number" || !Number.isSafeInteger(startMs) ||
+          startMs < 0 || startMs > 86400000) {
+        return NextResponse.json({ error: "A chapter has an invalid title or timestamp." }, { status: 400 });
+      }
+      cleanChapters.push({ title, startMs, position: index });
+    }
+
+    for (let index = 1; index < cleanChapters.length; index++) {
+      if (cleanChapters[index].startMs <= cleanChapters[index - 1].startMs) {
+        return NextResponse.json({ error: "Chapter timestamps must be in increasing order." }, { status: 400 });
+      }
+    }
     if (typeof videoId !== "string" || videoId.length > 100) {
       return NextResponse.json({ error: "Invalid video ID." }, { status: 400 });
     }
@@ -55,16 +124,42 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Uploaded file size or type did not match the upload request." }, { status: 400 });
     }
 
-    await prisma.$transaction(async (tx) => {
+    let transcodeJobQueued = false;
+
+  await prisma.$transaction(async (tx) => {
       // Keep the video PROCESSING until the worker finishes all renditions.
 
+      // Replace metadata atomically on a completion retry.
+      await tx.videoSubtitle.deleteMany({ where: { videoId: video.id } });
+      await tx.videoChapter.deleteMany({ where: { videoId: video.id } });
+
+      if (cleanSubtitles.length) {
+        await tx.videoSubtitle.createMany({
+          data: cleanSubtitles.map(item => ({ ...item, videoId: video.id })),
+        });
+      }
+      if (cleanChapters.length) {
+        await tx.videoChapter.createMany({
+          data: cleanChapters.map(item => ({ ...item, videoId: video.id })),
+        });
+      }
+
       // Queue once; retries must not overwrite an existing job.
-      await tx.transcodeJob.createMany({
-        data: [{ videoId: video.id, status: "PENDING" }],
-        skipDuplicates: true,
-      });
+      const queueResult = await tx.transcodeJob.createMany({
+      data: [{ videoId: video.id, status: "PENDING" }],
+      skipDuplicates: true,
+    });
+    transcodeJobQueued = queueResult.count > 0;
     });
 
+    if (transcodeJobQueued) await notifyUser({
+      userId: session.user.id,
+      type: "UPLOAD_QUEUED",
+      title: "Upload received",
+      message: "Your video upload has been verified and queued for processing.",
+      href: "/studio?tab=Videos",
+      preference: "notifyUploadStatus",
+    });
     return NextResponse.json({ success: true, videoId: video.id });
   } catch (error) {
     console.error("Video upload completion failed:", error instanceof Error ? error.message : "Unknown error");

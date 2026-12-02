@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "build": "next build",
-    "dev": "next dev --webpack",
+    "dev": "next dev",
     "start": "next start",
     "lint": "eslint",
     "worker:transcode": "tsx scripts/transcode-worker-bootstrap.ts",

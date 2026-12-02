@@ -3,6 +3,62 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Hls from "hls.js";
 
+type SubtitleTrack = {
+  id: string;
+  languageCode: string;
+  languageName: string;
+  label: string;
+  format: string;
+  content: string;
+  isDefault: boolean;
+};
+
+type Chapter = {
+  id: string;
+  title: string;
+  startMs: number;
+  position: number;
+};
+
+type VideoElement = {
+  id: string;
+  type: "CARD" | "END_SCREEN_VIDEO" | "END_SCREEN_LINK";
+  title: string;
+  targetVideoId: string | null;
+  targetUrl: string | null;
+  startMs: number;
+  durationMs: number;
+  position: number;
+};
+
+type CaptionCue = { start: number; end: number; text: string };
+
+function parseCaptionCues(content: string): CaptionCue[] {
+  return content.replace(/^\uFEFF/, "").replace(/\r/g, "")
+    .split(/\n\s*\n/)
+    .flatMap(block => {
+      const lines = block.split("\n").map(line => line.trim()).filter(Boolean);
+      const index = lines.findIndex(line => line.includes("-->"));
+      if (index < 0) return [];
+      const timing = lines[index].match(
+        /((?:\d{1,2}:)?\d{2}:\d{2}[,.]\d{1,3})\s*-->\s*((?:\d{1,2}:)?\d{2}:\d{2}[,.]\d{1,3})/
+      );
+      if (!timing) return [];
+      const toSeconds = (value: string) => {
+        const parts = value.replace(",", ".").split(":");
+        const seconds = Number(parts.pop());
+        const minutes = Number(parts.pop());
+        const hours = Number(parts.pop() || 0);
+        return hours * 3600 + minutes * 60 + seconds;
+      };
+      const start = toSeconds(timing[1]);
+      const end = toSeconds(timing[2]);
+      const text = lines.slice(index + 1).join(" ").replace(/<[^>]*>/g, "").trim();
+      return text && end > start ? [{ start, end, text }] : [];
+    })
+    .sort((a, b) => a.start - b.start);
+}
+
 type AudioGraph = {
   context: AudioContext;
   source: MediaElementAudioSourceNode;
@@ -19,10 +75,32 @@ type ExtendedWindow = Window & {
 
 export function NativeVideoPlayer({ videoId }: { videoId: string }) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const playerContainerRef = useRef<HTMLDivElement>(null);
+  const controlsHideTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const graphRef = useRef<AudioGraph | null>(null);
   const frameRef = useRef<number | null>(null);
   const hlsRef = useRef<Hls | null>(null);
+  const lastHistorySaveAt = useRef(0);
+
+  const saveWatchHistory = useCallback(() => {
+    const video = videoRef.current;
+    if (!video || !Number.isFinite(video.currentTime)) return;
+    lastHistorySaveAt.current = Date.now();
+    void fetch("/api/watch-history", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "same-origin",
+      keepalive: true,
+      body: JSON.stringify({
+        videoId,
+        progressSeconds: Math.max(0, Math.floor(video.currentTime)),
+        durationSeconds: Number.isFinite(video.duration)
+          ? Math.max(0, Math.floor(video.duration))
+          : null,
+      }),
+    }).catch((error) => console.error("Watch history update failed:", error));
+  }, [videoId]);
 
   const [playback, setPlayback] = useState<{
     videoId: string;
@@ -39,6 +117,55 @@ export function NativeVideoPlayer({ videoId }: { videoId: string }) {
   const error = playbackError?.videoId === videoId
     ? playbackError.message
     : "";
+
+  // Record real playback time in short, bounded increments.
+  useEffect(() => {
+    const element = videoRef.current;
+    if (!element) return;
+    const sessionKey = (() => {
+      const key = `vt-${videoId}-${Math.random().toString(36).slice(2)}-${Date.now()}`;
+      return key.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 90);
+    })();
+    let last = 0;
+    let pending = 0;
+    let lastSent = Date.now();
+
+    const flush = () => {
+      const seconds = Math.min(30, Math.floor(pending));
+      if (seconds < 1) return;
+      pending -= seconds;
+      lastSent = Date.now();
+      void fetch("/api/video-playback-events", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        keepalive: true,
+        body: JSON.stringify({ videoId, sessionKey, watchedSeconds: seconds }),
+      }).catch(() => {});
+    };
+    const onPlaying = () => { last = element.currentTime; };
+    const onTime = () => {
+      if (!element.paused && !element.seeking && Number.isFinite(element.currentTime)) {
+        const delta = element.currentTime - last;
+        if (delta > 0 && delta <= 3) pending += delta;
+        last = element.currentTime;
+        if (pending >= 15 || Date.now() - lastSent >= 20000) flush();
+      }
+    };
+    const onPause = () => { flush(); };
+    element.addEventListener("playing", onPlaying);
+    element.addEventListener("timeupdate", onTime);
+    element.addEventListener("pause", onPause);
+    element.addEventListener("ended", onPause);
+    return () => {
+      flush();
+      element.removeEventListener("playing", onPlaying);
+      element.removeEventListener("timeupdate", onTime);
+      element.removeEventListener("pause", onPause);
+      element.removeEventListener("ended", onPause);
+    };
+  }, [videoId, url]);
+
   const [qualityLevels, setQualityLevels] = useState<number[]>([]);
   const [quality, setQuality] = useState("auto");
   const [playbackRate, setPlaybackRate] = useState(1);
@@ -51,6 +178,73 @@ export function NativeVideoPlayer({ videoId }: { videoId: string }) {
   const [speaker, setSpeaker] = useState<"both" | "left" | "right">("both");
   const [balance, setBalance] = useState(0);
   const [visualizer, setVisualizer] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [volume, setVolume] = useState(1);
+  const [muted, setMuted] = useState(false);
+  const [controlsVisible, setControlsVisible] = useState(true);
+  const [subtitleTracks, setSubtitleTracks] = useState<SubtitleTrack[]>([]);
+  const [chapters, setChapters] = useState<Chapter[]>([]);
+  const [videoElements, setVideoElements] = useState<VideoElement[]>([]);
+  const [captionsEnabled, setCaptionsEnabled] = useState(false);
+  const [selectedSubtitleId, setSelectedSubtitleId] = useState("");
+  const [activeCaption, setActiveCaption] = useState("");
+  const selectedSubtitle = subtitleTracks.find(track => track.id === selectedSubtitleId);
+  const captionCues = selectedSubtitle ? parseCaptionCues(selectedSubtitle.content) : [];
+
+  const scheduleControlsHide = (delay = 2500) => {
+    if (controlsHideTimer.current) clearTimeout(controlsHideTimer.current);
+    controlsHideTimer.current = setTimeout(() => {
+      const video = videoRef.current;
+      const player = playerContainerRef.current;
+      const hasFocusedControl = !!player?.contains(document.activeElement);
+      if (video && !video.paused && !hasFocusedControl) {
+        setControlsVisible(false);
+      }
+    }, delay);
+  };
+
+  const showPlayerControls = () => {
+    setControlsVisible(true);
+    if (controlsHideTimer.current) clearTimeout(controlsHideTimer.current);
+    if (videoRef.current && !videoRef.current.paused) {
+      scheduleControlsHide(2500);
+    }
+  };
+
+  useEffect(() => {
+    return () => {
+      if (controlsHideTimer.current) clearTimeout(controlsHideTimer.current);
+    };
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    fetch(`/api/videos/${encodeURIComponent(videoId)}/captions`)
+      .then(response => response.ok ? response.json() : null)
+      .then((data: { subtitles?: SubtitleTrack[]; chapters?: Chapter[] } | null) => {
+        if (!active || !data) return;
+        const tracks = Array.isArray(data.subtitles) ? data.subtitles : [];
+        setSubtitleTracks(tracks);
+        setChapters(Array.isArray(data.chapters) ? data.chapters : []);
+        const defaultTrack = tracks.find(track => track.isDefault) || tracks[0];
+        if (defaultTrack) setSelectedSubtitleId(defaultTrack.id);
+      })
+      .catch(() => {});
+    return () => { active = false; };
+  }, [videoId]);
+
+  useEffect(() => {
+    let active = true;
+    fetch(`/api/videos/${encodeURIComponent(videoId)}/elements`, { cache: "force-cache" })
+      .then(response => response.ok ? response.json() : null)
+      .then((data: { elements?: VideoElement[] } | null) => {
+        if (active) setVideoElements(Array.isArray(data?.elements) ? data.elements : []);
+      })
+      .catch(() => {});
+    return () => { active = false; };
+  }, [videoId]);
 
   useEffect(() => {
     let active = true;
@@ -326,48 +520,429 @@ export function NativeVideoPlayer({ videoId }: { videoId: string }) {
   }
 
   if (!url) {
-    return <p style={{ color: "#aab2c5", marginTop: 20 }}>
+    return <p style={{ color: "#536171", marginTop: 20 }}>
       Preparing secure playback...
     </p>;
   }
 
   const panel: React.CSSProperties = {
-    background: "#101827",
-    color: "#f2f7ff",
-    border: "1px solid #293c55",
-    borderRadius: 14,
-    padding: 16,
-    marginTop: 14,
+    background: "linear-gradient(145deg, #f3f6f9, #cbd3dc)",
+    color: "#17212d",
+    border: "1px solid #8b98a6",
+    borderRadius: 11,
+    padding: 12,
+    marginTop: 8,
+    boxShadow: "inset 0 1px 2px rgba(255,255,255,.85), 0 2px 5px rgba(20,30,40,.12)",
   };
 
   const button: React.CSSProperties = {
-    background: "#1b2b40",
-    color: "#eafaff",
-    border: "1px solid #425b77",
-    borderRadius: 9,
-    padding: "9px 13px",
+    background: "linear-gradient(180deg, #f9fbfd, #d8dfe6)",
+    color: "#17212d",
+    border: "1px solid #8996a4",
+    borderRadius: 8,
+    padding: "8px 11px",
     cursor: "pointer",
   };
 
   return (
-    <div>
+    <div
+      className="native-lcd-frame"
+      style={{
+        background: "linear-gradient(145deg, #f8fafc 0%, #aeb8c4 22%, #e8edf2 48%, #8996a5 100%)",
+        border: "1px solid #d5dde6",
+        borderRadius: 20,
+        padding: 9,
+        boxShadow: "0 18px 48px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.9)",
+      }}
+    >
+      <div
+        ref={playerContainerRef}
+        onMouseMove={showPlayerControls}
+        onMouseEnter={showPlayerControls}
+        onMouseLeave={() => scheduleControlsHide(700)}
+        onTouchStart={showPlayerControls}
+        onKeyDown={showPlayerControls}
+        onFocusCapture={showPlayerControls}
+        onBlurCapture={() => scheduleControlsHide(700)}
+        style={{ position: "relative", width: "100%", lineHeight: 0, background: "#000", borderRadius: 10, overflow: "hidden" }}
+      >
       <video
         ref={videoRef}
-        controls
         playsInline
         preload="metadata"
+        onPlay={() => {
+          setIsPlaying(true);
+          saveWatchHistory();
+          scheduleControlsHide(2500);
+        }}
+        onPause={() => {
+          setIsPlaying(false);
+          setControlsVisible(true);
+          if (controlsHideTimer.current) clearTimeout(controlsHideTimer.current);
+          saveWatchHistory();
+        }}
+        onEnded={() => {
+          setIsPlaying(false);
+          setControlsVisible(true);
+          if (controlsHideTimer.current) clearTimeout(controlsHideTimer.current);
+          saveWatchHistory();
+        }}
+        onLoadedMetadata={() => setDuration(videoRef.current?.duration || 0)}
+        onTimeUpdate={() => {
+          const currentTime = videoRef.current?.currentTime ?? 0;
+          setCurrentTime(currentTime);
+          if (videoRef.current && Number.isFinite(videoRef.current.duration)) setDuration(videoRef.current.duration);
+          if (Date.now() - lastHistorySaveAt.current >= 15000) {
+            saveWatchHistory();
+          }
+          if (captionsEnabled) {
+            const cue = captionCues.find(item =>
+              currentTime >= item.start && currentTime < item.end
+            );
+            setActiveCaption(cue?.text || "");
+          } else {
+            setActiveCaption("");
+          }
+        }}
         style={{
           display: "block",
           width: "100%",
           aspectRatio: "16 / 9",
           background: "#000",
-          borderRadius: 14,
+          borderRadius: 10,
           maxHeight: theater ? "none" : undefined,
         }}
       >
         Your browser does not support HTML video playback.
       </video>
 
+      {videoElements
+        .filter(item => currentTime * 1000 >= item.startMs &&
+          currentTime * 1000 < item.startMs + item.durationMs)
+        .slice(0, 2)
+        .map(item => {
+          const href = item.targetVideoId
+            ? `/watch?provider=viewers_tube&id=${encodeURIComponent(item.targetVideoId)}`
+            : item.targetUrl;
+          return (
+            <div key={item.id} style={{
+              position: "absolute",
+              top: item.type === "CARD" ? 16 : "auto",
+              right: 16,
+              bottom: item.type === "CARD" ? "auto" : 78,
+              zIndex: 7,
+              maxWidth: "min(78%, 340px)",
+              padding: 12,
+              borderRadius: 12,
+              background: "rgba(5,12,23,.94)",
+              border: "1px solid rgba(112,229,237,.65)",
+              color: "#fff",
+              boxShadow: "0 8px 28px rgba(0,0,0,.45)",
+              pointerEvents: "auto",
+              lineHeight: 1.35,
+            }}>
+              <div style={{ fontSize: 10, letterSpacing: 1, color: "#78e9ed", fontWeight: 800 }}>
+                {item.type === "CARD" ? "RECOMMENDED" : "UP NEXT"}
+              </div>
+              <div style={{ fontSize: 14, fontWeight: 700, margin: "5px 0 9px", overflowWrap: "anywhere" }}>
+                {item.title}
+              </div>
+              {href && (
+                <a href={href} target={item.targetUrl ? "_blank" : undefined}
+                  rel={item.targetUrl ? "noopener noreferrer" : undefined}
+                  style={{
+                    display: "inline-block", borderRadius: 7, padding: "7px 10px",
+                    background: "#20c7cc", color: "#04131b", fontSize: 12, fontWeight: 800,
+                    textDecoration: "none",
+                  }}>
+                  {item.type === "CARD" ? "Open recommendation" : "Open"}
+                </a>
+              )}
+            </div>
+          );
+        })}
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          zIndex: 5,
+          pointerEvents: "none",
+          borderRadius: 10,
+        }}
+      >
+        <div style={{
+          position: "absolute",
+          left: 8,
+          right: 8,
+          bottom: 8,
+          zIndex: 8,
+          display: "flex",
+          flexDirection: "column",
+          gap: 5,
+          padding: "7px 9px",
+          borderRadius: 10,
+          background: "linear-gradient(180deg, rgba(12,18,29,.78), rgba(3,7,14,.96))",
+          border: "1px solid rgba(255,255,255,.16)",
+          boxShadow: "0 3px 14px rgba(0,0,0,.3)",
+          pointerEvents: controlsVisible ? "auto" : "none",
+          opacity: controlsVisible ? 1 : 0,
+          visibility: controlsVisible ? "visible" : "hidden",
+          transform: controlsVisible ? "translateY(0)" : "translateY(8px)",
+          transition: "opacity 220ms ease, transform 220ms ease, visibility 220ms",
+          lineHeight: 1.2,
+        }} aria-hidden={!controlsVisible}>
+          <input
+            aria-label="Video timeline"
+            type="range"
+            min={0}
+            max={Math.max(duration, 1)}
+            step={0.1}
+            value={Math.min(currentTime, duration || 0)}
+            onChange={event => {
+              const next = Number(event.target.value);
+              if (videoRef.current) {
+                videoRef.current.currentTime = next;
+                setCurrentTime(next);
+              }
+            }}
+            style={{ width: "100%", height: 4, margin: 0, accentColor: "#20c7cc", cursor: "pointer" }}
+          />
+
+          <div style={{
+            display: "flex",
+            alignItems: "center",
+            flexWrap: "wrap",
+            gap: 7,
+            color: "#fff",
+            fontSize: 12,
+          }}>
+            <button
+              type="button"
+              aria-label={isPlaying ? "Pause video" : "Play video"}
+              title={isPlaying ? "Pause" : "Play"}
+              onClick={() => {
+                const video = videoRef.current;
+                if (!video) return;
+                if (video.paused) void video.play().catch(err => console.error("Playback failed:", err));
+                else video.pause();
+              }}
+              style={{ ...button, background: "rgba(255,255,255,.14)", color: "#fff", border: "1px solid rgba(255,255,255,.3)", padding: "6px 10px", fontWeight: 700 }}
+            >
+              {isPlaying ? "Ⅱ" : "▶"}
+            </button>
+
+            <span style={{ whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" }}>
+              {Math.floor(currentTime / 60)}:{String(Math.floor(currentTime % 60)).padStart(2, "0")}
+              {" / "}
+              {Number.isFinite(duration) && duration > 0
+                ? `${Math.floor(duration / 60)}:${String(Math.floor(duration % 60)).padStart(2, "0")}`
+                : "--:--"}
+            </span>
+
+            <button
+              type="button"
+              aria-label={muted ? "Unmute" : "Mute"}
+              onClick={() => {
+                const next = !muted;
+                setMuted(next);
+                if (videoRef.current) videoRef.current.muted = next;
+              }}
+              style={{ ...button, background: "rgba(255,255,255,.12)", color: "#fff", border: "1px solid rgba(255,255,255,.25)", padding: "6px 8px" }}
+            >
+              {muted ? "🔇" : "🔊"}
+            </button>
+
+            <input
+              aria-label="Volume"
+              type="range"
+              min={0}
+              max={1}
+              step={0.05}
+              value={muted ? 0 : volume}
+              onChange={event => {
+                const next = Number(event.target.value);
+                setVolume(next);
+                setMuted(next === 0);
+                if (videoRef.current) {
+                  videoRef.current.volume = next;
+                  videoRef.current.muted = next === 0;
+                }
+              }}
+              style={{ width: 65, accentColor: "#20c7cc", cursor: "pointer" }}
+            />
+
+            <button
+              type="button"
+              aria-pressed={captionsEnabled}
+              title={subtitleTracks.length ? "Toggle captions" : "No captions uploaded yet"}
+              onClick={() => {
+                setCaptionsEnabled(value => !value);
+                setActiveCaption("");
+              }}
+              style={{
+                ...button,
+                background: captionsEnabled ? "#087f83" : "rgba(255,255,255,.12)",
+                color: "#fff",
+                border: "1px solid rgba(255,255,255,.3)",
+                padding: "6px 9px",
+                fontWeight: 700,
+              }}
+            >
+              CC {captionsEnabled ? "ON" : "OFF"}
+            </button>
+
+            {captionsEnabled && subtitleTracks.length > 0 && (
+              <select
+                aria-label="Caption language"
+                value={selectedSubtitleId}
+                onChange={event => {
+                  setSelectedSubtitleId(event.target.value);
+                  setActiveCaption("");
+                }}
+                style={{
+                  ...button,
+                  maxWidth: "min(35vw, 150px)",
+                  background: "#152236",
+                  color: "#fff",
+                  padding: "6px 7px",
+                }}
+              >
+                {subtitleTracks.map(track => (
+                  <option key={track.id} value={track.id}>
+                    {track.label} · {track.languageName}
+                  </option>
+                ))}
+              </select>
+            )}
+
+            <button
+              type="button"
+              aria-pressed={visualizer}
+              onClick={() => setVisualizer(value => !value)}
+              style={{
+                ...button,
+                background: visualizer ? "#087f83" : "rgba(255,255,255,.12)",
+                color: "#fff",
+                border: "1px solid rgba(255,255,255,.3)",
+                padding: "6px 9px",
+                fontWeight: 700,
+              }}
+            >
+              EQ {visualizer ? "ON" : "OFF"}
+            </button>
+
+            <button
+              type="button"
+              aria-label="Fullscreen"
+              title="Fullscreen"
+              onClick={() => {
+                const player = playerContainerRef.current;
+                if (player?.requestFullscreen) {
+                  void player.requestFullscreen().catch(err => console.error("Fullscreen unavailable:", err));
+                }
+              }}
+              style={{ ...button, background: "rgba(255,255,255,.12)", color: "#fff", border: "1px solid rgba(255,255,255,.3)", padding: "6px 9px", marginLeft: "auto" }}
+            >
+              ⛶
+            </button>
+          </div>
+        </div>
+
+        {visualizer && (
+          <div style={{
+            position: "absolute",
+            bottom: 88,
+            left: 10,
+            right: 10,
+            width: "auto",
+            minWidth: 0,
+            padding: "5px 9px",
+            borderRadius: 10,
+            background: "rgba(5,12,23,.88)",
+            border: "1px solid rgba(112,229,237,.55)",
+            boxShadow: "0 4px 18px rgba(0,0,0,.35)",
+            color: "#fff",
+            pointerEvents: "none",
+          }}>
+            <div style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              gap: 6,
+              fontSize: 10,
+              letterSpacing: 1,
+              color: "#78e9ed",
+              marginBottom: 2,
+            }}>
+              <strong>LIVE AUDIO EQ</strong>
+              <span>{audioEnabled ? "ACTIVE" : "STANDBY"}</span>
+            </div>
+            <canvas
+              ref={canvasRef}
+              width={720}
+              height={100}
+              style={{
+                display: "block",
+                width: "100%",
+                height: 22,
+              }}
+            />
+
+          </div>
+        )}
+
+        {captionsEnabled && activeCaption && (
+          <div
+            aria-live="polite"
+            style={{
+              position: "absolute",
+              left: 12,
+              right: 12,
+              bottom: 88,
+              margin: "0 auto",
+              width: "fit-content",
+              maxWidth: "calc(100% - 24px)",
+              padding: "8px 14px",
+              borderRadius: 8,
+              background: "rgba(0,0,0,.82)",
+              color: "#fff",
+              fontSize: "clamp(13px, 2vw, 19px)",
+              fontWeight: 600,
+              lineHeight: 1.4,
+              textAlign: "center",
+              overflowWrap: "anywhere",
+              textShadow: "0 1px 2px #000",
+            }}
+          >
+            {activeCaption}
+          </div>
+        )}
+      </div>
+      </div>
+
+      {chapters.length > 0 && (
+        <section style={{ ...panel, marginTop: 10 }} aria-label="Video chapters">
+          <strong>Chapters</strong>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 9 }}>
+            {chapters.map(chapter => (
+              <button
+                key={chapter.id}
+                type="button"
+                style={button}
+                onClick={() => {
+                  const video = videoRef.current;
+                  if (video) {
+                    video.currentTime = chapter.startMs / 1000;
+                    void video.play().catch(() => {});
+                  }
+                }}
+              >
+                {Math.floor(chapter.startMs / 60000)}:{String(Math.floor(chapter.startMs / 1000) % 60).padStart(2, "0")} · {chapter.title}
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
       <section style={{ ...panel, marginTop: 10 }}>
         <div style={{
           display: "flex",
@@ -443,7 +1018,7 @@ export function NativeVideoPlayer({ videoId }: { videoId: string }) {
             Fullscreen
           </button>
 
-          <span style={{ color: "#9eb2ca", fontSize: 12 }}>
+          <span style={{ color: "#526171", fontSize: 12 }}>
             {hlsUrl ? "Adaptive stream available" : "Original video stream"}
           </span>
         </div>
@@ -459,7 +1034,7 @@ export function NativeVideoPlayer({ videoId }: { videoId: string }) {
         }}>
           <div>
             <strong style={{ fontSize: 17 }}>Audio Studio</strong>
-            <div style={{ color: "#9eb2ca", fontSize: 12, marginTop: 4 }}>
+            <div style={{ color: "#526171", fontSize: 12, marginTop: 4 }}>
               Equalizer · Stereo · Bass · Treble · Volume boost
             </div>
           </div>
@@ -484,44 +1059,6 @@ export function NativeVideoPlayer({ videoId }: { videoId: string }) {
 
         {audioEnabled && (
           <>
-            <div style={{
-              marginTop: 18,
-              padding: 12,
-              borderRadius: 10,
-              background: "#080f1b",
-            }}>
-              <div style={{
-                display: "flex",
-                justifyContent: "space-between",
-                color: "#78e9ed",
-                fontSize: 11,
-                letterSpacing: 1,
-                marginBottom: 8,
-              }}>
-                <strong>LIVE AUDIO EQUALIZER</strong>
-                <span>{visualizer ? "ACTIVE" : "OFF"}</span>
-              </div>
-
-              <canvas
-                ref={canvasRef}
-                width={720}
-                height={100}
-                style={{
-                  display: visualizer ? "block" : "none",
-                  width: "100%",
-                  height: 90,
-                }}
-              />
-
-              <button
-                type="button"
-                style={button}
-                onClick={() => setVisualizer((value) => !value)}
-              >
-                {visualizer ? "Hide visualizer" : "Show visualizer"}
-              </button>
-            </div>
-
             <div style={{
               display: "grid",
               gridTemplateColumns: "repeat(auto-fit,minmax(210px,1fr))",
@@ -574,7 +1111,7 @@ export function NativeVideoPlayer({ videoId }: { videoId: string }) {
                   onChange={(event) => setBoost(Number(event.target.value))}
                   style={{ display: "block", width: "100%", marginTop: 12 }}
                 />
-                <small style={{ color: "#aab2c5" }}>
+                <small style={{ color: "#536171" }}>
                   High boost may cause distortion.
                 </small>
               </label>
@@ -643,7 +1180,7 @@ export function NativeVideoPlayer({ videoId }: { videoId: string }) {
         )}
 
         {!audioEnabled && (
-          <p style={{ color: "#aab2c5", fontSize: 13, marginTop: 15 }}>
+          <p style={{ color: "#536171", fontSize: 13, marginTop: 15 }}>
             Standard playback is unchanged. Enable Audio Studio to use the
             equalizer and stereo effects.
           </p>
