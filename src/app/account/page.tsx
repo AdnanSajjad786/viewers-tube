@@ -12,6 +12,7 @@ import { ChannelEditor } from "./channel-editor";
 import { StorageConnectionForm } from "./storage-connection-form";
 import { IdentityRecoveryCodes } from "@/app/identity-recovery-codes";
 import { IdentityUpdatePanel } from "@/app/identity-update-panel";
+import { ProfilePictureUploader } from "@/components/profile-picture-uploader";
 
 export default function AccountPage() {
   return (
@@ -42,6 +43,7 @@ async function AccountDetails() {
   const profile = await prisma.user.findUnique({
     where: { id: session.user.id },
     select: {
+      image: true,
       role: true,
       signupType: true,
       creatorAgreementVersion: true,
@@ -77,6 +79,7 @@ async function AccountDetails() {
       <p className="text-xs font-semibold uppercase tracking-[0.25em] text-cyan-300">
         Your Viewers Tube account
       </p>
+      <div className="mt-6"><ProfilePictureUploader initialImage={profile?.image} displayName={session.user.name || "Account"} /></div>
       <h1 className="mt-3 text-3xl font-bold">
         Welcome, {session.user.name}
       </h1>

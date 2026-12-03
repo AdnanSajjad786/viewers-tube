@@ -397,7 +397,13 @@ export default function Home() {
             <span className="signin" aria-live="polite">Checking...</span>
           ) : session ? (
             <>
-              <a className="signin" href="/account">
+              <a className="signin flex items-center gap-2" href="/account">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/20 bg-slate-800 text-xs font-bold text-cyan-200">
+                  {session.user.image ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={session.user.image} alt="" className="h-full w-full object-cover" />
+                  ) : (session.user.name || "A").trim().split(/\\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase()}
+                </span>
                 <span className="flex flex-col leading-tight">
                   <span>{session.user.name || "My account"}</span>
                   {currentAccountRole && (

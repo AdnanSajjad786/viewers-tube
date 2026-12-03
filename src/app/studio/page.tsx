@@ -15,6 +15,7 @@ async function StudioContent() {
     select: {
       role: true,
       displayName: true,
+      image: true,
       emailVerified: true,
       creatorApplicationStatus: true,
       creatorAgreementAcceptedAt: true,
@@ -25,7 +26,7 @@ async function StudioContent() {
 
   if (!user || !isEligibleStudioUser(user)) redirect("/account");
 
-  return <StudioDashboard role={user.role} displayName={user.displayName} />;
+  return <StudioDashboard role={user.role} displayName={user.displayName} image={user.image} />;
 }
 
 export default function StudioPage() {

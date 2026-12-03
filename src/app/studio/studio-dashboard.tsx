@@ -7,7 +7,7 @@ import { StudioPlaylistsPanel } from "./studio-playlists-panel";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
 import { VideoUploadForm } from "../account/video-upload-form";
 import { StudioLivePanel } from "./studio-live-panel";
@@ -17,6 +17,7 @@ import { StudioWorkspacePanel } from "./studio-workspace-panel";
 import { VideoPlaylistAssignment } from "./video-playlist-assignment";
 import { VideoCaptionsEditor } from "./video-captions-editor";
 import { VideoElementsEditor } from "./video-elements-editor";
+import { ProfilePictureUploader } from "@/components/profile-picture-uploader";
 
 type VideoItem = {
   id: string;
@@ -57,12 +58,42 @@ type VideoItem = {
 
 const tabs = ["Videos", "Shorts", "Live", "Posts", "Playlists", "Podcasts", "Promotions", "Collaborations", "Ideas", "Analytics", "Comments", "Settings"];
 
-export function StudioDashboard({ role, displayName }: { role: string; displayName: string }) {
+export function StudioDashboard({ role, displayName, image }: { role: string; displayName: string; image?: string | null }) {
   const searchParams = useSearchParams();
+  const pathname = usePathname();
+  const router = useRouter();
+
   const [videos, setVideos] = useState<VideoItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const sectionSlugs: Record<string, string> = {
+    Videos: "videos",
+    Shorts: "shorts",
+    Live: "live",
+    Posts: "posts",
+    Playlists: "playlists",
+    Podcasts: "podcasts",
+    Promotions: "promotions",
+    Collaborations: "collaborations",
+    Ideas: "ideas",
+    Analytics: "analytics",
+    Comments: "comments",
+    Settings: "settings",
+  };
+
+  const tabFromPath = (path: string) => {
+    const slug = path.split("/").filter(Boolean).at(-1);
+    return tabs.find((name) => sectionSlugs[name] === slug) || "Videos";
+  };
+
   const [tab, setTab] = useState("Videos");
+
+  function navigateToTab(name: string) {
+    const slug = sectionSlugs[name];
+    if (!slug) return;
+    setTab(name);
+    router.push(`/studio/${slug}`);
+  }
   const [search, setSearch] = useState("");
   const [visibility, setVisibility] = useState("ALL");
   const [expanded, setExpanded] = useState<string | null>(null);
@@ -92,12 +123,17 @@ export function StudioDashboard({ role, displayName }: { role: string; displayNa
   // eslint-disable-next-line react-hooks/set-state-in-effect -- Intentional initial data fetch on mount.
   useEffect(() => { void load(); }, [load]);
 
-  // Sync supported sidebar deep-links with the selected Studio tab.
+  // Keep the selected section synchronized with direct URLs and browser history.
   useEffect(() => {
     const requestedTab = searchParams.get("tab");
+    const nextTab =
+      requestedTab && tabs.includes(requestedTab)
+        ? requestedTab
+        : tabFromPath(pathname);
+
     // eslint-disable-next-line react-hooks/set-state-in-effect -- Intentional URL-to-tab synchronisation.
-    if (requestedTab && tabs.includes(requestedTab)) setTab(requestedTab);
-  }, [searchParams]);
+    setTab(nextTab);
+  }, [pathname, searchParams]);
 
   const filtered = useMemo(() => videos.filter((video) => {
     const term = search.trim().toLowerCase();
@@ -191,6 +227,7 @@ export function StudioDashboard({ role, displayName }: { role: string; displayNa
                 </span></p>
             <h1 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">{role === "ADMIN" ? "Admin Studio" : "Creator Studio"}</h1>
             <p className="mt-1 text-sm text-slate-400">Welcome, {displayName}. Your content workspace.</p>
+            <div className="mt-4"><ProfilePictureUploader initialImage={image} displayName={displayName} /></div>
           </div>
           <nav className="flex flex-wrap gap-2 text-sm">
             <Link href="/" className="rounded-lg border border-white/15 px-3 py-2 hover:bg-white/10">Explore</Link>
@@ -265,10 +302,19 @@ export function StudioDashboard({ role, displayName }: { role: string; displayNa
             </div>
             <div role="tablist" aria-label="Studio content sections" className="mt-5 flex gap-2 overflow-x-auto pb-1">
               {tabs.map((name) => (
-                <button key={name} onClick={() => setTab(name)} className={`shrink-0 rounded-xl border px-4 py-2.5 text-sm transition duration-200 ${tab === name ? "border-cyan-300/40 bg-cyan-300/10 font-bold text-cyan-200 shadow-[0_5px_20px_rgba(34,211,238,0.08)]" : "border-transparent bg-white/[0.025] text-slate-400 hover:border-white/10 hover:bg-white/[0.07] hover:text-white"}`}>
+                <button key={name} type="button" aria-current={tab === name ? "page" : undefined} onClick={() => navigateToTab(name)} className={`shrink-0 rounded-xl border px-4 py-2.5 text-sm transition duration-200 ${tab === name ? "border-cyan-300/40 bg-cyan-300/10 font-bold text-cyan-200 shadow-[0_5px_20px_rgba(34,211,238,0.08)]" : "border-transparent bg-white/[0.025] text-slate-400 hover:border-white/10 hover:bg-white/[0.07] hover:text-white"}`}>
                   {name}
                 </button>
               ))}
+            </div>
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <Link
+                href="/studio/live/agents"
+                className="inline-flex items-center gap-2 rounded-xl border border-cyan-300/30 bg-cyan-300/10 px-4 py-2.5 text-sm font-semibold text-cyan-200 transition hover:bg-cyan-300/20"
+              >
+                <span aria-hidden="true">▣</span>
+                Live Agents
+              </Link>
             </div>
           </div>
 

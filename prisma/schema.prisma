@@ -117,6 +117,10 @@ model User {
   createdAt                        DateTime                    @default(now())
   updatedAt                        DateTime                    @updatedAt
   channel                          Channel?
+  twitchConnection                 TwitchConnection?
+  oneStreamConnection              OneStreamConnection?
+  streamingAgents                  StreamingAgent[]
+  streamingAgentPairingCodes       StreamingAgentPairingCode[]
   likes                            VideoLike[]
   videoReports                     VideoReport[]
   comments                         Comment[]
@@ -310,47 +314,47 @@ model AIChatAttachment {
 }
 
 model Video {
-  id                   String               @id @default(cuid())
+  id                   String                 @id @default(cuid())
   channelId            String
   title                String
   description          String?
-  hashtags             String[]             @default([])
-  videoTags            String[]             @default([])
-  collaborators        String[]             @default([])
-  isShort              Boolean              @default(false)
+  hashtags             String[]               @default([])
+  videoTags            String[]               @default([])
+  collaborators        String[]               @default([])
+  isShort              Boolean                @default(false)
   videoUrl             String?
   storageConnectionId  String?
   storageKey           String?
   contentType          String?
   sizeBytes            BigInt?
   thumbnailUrl         String?
-  audience             String               @default("NOT_MADE_FOR_CHILDREN")
-  ageRestricted        Boolean              @default(false)
-  paidPromotion        Boolean              @default(false)
-  brandPartnership     Boolean              @default(false)
-  aiDisclosure         Boolean              @default(false)
+  audience             String                 @default("NOT_MADE_FOR_CHILDREN")
+  ageRestricted        Boolean                @default(false)
+  paidPromotion        Boolean                @default(false)
+  brandPartnership     Boolean                @default(false)
+  aiDisclosure         Boolean                @default(false)
   recordingDate        DateTime?
   recordingLocation    String?
-  license              String               @default("STANDARD")
-  embeddingAllowed     Boolean              @default(true)
-  notificationsEnabled Boolean              @default(true)
-  remixAllowed         Boolean              @default(true)
+  license              String                 @default("STANDARD")
+  embeddingAllowed     Boolean                @default(true)
+  notificationsEnabled Boolean                @default(true)
+  remixAllowed         Boolean                @default(true)
   remixOfId            String?
-  commentsEnabled      Boolean              @default(true)
+  commentsEnabled      Boolean                @default(true)
   language             String?
   category             String?
-  status               VideoStatus          @default(PROCESSING)
-  visibility           VideoVisibility      @default(PUBLIC)
+  status               VideoStatus            @default(PROCESSING)
+  visibility           VideoVisibility        @default(PUBLIC)
   scheduledAt          DateTime?
   scheduledVisibility  VideoVisibility?
-  createdAt            DateTime             @default(now())
-  updatedAt            DateTime             @updatedAt
+  createdAt            DateTime               @default(now())
+  updatedAt            DateTime               @updatedAt
   removedAt            DateTime?
   removalReason        String?
-  channel              Channel              @relation(fields: [channelId], references: [id])
-  remixOf              Video?               @relation("VideoRemixes", fields: [remixOfId], references: [id], onDelete: SetNull)
-  remixes              Video[]              @relation("VideoRemixes")
-  storageConnection    StorageConnection?   @relation(fields: [storageConnectionId], references: [id], onDelete: Restrict)
+  channel              Channel                @relation(fields: [channelId], references: [id])
+  remixOf              Video?                 @relation("VideoRemixes", fields: [remixOfId], references: [id], onDelete: SetNull)
+  remixes              Video[]                @relation("VideoRemixes")
+  storageConnection    StorageConnection?     @relation(fields: [storageConnectionId], references: [id], onDelete: Restrict)
   renditions           VideoRendition[]
   transcodeJob         TranscodeJob?
   likes                VideoLike[]
@@ -606,6 +610,7 @@ model LiveStream {
   createdAt            DateTime             @default(now())
   updatedAt            DateTime             @updatedAt
   channel              Channel              @relation(fields: [channelId], references: [id], onDelete: Cascade)
+  relays               LiveRelay[]
 
   @@index([channelId, enabled, createdAt])
   @@index([visibility, enabled])
@@ -1133,40 +1138,143 @@ model StudioWorkspaceItem {
   @@index([partnerEmail])
 }
 
-
 model VideoElement {
-  id           String   @id
-  videoId      String
-  type         String
-  title        String
+  id            String   @id
+  videoId       String
+  type          String
+  title         String
   targetVideoId String?
-  targetUrl    String?
-  startMs      Int
-  durationMs   Int      @default(10000)
-  position     Int
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
-  video        Video    @relation(fields: [videoId], references: [id], onDelete: Cascade)
+  targetUrl     String?
+  startMs       Int
+  durationMs    Int      @default(10000)
+  position      Int
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  video         Video    @relation(fields: [videoId], references: [id], onDelete: Cascade)
 
   @@index([videoId, position])
   @@index([targetVideoId])
 }
 
-
 model VideoPublishingEvent {
-  id                       String          @id @default(cuid())
-  videoId                  String
-  actorId                  String
-  previousVisibility       VideoVisibility
-  previousScheduledAt      DateTime?
+  id                          String           @id @default(cuid())
+  videoId                     String
+  actorId                     String
+  previousVisibility          VideoVisibility
+  previousScheduledAt         DateTime?
   previousScheduledVisibility VideoVisibility?
-  newVisibility            VideoVisibility
-  newScheduledAt           DateTime?
-  newScheduledVisibility   VideoVisibility?
-  createdAt                DateTime        @default(now())
-  rolledBackAt             DateTime?
-  video                    Video           @relation(fields: [videoId], references: [id], onDelete: Cascade)
+  newVisibility               VideoVisibility
+  newScheduledAt              DateTime?
+  newScheduledVisibility      VideoVisibility?
+  createdAt                   DateTime         @default(now())
+  rolledBackAt                DateTime?
+  video                       Video            @relation(fields: [videoId], references: [id], onDelete: Cascade)
 
   @@index([videoId, createdAt])
   @@index([actorId, createdAt])
+}
+
+enum LiveRelayDestination {
+  TWITCH
+  ONESTREAM
+}
+
+enum LiveRelayStatus {
+  IDLE
+  STARTING
+  RUNNING
+  FAILED
+  STOPPED
+}
+
+model TwitchConnection {
+  id                    String   @id @default(cuid())
+  userId                String   @unique
+  twitchUserId          String
+  twitchLogin           String
+  displayName           String
+  encryptedAccessToken  String   @db.Text
+  encryptedRefreshToken String   @db.Text
+  accessTokenExpiresAt  DateTime
+  scopes                String[] @default([])
+  connectedAt           DateTime @default(now())
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  owner User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([twitchUserId])
+  @@index([accessTokenExpiresAt])
+}
+
+model OneStreamConnection {
+  id                 String   @id @default(cuid())
+  userId             String   @unique
+  label              String   @default("OneStream Live")
+  encryptedTargetUrl String   @db.Text
+  enabled            Boolean  @default(true)
+  connectedAt        DateTime @default(now())
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  owner User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([enabled])
+}
+
+model LiveRelay {
+  id             String               @id @default(cuid())
+  liveStreamId   String
+  agentId        String?
+  leaseExpiresAt DateTime?
+  destination    LiveRelayDestination
+  status         LiveRelayStatus      @default(IDLE)
+  enabled        Boolean              @default(false)
+  attempts       Int                  @default(0)
+  lastError      String?              @db.Text
+  startedAt      DateTime?
+  stoppedAt      DateTime?
+  lastStartedAt  DateTime?
+  createdAt      DateTime             @default(now())
+  updatedAt      DateTime             @updatedAt
+
+  liveStream LiveStream      @relation(fields: [liveStreamId], references: [id], onDelete: Cascade)
+  agent      StreamingAgent? @relation(fields: [agentId], references: [id], onDelete: SetNull)
+
+  @@unique([liveStreamId, destination])
+  @@index([enabled, status])
+  @@index([liveStreamId, enabled])
+  @@index([agentId])
+}
+
+model StreamingAgent {
+  id         String    @id @default(cuid())
+  userId     String
+  deviceName String
+  platform   String
+  tokenHash  String    @unique
+  lastSeenAt DateTime?
+  disabledAt DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  owner  User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  relays LiveRelay[]
+
+  @@index([userId, disabledAt])
+  @@index([lastSeenAt])
+}
+
+model StreamingAgentPairingCode {
+  id        String    @id @default(cuid())
+  userId    String
+  codeHash  String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  owner User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, expiresAt])
+  @@index([expiresAt])
 }

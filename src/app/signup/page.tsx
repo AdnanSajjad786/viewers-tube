@@ -17,6 +17,7 @@ export default function SignupPage() {
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [profilePicture, setProfilePicture] = useState<File | null>(null);
   const [signupType, setSignupType] = useState<"VIEWER" | "CREATOR">("VIEWER");
   const [creatorAgreementAccepted, setCreatorAgreementAccepted] = useState(false);
   const [showCreatorAgreement, setShowCreatorAgreement] = useState(false);
@@ -80,6 +81,19 @@ export default function SignupPage() {
       if (result.error) {
         setError(result.error.message || "Unable to create your account.");
       } else {
+        if (profilePicture) {
+          const uploadForm = new FormData();
+          uploadForm.set("image", profilePicture);
+          const uploadResponse = await fetch("/api/profile-image", {
+            method: "POST",
+            body: uploadForm,
+            credentials: "same-origin",
+          });
+          if (!uploadResponse.ok) {
+            // Email verification may defer the authenticated upload; account page remains available.
+            setError("Your account was created. Sign in after verification to upload your profile picture from Account.");
+          }
+        }
         router.push("/account");
         router.refresh();
       }
@@ -108,6 +122,16 @@ export default function SignupPage() {
           </p>
 
           <form onSubmit={submit} className="mt-7 space-y-4">
+            <label className="block text-sm">
+              Profile picture (optional)
+              <input
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                onChange={(event) => setProfilePicture(event.target.files?.[0] || null)}
+                className="mt-2 block w-full rounded-xl border border-white/10 bg-black/30 p-3 text-sm"
+              />
+              <span className="mt-1 block text-xs text-slate-400">JPEG, PNG or WebP · maximum 5 MB. You can also add it later from Account.</span>
+            </label>
             <div>
               <p className="mb-2 text-sm font-medium">Choose your account type</p>
               <div className="grid grid-cols-2 gap-3">

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
+import { Room } from "livekit-client";
 
 type LiveStream = {
   id: string;
@@ -23,6 +24,29 @@ type CreatedStream = {
   warning: string;
 };
 
+type IntegrationState = {
+  twitch: {
+    connected: boolean;
+    login: string | null;
+    displayName: string | null;
+    streamKeyPermission: boolean;
+    oauthConfigured: boolean;
+  };
+  oneStream: {
+    connected: boolean;
+    enabled: boolean;
+    label: string | null;
+  };
+};
+
+type RelayInfo = {
+  destination: "TWITCH" | "ONESTREAM";
+  status: string;
+  enabled: boolean;
+  attempts: number;
+  lastError: string | null;
+};
+
 export function StudioLivePanel() {
   const [streams, setStreams] = useState<LiveStream[]>([]);
   const [loading, setLoading] = useState(true);
@@ -38,10 +62,24 @@ export function StudioLivePanel() {
   const [previewing, setPreviewing] = useState(false);
   const [publishingId, setPublishingId] = useState<string | null>(null);
   const [recording, setRecording] = useState(false);
+  const [integrations, setIntegrations] = useState<IntegrationState>({
+    twitch: {
+      connected: false,
+      login: null,
+      displayName: null,
+      streamKeyPermission: false,
+      oauthConfigured: false,
+    },
+    oneStream: { connected: false, enabled: false, label: null },
+  });
+  const [relayStates, setRelayStates] = useState<Record<string, RelayInfo>>({});
+  const [oneStreamTarget, setOneStreamTarget] = useState("");
+  const [oneStreamLabel, setOneStreamLabel] = useState("OneStream Live");
 
   const previewRef = useRef<HTMLVideoElement | null>(null);
   const mediaRef = useRef<MediaStream | null>(null);
   const peerRef = useRef<RTCPeerConnection | null>(null);
+  const liveKitRoomRef = useRef<Room | null>(null);
   const recorderRef = useRef<MediaRecorder | null>(null);
   const recordingChunksRef = useRef<Blob[]>([]);
 
@@ -51,7 +89,9 @@ export function StudioLivePanel() {
       const response = await fetch("/api/studio/live", { cache: "no-store" });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Could not load live sessions.");
-      setStreams(data.streams || []);
+      const nextStreams: LiveStream[] = Array.isArray(data.streams) ? data.streams : [];
+      setStreams(nextStreams);
+      await loadRelayStatuses(nextStreams);
       setError(data.message || "");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not load live sessions.");
@@ -63,10 +103,123 @@ export function StudioLivePanel() {
   useEffect(() => {
     let active = true;
     queueMicrotask(() => {
-      if (active) void load();
+      if (active) {
+        void load();
+        void loadIntegrations();
+      }
     });
     return () => { active = false; };
   }, [load]);
+
+  async function loadIntegrations() {
+    try {
+      const response = await fetch("/api/studio/live/integrations", { cache: "no-store" });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Could not load integrations.");
+      setIntegrations(data);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not load integrations.");
+    }
+  }
+
+  async function loadRelayStatuses(items: LiveStream[] = streams) {
+    const results = await Promise.all(items.map(async (stream) => {
+      try {
+        const response = await fetch(
+          `/api/studio/live/${encodeURIComponent(stream.id)}/relays`,
+          { cache: "no-store" }
+        );
+        if (!response.ok) return [];
+        const data = await response.json();
+        return (Array.isArray(data.relays) ? data.relays : []).map((relay: RelayInfo) => ({
+          key: `${stream.id}:${relay.destination}`,
+          relay,
+        }));
+      } catch {
+        return [];
+      }
+    }));
+
+    const next: Record<string, RelayInfo> = {};
+    for (const entries of results) {
+      for (const entry of entries) next[entry.key] = entry.relay;
+    }
+    setRelayStates((previous) => ({ ...previous, ...next }));
+  }
+
+  async function saveOneStream() {
+    if (!oneStreamTarget.trim()) {
+      setError("Enter your OneStream RTMP or RTMPS destination URL.");
+      return;
+    }
+
+    setBusy(true);
+    setError("");
+    try {
+      const response = await fetch("/api/studio/live/integrations/onestream", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          targetUrl: oneStreamTarget.trim(),
+          label: oneStreamLabel.trim() || "OneStream Live",
+        }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Could not connect OneStream.");
+      setOneStreamTarget("");
+      await loadIntegrations();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not connect OneStream.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function disconnectIntegration(destination: "TWITCH" | "ONESTREAM") {
+    if (!window.confirm(`Disconnect ${destination === "TWITCH" ? "Twitch" : "OneStream"}?`)) return;
+
+    setBusy(true);
+    setError("");
+    try {
+      const endpoint = destination === "TWITCH"
+        ? "/api/studio/live/integrations/twitch"
+        : "/api/studio/live/integrations/onestream";
+      const response = await fetch(endpoint, { method: "DELETE" });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Could not disconnect integration.");
+      await Promise.all([loadIntegrations(), load()]);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not disconnect integration.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function toggleRelay(
+    stream: LiveStream,
+    destination: "TWITCH" | "ONESTREAM",
+    enabled: boolean
+  ) {
+    setBusy(true);
+    setError("");
+    try {
+      const response = await fetch(
+        `/api/studio/live/${encodeURIComponent(stream.id)}/relays`,
+        {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ destination, enabled }),
+        }
+      );
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || `Could not update ${destination} relay.`);
+      await loadRelayStatuses([stream]);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : `Could not update ${destination} relay.`);
+    } finally {
+      setBusy(false);
+    }
+  }
 
   function startLocalRecording(streamTitle: string) {
     if (!mediaRef.current) throw new Error("Camera and microphone are unavailable.");
@@ -126,6 +279,7 @@ export function StudioLivePanel() {
   }
 
   const stopLocalMedia = useCallback(() => {
+    if (liveKitRoomRef.current) { void liveKitRoomRef.current.disconnect(); liveKitRoomRef.current = null; }
     if (peerRef.current) {
       peerRef.current.close();
       peerRef.current = null;
@@ -142,6 +296,7 @@ export function StudioLivePanel() {
   useEffect(() => {
     return () => {
       peerRef.current?.close();
+      void liveKitRoomRef.current?.disconnect();
       mediaRef.current?.getTracks().forEach((track) => track.stop());
     };
   }, []);
@@ -180,6 +335,38 @@ export function StudioLivePanel() {
   }
 
   async function startBrowserLive(stream: LiveStream) {
+    setBusy(true); setError("");
+    try {
+      if (!navigator.mediaDevices?.getUserMedia) throw new Error("Camera access requires localhost or HTTPS.");
+      if (!mediaRef.current) {
+        const media = await navigator.mediaDevices.getUserMedia({
+          video: videoDevice ? { deviceId: { exact: videoDevice } } : true,
+          audio: { ...(audioDevice ? { deviceId: { exact: audioDevice } } : {}), echoCancellation: true, noiseSuppression: true, autoGainControl: false },
+        });
+        mediaRef.current = media;
+        if (previewRef.current) previewRef.current.srcObject = media;
+        setPreviewing(true);
+        const available = await navigator.mediaDevices.enumerateDevices();
+        setDevices(available.filter((device) => device.kind === "videoinput" || device.kind === "audioinput"));
+      }
+      const response = await fetch(`/api/studio/live/${encodeURIComponent(stream.id)}/livekit-token`, { method: "POST", cache: "no-store" });
+      if (response.status === 503) { setBusy(false); await startWhipBrowserLive(stream); return; }
+      const credentials = await response.json();
+      if (!response.ok || typeof credentials.url !== "string" || typeof credentials.token !== "string") throw new Error(credentials.error || "Could not authorize LiveKit publishing.");
+      const room = new Room({ adaptiveStream: true, dynacast: true });
+      liveKitRoomRef.current = room;
+      await room.connect(credentials.url, credentials.token);
+      for (const track of mediaRef.current!.getTracks()) await room.localParticipant.publishTrack(track);
+      setPublishingId(stream.id);
+      try { startLocalRecording(stream.title); } catch (recordingError) { setError(recordingError instanceof Error ? recordingError.message : "Local recording could not start."); }
+      await load();
+    } catch (err) {
+      if (liveKitRoomRef.current) { await liveKitRoomRef.current.disconnect(); liveKitRoomRef.current = null; }
+      setError(err instanceof Error ? err.message : "Could not start LiveKit browser broadcast.");
+    } finally { setBusy(false); }
+  }
+
+  async function startWhipBrowserLive(stream: LiveStream) {
     setBusy(true);
     setError("");
 
@@ -406,6 +593,107 @@ export function StudioLivePanel() {
         </p>
       )}
 
+      <section className="space-y-3 rounded-lg border border-cyan-300/20 bg-cyan-300/5 p-3">
+        <div>
+          <h4 className="text-sm font-semibold">Twitch and OneStream multistream</h4>
+          <p className="text-xs text-slate-400">
+            Connect your own creator accounts. Each destination has an independent relay switch for each broadcast.
+          </p>
+        </div>
+
+        <div className="grid gap-3 md:grid-cols-2">
+          <div className="space-y-2 rounded-md border border-white/10 bg-black/20 p-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <strong className="text-sm">Twitch</strong>
+              <span className={integrations.twitch.connected ? "text-xs text-emerald-300" : "text-xs text-amber-200"}>
+                {integrations.twitch.connected
+                  ? `Connected${integrations.twitch.login ? ` · @${integrations.twitch.login}` : ""}`
+                  : "Not connected"}
+              </span>
+            </div>
+            <p className="text-xs text-slate-400">
+              {integrations.twitch.connected
+                ? integrations.twitch.streamKeyPermission
+                  ? "Stream-key permission granted."
+                  : "Reconnect Twitch and grant stream-key permission."
+                : integrations.twitch.oauthConfigured
+                  ? "Authorize your Twitch creator account."
+                  : "Twitch OAuth needs administrator configuration."}
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <button
+                disabled={busy || !integrations.twitch.oauthConfigured}
+                onClick={() => window.location.assign("/api/studio/live/integrations/twitch/connect")}
+                className="rounded bg-purple-500 px-3 py-2 text-xs font-semibold text-white disabled:opacity-40"
+              >
+                {integrations.twitch.connected ? "Reconnect Twitch" : "Connect Twitch"}
+              </button>
+              {integrations.twitch.connected && (
+                <button
+                  disabled={busy}
+                  onClick={() => void disconnectIntegration("TWITCH")}
+                  className="rounded border border-rose-400/30 px-3 py-2 text-xs text-rose-200 disabled:opacity-40"
+                >
+                  Disconnect
+                </button>
+              )}
+            </div>
+          </div>
+
+          <div className="space-y-2 rounded-md border border-white/10 bg-black/20 p-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <strong className="text-sm">OneStream Live</strong>
+              <span className={integrations.oneStream.connected ? "text-xs text-emerald-300" : "text-xs text-amber-200"}>
+                {integrations.oneStream.connected ? "Connected" : "Not connected"}
+              </span>
+            </div>
+            {integrations.oneStream.connected && (
+              <p className="text-xs text-slate-400">
+                Destination: {integrations.oneStream.label || "OneStream Live"}
+              </p>
+            )}
+            <input
+              value={oneStreamLabel}
+              onChange={(event) => setOneStreamLabel(event.target.value)}
+              maxLength={80}
+              placeholder="Destination label"
+              className="w-full rounded border border-white/10 bg-slate-950 px-2 py-2 text-xs"
+            />
+            <input
+              type="url"
+              value={oneStreamTarget}
+              onChange={(event) => setOneStreamTarget(event.target.value)}
+              placeholder="rtmp:// or rtmps:// destination URL"
+              className="w-full rounded border border-white/10 bg-slate-950 px-2 py-2 text-xs"
+            />
+            <p className="text-[11px] text-slate-500">
+              The destination URL is encrypted before storage. Do not enter your VIEWERS TUBE publishing URL here.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <button
+                disabled={busy || !oneStreamTarget.trim()}
+                onClick={() => void saveOneStream()}
+                className="rounded bg-cyan-300 px-3 py-2 text-xs font-semibold text-slate-950 disabled:opacity-40"
+              >
+                {integrations.oneStream.connected ? "Update destination" : "Connect OneStream"}
+              </button>
+              {integrations.oneStream.connected && (
+                <button
+                  disabled={busy}
+                  onClick={() => void disconnectIntegration("ONESTREAM")}
+                  className="rounded border border-rose-400/30 px-3 py-2 text-xs text-rose-200 disabled:opacity-40"
+                >
+                  Disconnect
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+        <p className="text-[11px] text-slate-500">
+          Enabling a relay does not start your broadcast. Start publishing to VIEWERS TUBE first; each enabled destination is relayed independently.
+        </p>
+      </section>
+
       <section className="space-y-3 rounded-lg border border-white/10 bg-black/10 p-3">
         <div>
           <h4 className="text-sm font-semibold">Browser camera and microphone</h4>
@@ -553,6 +841,39 @@ export function StudioLivePanel() {
                     >
                       Delete
                     </button>
+                  )}
+                  {stream.enabled && (
+                    <div className="mt-2 grid gap-1">
+                      {(["TWITCH", "ONESTREAM"] as const).map((destination) => {
+                        const relay = relayStates[`${stream.id}:${destination}`];
+                        const connected = destination === "TWITCH"
+                          ? integrations.twitch.connected &&
+                            integrations.twitch.streamKeyPermission &&
+                            integrations.twitch.oauthConfigured
+                          : integrations.oneStream.connected && integrations.oneStream.enabled;
+                        return (
+                          <div key={destination} className="flex flex-wrap items-center gap-2">
+                            <button
+                              disabled={busy || !connected}
+                              onClick={() => void toggleRelay(stream, destination, !relay?.enabled)}
+                              className="rounded border border-white/15 px-2 py-1 text-[10px] text-cyan-100 disabled:opacity-40"
+                              title={!connected ? `${destination} is not ready or connected` : "Change this destination only"}
+                            >
+                              {destination === "TWITCH" ? "Twitch" : "OneStream"}:{" "}
+                              {relay?.enabled ? "Disable relay" : "Enable relay"}
+                            </button>
+                            <span className="text-[10px] text-slate-400">
+                              {relay?.status || "IDLE"}
+                            </span>
+                            {relay?.lastError && (
+                              <span className="max-w-[220px] break-words text-[10px] text-amber-200">
+                                {relay.lastError}
+                              </span>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
                   )}
                 </td>
               </tr>

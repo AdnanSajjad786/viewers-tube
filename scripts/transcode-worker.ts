@@ -4,6 +4,7 @@ import {
 } from "@aws-sdk/client-s3";
 import { createB2Client } from "../src/lib/b2-client";
 import { prisma } from "./worker-prisma";
+import { reconcileLiveRelays, stopLiveRelays } from "./live-relay-manager";
 import { spawn, execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { createReadStream, createWriteStream } from "node:fs";
@@ -487,6 +488,7 @@ async function main() {
         }
 
         await publishDueVideos();
+        await reconcileLiveRelays();
         const foundVideoJob = await processNextJob();
         const foundPodcastThumbnail = foundVideoJob
           ? false
@@ -517,6 +519,7 @@ async function main() {
     }
   } finally {
     clearInterval(heartbeatTimer);
+    await stopLiveRelays().catch(() => undefined);
     await prisma.$disconnect();
     console.log("Transcoding worker stopped.");
   }

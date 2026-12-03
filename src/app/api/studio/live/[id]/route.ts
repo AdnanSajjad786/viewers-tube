@@ -46,10 +46,16 @@ export async function DELETE(_request: Request, context: Context) {
     }
 
     // Revoke publishing before disconnecting active publishers.
-    await prisma.liveStream.update({
-      where: { id },
-      data: { enabled: false, endedAt: new Date(), browserStreamKeyHash: null },
-    });
+    await prisma.$transaction([
+      prisma.liveStream.update({
+        where: { id },
+        data: { enabled: false, endedAt: new Date(), browserStreamKeyHash: null },
+      }),
+      prisma.liveRelay.updateMany({
+        where: { liveStreamId: id },
+        data: { enabled: false, status: "STOPPED", stoppedAt: new Date() },
+      }),
+    ]);
 
     // The Worker must never treat its own localhost as the MediaMTX host.
     // In development only, the local engine may be reached through loopback.

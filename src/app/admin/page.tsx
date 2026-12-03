@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { getAdminOverview } from "@/lib/admin-overview";
+import { ProfilePictureUploader } from "@/components/profile-picture-uploader";
 
 
 
@@ -27,7 +28,7 @@ export default async function AdminDashboardPage() {
 
   const administrator = await prisma.user.findUnique({
     where: { id: session.user.id },
-    select: { role: true, displayName: true },
+    select: { role: true, displayName: true, image: true },
   });
 
   if (administrator?.role !== "ADMIN") redirect("/account");
@@ -53,6 +54,7 @@ export default async function AdminDashboardPage() {
             <p className="mt-2 text-sm text-slate-400">
               Welcome, {administrator.displayName}. This dashboard is read-only.
             </p>
+            <div className="mt-4"><ProfilePictureUploader initialImage={administrator.image} displayName={administrator.displayName} /></div>
           </div>
           <span className="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-xs font-bold text-emerald-300">
             ADMIN

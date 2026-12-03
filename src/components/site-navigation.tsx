@@ -23,8 +23,8 @@ const sections: NavSection[] = [
     items: [
       { label: "Home", href: "/", icon: "⌂" },
       { label: "Explore", href: "/#discover", icon: "⌕" },
-      { label: "Shorts", href: "/studio?tab=Shorts", icon: "▤" },
-      { label: "Live", href: "/studio?tab=Live", icon: "◉" },
+      { label: "Shorts", href: "/studio/shorts", icon: "▤" },
+      { label: "Live", href: "/studio/live", icon: "◉" },
       { label: "Categories", href: "/#discover", icon: "▦" },
       { label: "Trending", href: "/#trending", icon: "↗" },
     ],
@@ -41,7 +41,7 @@ const sections: NavSection[] = [
       { label: "Liked Videos", href: "/bookmarks?collection=Favorites", icon: "♡" },
       { label: "Collections", href: "/bookmarks", icon: "▧" },
       { label: "Watch History", href: "/history", icon: "◴" },
-      { label: "Playlists", href: "/studio?tab=Playlists", icon: "☷" },
+      { label: "Playlists", href: "/studio/playlists", icon: "☷" },
     ],
   },
   {
@@ -50,19 +50,19 @@ const sections: NavSection[] = [
     items: [
       { label: "Studio Dashboard", href: "/studio", icon: "▣" },
       { label: "Upload Videos", href: "/studio#studio-upload", icon: "↑" },
-      { label: "Videos", href: "/studio?tab=Videos", icon: "▶" },
-      { label: "Shorts", href: "/studio?tab=Shorts", icon: "▤" },
-      { label: "Live", href: "/studio?tab=Live", icon: "◉" },
-      { label: "Posts", href: "/studio?tab=Posts", icon: "▤" },
-      { label: "Playlists", href: "/studio?tab=Playlists", icon: "☷" },
-      { label: "Podcasts", href: "/studio?tab=Podcasts", icon: "♫" },
-      { label: "Promotions", href: "/studio?tab=Promotions", icon: "✧" },
-      { label: "Collaborations", href: "/studio?tab=Collaborations", icon: "♧" },
-      { label: "Ideas", href: "/studio?tab=Ideas", icon: "✎" },
-      { label: "My Content", href: "/studio?tab=Videos", icon: "▧" },
-      { label: "Analytics", href: "/studio?tab=Analytics", icon: "▥" },
-      { label: "Comments", href: "/studio?tab=Comments", icon: "☏" },
-      { label: "Studio Settings", href: "/studio?tab=Settings", icon: "⚙" },
+      { label: "Videos", href: "/studio/videos", icon: "▶" },
+      { label: "Shorts", href: "/studio/shorts", icon: "▤" },
+      { label: "Live", href: "/studio/live", icon: "◉" },
+      { label: "Posts", href: "/studio/posts", icon: "▤" },
+      { label: "Playlists", href: "/studio/playlists", icon: "☷" },
+      { label: "Podcasts", href: "/studio/podcasts", icon: "♫" },
+      { label: "Promotions", href: "/studio/promotions", icon: "✧" },
+      { label: "Collaborations", href: "/studio/collaborations", icon: "♧" },
+      { label: "Ideas", href: "/studio/ideas", icon: "✎" },
+      { label: "My Content", href: "/studio/videos", icon: "▧" },
+      { label: "Analytics", href: "/studio/analytics", icon: "▥" },
+      { label: "Comments", href: "/studio/comments", icon: "☏" },
+      { label: "Studio Settings", href: "/studio/settings", icon: "⚙" },
     ],
   },
   {
@@ -221,6 +221,37 @@ export function SiteNavigation() {
 
   function isActive(item: NavItem) {
     if (!item.href || item.soon) return false;
+
+    // Studio navigation uses exact section routes. Keep Live selected on
+    // its nested Agent Control page, without marking every Studio link active.
+    if (item.href.startsWith("/studio")) {
+      if (item.label === "Upload Videos") return false;
+
+      const studioPathByLabel: Record<string, string> = {
+        "Studio Dashboard": "/studio",
+        "Videos": "/studio/videos",
+        "My Content": "/studio/videos",
+        "Shorts": "/studio/shorts",
+        "Live": "/studio/live",
+        "Posts": "/studio/posts",
+        "Playlists": "/studio/playlists",
+        "Podcasts": "/studio/podcasts",
+        "Promotions": "/studio/promotions",
+        "Collaborations": "/studio/collaborations",
+        "Ideas": "/studio/ideas",
+        "Analytics": "/studio/analytics",
+        "Comments": "/studio/comments",
+        "Studio Settings": "/studio/settings",
+      };
+
+      const target = studioPathByLabel[item.label];
+      if (target) {
+        if (target === "/studio/live" && pathname.startsWith("/studio/live/")) {
+          return true;
+        }
+        return pathname === target;
+      }
+    }
 
     const [hrefPathAndHash, query] = item.href.split("?");
     const hrefPath = hrefPathAndHash.split("#")[0];
