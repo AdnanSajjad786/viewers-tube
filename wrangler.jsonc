@@ -1,6 +1,6 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
-	"main": ".open-next/worker.js",
+	"main": "./custom-worker.ts",
 	"name": "web",
 	"compatibility_date": "2026-11-15",
 	"compatibility_flags": [
@@ -31,5 +31,9 @@
 		// Enable image optimization
 		// see https://opennext.js.org/cloudflare/howtos/image
 		"binding": "IMAGES"
+	},
+
+	"triggers": {
+		"crons": ["0 * * * *"]
 	}
 }

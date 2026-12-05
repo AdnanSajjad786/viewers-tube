@@ -38,6 +38,9 @@
   ],
   "exclude": [
     "node_modules",
-    "backups"
+    "backups",
+    "custom-worker.ts",
+    "cloudflare-env.d.ts",
+    "worker-configuration.d.ts"
   ]
 }

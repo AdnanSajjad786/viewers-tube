@@ -5,7 +5,7 @@ import { isEligibleStudioUserById } from "@/lib/creator-access";
 import { prisma } from "@/lib/prisma";
 
 
-export async function GET() {
+export async function GET(request: Request) {
   const requestHeaders = await headers();
 
   try {
@@ -26,12 +26,26 @@ export async function GET() {
       return NextResponse.json({ error: "Admin or Creator access required." }, { status: 403 });
     }
 
-    const videos = await prisma.video.findMany({
-      where: user.role === "ADMIN"
-        ? {}
-        : { channel: { owner: { id: user.id } } },
-      orderBy: { createdAt: "desc" },
-      take: 200,
+    const url = new URL(request.url);
+    const requestedLimit = Number(url.searchParams.get("limit") || 100);
+    const pageSize = Number.isFinite(requestedLimit)
+      ? Math.min(100, Math.max(1, Math.floor(requestedLimit)))
+      : 100;
+    const cursor = url.searchParams.get("cursor");
+
+    const where = user.role === "ADMIN"
+      ? {}
+      : { channel: { owner: { id: user.id } } };
+
+    const [totalCount, videoCount, shortCount, videos] = await Promise.all([
+      prisma.video.count({ where }),
+      prisma.video.count({ where: { ...where, isShort: false } }),
+      prisma.video.count({ where: { ...where, isShort: true } }),
+      prisma.video.findMany({
+      where,
+      ...(cursor ? { cursor: { id: cursor }, skip: 1 } : {}),
+      orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+      take: pageSize + 1,
       select: {
         id: true,
         title: true,
@@ -65,11 +79,22 @@ export async function GET() {
         transcodeJob: { select: { status: true } },
         _count: { select: { renditions: true, comments: true, likes: { where: { reaction: "LIKE" } } } },
       },
-    });
+    }),
+    ]);
+
+    const hasMore = videos.length > pageSize;
+    const pageVideos = videos.slice(0, pageSize);
+    const nextCursor = hasMore && pageVideos.length
+      ? pageVideos[pageVideos.length - 1].id
+      : null;
 
     return NextResponse.json({
       role: user.role,
-      videos: videos.map((video) => ({
+      totalCount,
+      videoCount,
+      shortCount,
+      nextCursor,
+      videos: pageVideos.map((video) => ({
         ...video,
         thumbnailUrl: video.thumbnailUrl || (video.status === "READY"
           ? `/api/videos/${encodeURIComponent(video.id)}/thumbnail`

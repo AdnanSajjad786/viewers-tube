@@ -17,7 +17,7 @@ export async function GET(
         OR: [{ scheduledAt: null }, { scheduledAt: { lte: now } }],
         channel: { owner: { creatorTerminatedAt: null } },
       },
-      select: { id: true },
+      select: { id: true, durationMs: true },
     });
     if (!video) return NextResponse.json({ error: "Video unavailable." }, { status: 404 });
 
@@ -36,12 +36,24 @@ export async function GET(
        AND target."removedAt" IS NULL
        AND target."visibility" IN ('PUBLIC', 'UNLISTED')
        AND (target."scheduledAt" IS NULL OR target."scheduledAt" <= ${now})
+       AND EXISTS (
+         SELECT 1
+         FROM "Channel" target_channel
+         INNER JOIN "User" target_owner
+           ON target_owner."id" = target_channel."userId"
+         WHERE target_channel."id" = target."channelId"
+           AND target_owner."creatorTerminatedAt" IS NULL
+       )
       WHERE e."videoId" = ${id}
         AND (e."targetVideoId" IS NULL OR target."id" IS NOT NULL)
       ORDER BY e."position" ASC
     `;
 
-    return NextResponse.json({ elements }, {
+    const visibleElements = video.durationMs === null
+      ? elements
+      : elements.filter(item => item.startMs + item.durationMs <= video.durationMs!);
+
+    return NextResponse.json({ elements: visibleElements }, {
       headers: { "Cache-Control": "public, max-age=60, stale-while-revalidate=300" },
     });
   } catch (error) {

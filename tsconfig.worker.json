@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "incremental": false
+  },
+  "include": [
+    "custom-worker.ts",
+    "cloudflare-env.d.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "backups"
+  ]
+}

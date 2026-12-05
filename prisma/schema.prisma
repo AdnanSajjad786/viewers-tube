@@ -328,6 +328,7 @@ model Video {
   contentType          String?
   sizeBytes            BigInt?
   thumbnailUrl         String?
+  durationMs           Int?
   audience             String                 @default("NOT_MADE_FOR_CHILDREN")
   ageRestricted        Boolean                @default(false)
   paidPromotion        Boolean                @default(false)
@@ -375,6 +376,9 @@ model Video {
   @@index([status, visibility])
   @@index([storageConnectionId])
   @@index([remixOfId])
+  multipartUploadId String?
+  multipartPartSize Int?
+  multipartExpiresAt DateTime?
 }
 
 model VideoSubtitle {

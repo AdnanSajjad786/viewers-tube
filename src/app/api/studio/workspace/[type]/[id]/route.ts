@@ -36,6 +36,57 @@ async function studioUser() {
   return { user };
 }
 
+export async function GET(
+  _request: Request,
+  context: { params: Promise<{ type: string; id: string }> },
+) {
+  try {
+    const { type: rawType, id } = await context.params;
+
+    if (!validType(rawType)) {
+      return NextResponse.json(
+        { error: "Unknown workspace." },
+        { status: 404 },
+      );
+    }
+
+    const access = await studioUser();
+    if ("response" in access) return access.response;
+
+    const item = await prisma.studioWorkspaceItem.findUnique({
+      where: { id },
+    });
+
+    if (!item || item.type !== rawType) {
+      return NextResponse.json(
+        { error: "Workspace item not found." },
+        { status: 404 },
+      );
+    }
+
+    if (
+      access.user.role !== "ADMIN" &&
+      item.ownerId !== access.user.id
+    ) {
+      return NextResponse.json(
+        { error: "You can view only your own items." },
+        { status: 403 },
+      );
+    }
+
+    return NextResponse.json(
+      { item },
+      { headers: { "Cache-Control": "private, no-store" } },
+    );
+  } catch (error) {
+    console.error("Studio workspace retrieval failed:", error);
+    return NextResponse.json(
+      { error: "Could not load workspace item." },
+      { status: 500 },
+    );
+  }
+}
+
 export async function PATCH(
   request: Request,
   context: { params: Promise<{ type: string; id: string }> },

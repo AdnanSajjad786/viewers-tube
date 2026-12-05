@@ -83,6 +83,31 @@ export function StudioLivePanel() {
   const recorderRef = useRef<MediaRecorder | null>(null);
   const recordingChunksRef = useRef<Blob[]>([]);
 
+  const loadRelayStatuses = useCallback(async (items: LiveStream[]) => {
+    const results = await Promise.all(items.map(async (stream) => {
+      try {
+        const response = await fetch(
+          `/api/studio/live/${encodeURIComponent(stream.id)}/relays`,
+          { cache: "no-store" }
+        );
+        if (!response.ok) return [];
+        const data = await response.json();
+        return (Array.isArray(data.relays) ? data.relays : []).map((relay: RelayInfo) => ({
+          key: `${stream.id}:${relay.destination}`,
+          relay,
+        }));
+      } catch {
+        return [];
+      }
+    }));
+
+    const next: Record<string, RelayInfo> = {};
+    for (const entries of results) {
+      for (const entry of entries) next[entry.key] = entry.relay;
+    }
+    setRelayStates((previous) => ({ ...previous, ...next }));
+  }, []);
+
   const load = useCallback(async () => {
     setLoading(true);
     try {
@@ -98,7 +123,7 @@ export function StudioLivePanel() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [loadRelayStatuses]);
 
   useEffect(() => {
     let active = true;
@@ -122,30 +147,7 @@ export function StudioLivePanel() {
     }
   }
 
-  async function loadRelayStatuses(items: LiveStream[] = streams) {
-    const results = await Promise.all(items.map(async (stream) => {
-      try {
-        const response = await fetch(
-          `/api/studio/live/${encodeURIComponent(stream.id)}/relays`,
-          { cache: "no-store" }
-        );
-        if (!response.ok) return [];
-        const data = await response.json();
-        return (Array.isArray(data.relays) ? data.relays : []).map((relay: RelayInfo) => ({
-          key: `${stream.id}:${relay.destination}`,
-          relay,
-        }));
-      } catch {
-        return [];
-      }
-    }));
 
-    const next: Record<string, RelayInfo> = {};
-    for (const entries of results) {
-      for (const entry of entries) next[entry.key] = entry.relay;
-    }
-    setRelayStates((previous) => ({ ...previous, ...next }));
-  }
 
   async function saveOneStream() {
     if (!oneStreamTarget.trim()) {
@@ -623,7 +625,10 @@ export function StudioLivePanel() {
             <div className="flex flex-wrap gap-2">
               <button
                 disabled={busy || !integrations.twitch.oauthConfigured}
-                onClick={() => window.location.assign("/api/studio/live/integrations/twitch/connect")}
+                onClick={() => {
+                  // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- OAuth must use a full-page browser redirect.
+                  window.location.assign("/api/studio/live/integrations/twitch/connect");
+                }}
                 className="rounded bg-purple-500 px-3 py-2 text-xs font-semibold text-white disabled:opacity-40"
               >
                 {integrations.twitch.connected ? "Reconnect Twitch" : "Connect Twitch"}

@@ -33,7 +33,11 @@ async function authorize(videoId: string) {
   }
   const video = await prisma.video.findUnique({
     where: { id: videoId },
-    select: { id: true, channel: { select: { owner: { select: { id: true } } } } },
+    select: {
+      id: true,
+      durationMs: true,
+      channel: { select: { owner: { select: { id: true } } } },
+    },
   });
   if (!video) {
     return { response: NextResponse.json({ error: "Video not found." }, { status: 404 }) };
@@ -125,6 +129,16 @@ export async function PATCH(request: Request, context: Context) {
       }, { status: 400 });
     }
     const clean = elements as ElementInput[];
+
+    if (
+      access.video.durationMs !== null &&
+      clean.some(item => item.startMs + item.durationMs > access.video.durationMs!)
+    ) {
+      return NextResponse.json({
+        error: "Each card or end screen must finish within the source video's verified duration.",
+      }, { status: 400 });
+    }
+
     const targetIds = [...new Set(clean.map(item => item.targetVideoId).filter((value): value is string => !!value))];
     if (targetIds.length) {
       const targets = await prisma.video.findMany({
@@ -134,6 +148,7 @@ export async function PATCH(request: Request, context: Context) {
           removedAt: null,
           visibility: { in: ["PUBLIC", "UNLISTED"] },
           OR: [{ scheduledAt: null }, { scheduledAt: { lte: new Date() } }],
+          channel: { owner: { creatorTerminatedAt: null } },
         },
         select: { id: true },
       });

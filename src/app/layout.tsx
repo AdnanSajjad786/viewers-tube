@@ -5,7 +5,10 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { ClientErrorReporter } from "@/app/repair-centre/client-error-reporter";
 
+const SITE_ORIGIN = "https://web.adnansajjadnew786.workers.dev";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_ORIGIN),
   title: "Viewers Tube — Watch · Create · Share",
   description: "Discover extraordinary stories and share your creativity on Viewers Tube, founded by Adnan Sajjad.",
 };

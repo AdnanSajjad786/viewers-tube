@@ -44,6 +44,11 @@ export async function GET() {
         isShort: true,
         status: true,
         createdAt: true,
+        _count: {
+          select: {
+            likes: { where: { reaction: "LIKE" } },
+          },
+        },
       },
       orderBy: { createdAt: "desc" },
     });
@@ -77,6 +82,7 @@ export async function GET() {
       createdAt: video.createdAt,
       views: byVideo.get(video.id)?.views || 0,
       watchedSeconds: byVideo.get(video.id)?.seconds || 0,
+      likes: video._count.likes,
     }));
 
     return NextResponse.json({
@@ -90,11 +96,12 @@ export async function GET() {
         ready: videos.filter((video) => video.status === "READY").length,
         trackedViews: events.length,
         watchedSeconds: events.reduce((total, event) => total + event.watchedSeconds, 0),
+        likes: rows.reduce((total, video) => total + video.likes, 0),
       },
       videos: rows,
       note: !playbackAvailable
         ? "Playback-event tracking is currently unavailable. Video totals are still shown."
-        : "Playback figures count authenticated viewers on this site after tracking was enabled. They are not historical platform-wide view totals.",
+        : "Playback figures count authenticated viewers on this site after tracking was enabled. Your own views and logged-out views are excluded. They are not historical platform-wide view totals.",
     }, { headers: { "Cache-Control": "private, no-store" } });
   } catch (error) {
     console.error("[studio-analytics] GET:", error);

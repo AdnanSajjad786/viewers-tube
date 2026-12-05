@@ -1,6 +1,7 @@
 "use client";
 
 import { StudioAnalyticsPanel } from "./studio-analytics-panel";
+import { StudioCommentsPanel } from "./studio-comments-panel";
 
 import { StudioSettingsPanel } from "./studio-settings-panel";
 import { StudioPlaylistsPanel } from "./studio-playlists-panel";
@@ -58,34 +59,40 @@ type VideoItem = {
 
 const tabs = ["Videos", "Shorts", "Live", "Posts", "Playlists", "Podcasts", "Promotions", "Collaborations", "Ideas", "Analytics", "Comments", "Settings"];
 
+const sectionSlugs: Record<string, string> = {
+  Videos: "videos",
+  Shorts: "shorts",
+  Live: "live",
+  Posts: "posts",
+  Playlists: "playlists",
+  Podcasts: "podcasts",
+  Promotions: "promotions",
+  Collaborations: "collaborations",
+  Ideas: "ideas",
+  Analytics: "analytics",
+  Comments: "comments",
+  Settings: "settings",
+};
+
+function tabFromPath(path: string) {
+  const slug = path.split("/").filter(Boolean).at(-1);
+  return tabs.find((name) => sectionSlugs[name] === slug) || "Videos";
+}
+
+
 export function StudioDashboard({ role, displayName, image }: { role: string; displayName: string; image?: string | null }) {
   const searchParams = useSearchParams();
   const pathname = usePathname();
   const router = useRouter();
 
   const [videos, setVideos] = useState<VideoItem[]>([]);
+  const [totalCount, setTotalCount] = useState(0);
+  const [videoCount, setVideoCount] = useState(0);
+  const [shortCount, setShortCount] = useState(0);
+  const [nextCursor, setNextCursor] = useState<string | null>(null);
+  const [loadingMore, setLoadingMore] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const sectionSlugs: Record<string, string> = {
-    Videos: "videos",
-    Shorts: "shorts",
-    Live: "live",
-    Posts: "posts",
-    Playlists: "playlists",
-    Podcasts: "podcasts",
-    Promotions: "promotions",
-    Collaborations: "collaborations",
-    Ideas: "ideas",
-    Analytics: "analytics",
-    Comments: "comments",
-    Settings: "settings",
-  };
-
-  const tabFromPath = (path: string) => {
-    const slug = path.split("/").filter(Boolean).at(-1);
-    return tabs.find((name) => sectionSlugs[name] === slug) || "Videos";
-  };
-
   const [tab, setTab] = useState("Videos");
 
   function navigateToTab(name: string) {
@@ -97,11 +104,13 @@ export function StudioDashboard({ role, displayName, image }: { role: string; di
   const [search, setSearch] = useState("");
   const [visibility, setVisibility] = useState("ALL");
   const [expanded, setExpanded] = useState<string | null>(null);
+  const [thumbnailPreviews, setThumbnailPreviews] = useState<Record<string, string>>({});
+  const [thumbnailStatuses, setThumbnailStatuses] = useState<Record<string, string>>({});
 
   const load = useCallback(async () => {
     setLoading(true);
     try {
-      const response = await fetch("/api/studio/videos", { cache: "no-store" });
+      const response = await fetch("/api/studio/videos?limit=100", { cache: "no-store" });
       const data = await response.json();
       if (!response.ok) {
         const diagnostic = typeof data.diagnostic === "string" ? data.diagnostic : "";
@@ -111,7 +120,14 @@ export function StudioDashboard({ role, displayName, image }: { role: string; di
             .filter(Boolean).join(" — ")
         );
       }
+      if (!Array.isArray(data.videos)) {
+        throw new Error("The Studio video response was invalid.");
+      }
       setVideos(data.videos);
+      setTotalCount(Number.isFinite(data.totalCount) ? data.totalCount : data.videos.length);
+      setVideoCount(Number.isFinite(data.videoCount) ? data.videoCount : data.videos.filter((v: VideoItem) => !v.isShort).length);
+      setShortCount(Number.isFinite(data.shortCount) ? data.shortCount : data.videos.filter((v: VideoItem) => v.isShort).length);
+      setNextCursor(typeof data.nextCursor === "string" ? data.nextCursor : null);
       setError("");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not load Studio.");
@@ -120,7 +136,46 @@ export function StudioDashboard({ role, displayName, image }: { role: string; di
     }
   }, []);
 
-  // eslint-disable-next-line react-hooks/set-state-in-effect -- Intentional initial data fetch on mount.
+  async function loadMore() {
+    if (!nextCursor || loadingMore) return;
+
+    setLoadingMore(true);
+    try {
+      const params = new URLSearchParams({
+        limit: "100",
+        cursor: nextCursor,
+      });
+      const response = await fetch(`/api/studio/videos?${params.toString()}`, {
+        cache: "no-store",
+      });
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Could not load older videos.");
+      }
+      if (!Array.isArray(data.videos)) {
+        throw new Error("The Studio video response was invalid.");
+      }
+
+      setVideos(current => {
+        const existing = new Set(current.map(video => video.id));
+        return [
+          ...current,
+          ...data.videos.filter((video: VideoItem) => !existing.has(video.id)),
+        ];
+      });
+      setTotalCount(Number.isFinite(data.totalCount) ? data.totalCount : totalCount);
+      setVideoCount(Number.isFinite(data.videoCount) ? data.videoCount : videoCount);
+      setShortCount(Number.isFinite(data.shortCount) ? data.shortCount : shortCount);
+      setNextCursor(typeof data.nextCursor === "string" ? data.nextCursor : null);
+      setError("");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not load older videos.");
+    } finally {
+      setLoadingMore(false);
+    }
+  }
+
   useEffect(() => { void load(); }, [load]);
 
   // Keep the selected section synchronized with direct URLs and browser history.
@@ -131,7 +186,6 @@ export function StudioDashboard({ role, displayName, image }: { role: string; di
         ? requestedTab
         : tabFromPath(pathname);
 
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- Intentional URL-to-tab synchronisation.
     setTab(nextTab);
   }, [pathname, searchParams]);
 
@@ -147,42 +201,109 @@ export function StudioDashboard({ role, displayName, image }: { role: string; di
   async function saveVideo(event: React.FormEvent<HTMLFormElement>, id: string) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
-    const response = await fetch(`/api/studio/videos/${encodeURIComponent(id)}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        title: form.get("title"),
-        description: form.get("description"),
-        hashtags: form.get("hashtags"),
-        videoTags: form.get("videoTags"),
-        collaborators: form.get("collaborators"),
-        thumbnailUrl: form.get("thumbnailUrl"),
-        category: form.get("category"),
-        language: form.get("language"),
-        visibility: form.get("visibility"),
-        scheduledAt: form.get("scheduledAt") ? new Date(String(form.get("scheduledAt"))).toISOString() : "",
-        isShort: form.get("isShort") === "on",
-        audience: form.get("audience"),
-        ageRestricted: form.get("ageRestricted") === "on",
-        paidPromotion: form.get("paidPromotion") === "on",
-        brandPartnership: form.get("brandPartnership") === "on",
-        aiDisclosure: form.get("aiDisclosure") === "on",
-        recordingDate: form.get("recordingDate"),
-        recordingLocation: form.get("recordingLocation"),
-        license: form.get("license"),
-        embeddingAllowed: form.get("embeddingAllowed") === "on",
-        notificationsEnabled: form.get("notificationsEnabled") === "on",
-        remixAllowed: form.get("remixAllowed") === "on",
-        commentsEnabled: form.get("commentsEnabled") === "on",
-      }),
-    });
-    const data = await response.json();
-    if (!response.ok) {
-      window.alert(data.error || "Could not save video.");
+
+    try {
+      const response = await fetch(`/api/studio/videos/${encodeURIComponent(id)}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: form.get("title"),
+          description: form.get("description"),
+          hashtags: form.get("hashtags"),
+          videoTags: form.get("videoTags"),
+          collaborators: form.get("collaborators"),
+          thumbnailUrl: form.get("thumbnailUrl"),
+          category: form.get("category"),
+          language: form.get("language"),
+          visibility: form.get("visibility"),
+          scheduledAt: form.get("scheduledAt") ? new Date(String(form.get("scheduledAt"))).toISOString() : "",
+          isShort: form.get("isShort") === "on",
+          audience: form.get("audience"),
+          ageRestricted: form.get("ageRestricted") === "on",
+          paidPromotion: form.get("paidPromotion") === "on",
+          brandPartnership: form.get("brandPartnership") === "on",
+          aiDisclosure: form.get("aiDisclosure") === "on",
+          recordingDate: form.get("recordingDate"),
+          recordingLocation: form.get("recordingLocation"),
+          license: form.get("license"),
+          embeddingAllowed: form.get("embeddingAllowed") === "on",
+          notificationsEnabled: form.get("notificationsEnabled") === "on",
+          remixAllowed: form.get("remixAllowed") === "on",
+          commentsEnabled: form.get("commentsEnabled") === "on",
+        }),
+      });
+
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        window.alert(data.error || "Could not save video.");
+        return;
+      }
+
+      setExpanded(null);
+      await load();
+    } catch {
+      window.alert("Could not save video because the request failed. Check your connection and try again.");
+    }
+  }
+
+  async function uploadCustomThumbnail(file: File, id: string) {
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+      window.alert("Choose a JPEG, PNG, or WebP image.");
       return;
     }
-    setExpanded(null);
-    await load();
+    if (file.size < 1 || file.size > 5 * 1024 * 1024) {
+      window.alert("Thumbnail must be smaller than 5 MB.");
+      return;
+    }
+
+    const localPreview = URL.createObjectURL(file);
+    setThumbnailPreviews(current => ({ ...current, [id]: localPreview }));
+    setThumbnailStatuses(current => ({ ...current, [id]: "Uploading thumbnail..." }));
+
+    try {
+      const body = new FormData();
+      body.append("thumbnail", file);
+
+      const response = await fetch(
+        `/api/studio/videos/${encodeURIComponent(id)}/thumbnail`,
+        { method: "POST", body }
+      );
+      const data = await response.json();
+
+      if (!response.ok || typeof data.thumbnailUrl !== "string") {
+        throw new Error(data.error || "Thumbnail upload failed.");
+      }
+
+      const thumbnailInput = document.getElementById(
+        `thumbnail-url-${id}`
+      ) as HTMLInputElement | null;
+
+      if (thumbnailInput) thumbnailInput.value = data.thumbnailUrl;
+
+      URL.revokeObjectURL(localPreview);
+      setThumbnailPreviews(current => ({
+        ...current,
+        [id]: data.thumbnailUrl,
+      }));
+      setThumbnailStatuses(current => ({
+        ...current,
+        [id]: "Thumbnail uploaded and saved. Use Save changes for other video details.",
+      }));
+
+      await load();
+    } catch (error) {
+      URL.revokeObjectURL(localPreview);
+      setThumbnailPreviews(current => {
+        const next = { ...current };
+        delete next[id];
+        return next;
+      });
+      setThumbnailStatuses(current => ({
+        ...current,
+        [id]: error instanceof Error ? error.message : "Thumbnail upload failed.",
+      }));
+    }
   }
 
   async function rollbackPublishing(id: string, title: string) {
@@ -199,13 +320,24 @@ export function StudioDashboard({ role, displayName, image }: { role: string; di
 
   async function deleteVideo(id: string, title: string) {
     if (!window.confirm(`Permanently delete "${title}" and its files from its connected Backblaze bucket? This cannot be undone.`)) return;
-    const response = await fetch(`/api/studio/videos/${encodeURIComponent(id)}`, { method: "DELETE" });
-    const data = await response.json();
-    if (!response.ok) {
-      window.alert(data.error || "Video deletion failed.");
-      return;
+
+    try {
+      const response = await fetch(`/api/studio/videos/${encodeURIComponent(id)}`, {
+        method: "DELETE",
+      });
+
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        window.alert(data.error || "Video deletion failed.");
+        return;
+      }
+
+      setVideos(current => current.filter(video => video.id !== id));
+      setExpanded(current => current === id ? null : current);
+    } catch {
+      window.alert("Video deletion request failed. Check your connection before retrying.");
     }
-    setVideos((current) => current.filter((video) => video.id !== id));
   }
 
   return (
@@ -244,7 +376,7 @@ export function StudioDashboard({ role, displayName, image }: { role: string; di
 
         <section className="vt-studio-metrics mb-7 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {[
-            ["Total videos", videos.length],
+            ["Total videos", totalCount],
             ["Public", videos.filter(v => v.visibility === "PUBLIC").length],
             ["Processing", videos.filter(v => v.status === "PROCESSING").length],
             ["Comments", videos.reduce((n, v) => n + v.commentCount, 0)],
@@ -319,6 +451,21 @@ export function StudioDashboard({ role, displayName, image }: { role: string; di
           </div>
 
           {tab === "Videos" || tab === "Shorts" ? <>
+            <div
+              aria-label="Content library category counts"
+              className="grid grid-cols-3 gap-3 border-b border-white/10 p-4"
+            >
+              {[
+                ["Videos", videoCount],
+                ["Shorts", shortCount],
+                ["Total library", totalCount],
+              ].map(([label, value]) => (
+                <div key={label} className="rounded-xl border border-white/10 bg-white/[0.035] p-3">
+                  <p className="text-xs text-slate-400">{label}</p>
+                  <p className="mt-1 text-2xl font-bold tabular-nums text-white">{value}</p>
+                </div>
+              ))}
+            </div>
             <div className="flex flex-wrap items-center gap-2 border-b border-white/10 p-4">
               <input value={search} onChange={e => setSearch(e.target.value)} placeholder={tab === "Shorts" ? "Search Shorts..." : "Search videos..."} className="min-w-[190px] flex-1 rounded-lg border border-white/10 bg-[#090f1d] px-3 py-2 text-sm outline-none focus:border-cyan-300/60" />
               <select value={visibility} onChange={e => setVisibility(e.target.value)} className="rounded-lg border border-white/10 bg-[#090f1d] px-3 py-2 text-sm">
@@ -327,7 +474,11 @@ export function StudioDashboard({ role, displayName, image }: { role: string; di
                 <option value="UNLISTED">Unlisted</option>
                 <option value="PRIVATE">Private</option>
               </select>
-              <span className="text-xs text-slate-400">{filtered.length} videos</span>
+              <span className="text-xs text-slate-400">
+                {filtered.length} matching {tab === "Shorts"
+                  ? (filtered.length === 1 ? "Short" : "Shorts")
+                  : (filtered.length === 1 ? "video" : "videos")}
+              </span>
             </div>
 
             {error && <p role="alert" className="m-4 rounded-lg bg-red-500/10 p-3 text-sm text-red-300">{error}</p>}
@@ -389,6 +540,22 @@ export function StudioDashboard({ role, displayName, image }: { role: string; di
               </div>
             }
 
+            {nextCursor && (
+              <div className="flex flex-wrap items-center justify-center gap-3 border-t border-white/10 p-5">
+                <button
+                  type="button"
+                  onClick={() => void loadMore()}
+                  disabled={loadingMore}
+                  className="rounded-xl border border-cyan-300/30 bg-cyan-300/10 px-5 py-3 text-sm font-semibold text-cyan-100 transition hover:bg-cyan-300/20 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  {loadingMore ? "Loading older videos..." : "Load more videos"}
+                </button>
+                <span className="text-xs text-slate-400">
+                  {videos.length} of {totalCount} videos loaded
+                </span>
+              </div>
+            )}
+
             {expanded && videos.some(v => v.id === expanded) && (() => {
               const video = videos.find(v => v.id === expanded)!;
               return <div className="border-t border-cyan-300/20 bg-[#0b1322] p-4 sm:p-6">
@@ -409,10 +576,55 @@ export function StudioDashboard({ role, displayName, image }: { role: string; di
                   <label className="text-xs text-slate-300 md:col-span-2">Description
                     <textarea name="description" rows={4} maxLength={5000} defaultValue={video.description || ""} className="mt-1 w-full rounded-lg border border-white/10 bg-[#101727] p-3 text-sm text-white" />
                   </label>
-                  <label className="text-xs text-slate-300 md:col-span-2">Thumbnail URL (HTTPS)
-                    <input name="thumbnailUrl" type="url" maxLength={2048} defaultValue={video.thumbnailUrl?.startsWith("http") ? video.thumbnailUrl : ""} placeholder="https://example.com/thumbnail.jpg" className="mt-1 w-full rounded-lg border border-white/10 bg-[#101727] p-3 text-sm text-white" />
-                    <span className="mt-1 block text-[11px] text-slate-500">Use a secure HTTPS image URL. Leave blank to use the generated thumbnail fallback.</span>
+                  <label className="text-xs text-slate-300 md:col-span-2">Thumbnail URL (HTTPS or uploaded image)
+                    <input
+                      id={`thumbnail-url-${video.id}`}
+                      name="thumbnailUrl"
+                      type="text"
+                      maxLength={2048}
+                      defaultValue={
+                        video.thumbnailUrl?.startsWith("http") ||
+                        video.thumbnailUrl?.startsWith("/api/studio/videos/")
+                          ? video.thumbnailUrl
+                          : ""
+                      }
+                      placeholder="https://example.com/thumbnail.jpg"
+                      className="mt-1 w-full rounded-lg border border-white/10 bg-[#101727] p-3 text-sm text-white"
+                    />
+                    <span className="mt-1 block text-[11px] text-slate-500">
+                      Upload a JPEG, PNG, or WebP image (maximum 5 MB), or enter an HTTPS image URL.
+                    </span>
                   </label>
+                  <section className="md:col-span-2 rounded-xl border border-white/10 bg-[#101727] p-3">
+                    <label className="block text-xs font-semibold text-slate-200">
+                      Upload custom thumbnail
+                      <input
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp"
+                        className="mt-2 block w-full text-sm text-slate-300 file:mr-3 file:rounded-md file:border-0 file:bg-cyan-300 file:px-3 file:py-2 file:font-semibold file:text-slate-950"
+                        onChange={event => {
+                          const file = event.currentTarget.files?.[0];
+                          event.currentTarget.value = "";
+                          if (file) void uploadCustomThumbnail(file, video.id);
+                        }}
+                      />
+                    </label>
+                    <p className="mt-2 text-xs text-slate-400" role="status">
+                      {thumbnailStatuses[video.id] || "Choose an image to preview and upload it to verified video storage."}
+                    </p>
+                    {(thumbnailPreviews[video.id] || video.thumbnailUrl) && (
+                      <div className="mt-3 max-w-sm overflow-hidden rounded-lg border border-white/10">
+                        <Image
+                          src={thumbnailPreviews[video.id] || video.thumbnailUrl!}
+                          alt={`Thumbnail preview for ${video.title}`}
+                          width={640}
+                          height={360}
+                          unoptimized
+                          className="aspect-video w-full object-cover"
+                        />
+                      </div>
+                    )}
+                  </section>
                   <label className="text-xs text-slate-300 md:col-span-2">Video tags (comma or space separated)
                     <textarea name="videoTags" rows={2} maxLength={10000} defaultValue={(video.videoTags || []).join(", ")} placeholder="tutorial, technology, learning" className="mt-1 w-full rounded-lg border border-white/10 bg-[#101727] p-3 text-sm text-white" />
                     <span className="mt-1 block text-[11px] text-slate-500">Up to 100 searchable tags. These are separate from hashtags.</span>
@@ -532,7 +744,7 @@ export function StudioDashboard({ role, displayName, image }: { role: string; di
                 </form>
               </div>;
             })()}
-          </> : tab === "Live" ? <StudioLivePanel /> : tab === "Podcasts" ? <StudioPodcastsPanel /> : tab === "Promotions" ? <StudioPromotionsPanel role={role} /> : tab === "Analytics" ? <StudioAnalyticsPanel /> : tab === "Playlists" ? <StudioPlaylistsPanel /> : tab === "Settings" ? <StudioSettingsPanel /> : tab === "Posts" ? <StudioWorkspacePanel type="POST" /> : tab === "Collaborations" ? <StudioWorkspacePanel type="COLLABORATION" /> : tab === "Ideas" ? <StudioWorkspacePanel type="IDEA" /> : <div className="space-y-3 p-8">
+          </> : tab === "Live" ? <StudioLivePanel /> : tab === "Podcasts" ? <StudioPodcastsPanel /> : tab === "Promotions" ? <StudioPromotionsPanel role={role} /> : tab === "Analytics" ? <StudioAnalyticsPanel /> : tab === "Comments" ? <StudioCommentsPanel role={role} /> : tab === "Playlists" ? <StudioPlaylistsPanel /> : tab === "Settings" ? <StudioSettingsPanel /> : tab === "Posts" ? <StudioWorkspacePanel type="POST" /> : tab === "Collaborations" ? <StudioWorkspacePanel type="COLLABORATION" /> : tab === "Ideas" ? <StudioWorkspacePanel type="IDEA" /> : <div className="space-y-3 p-8">
             <h3 className="text-lg font-semibold text-cyan-100">{tab} Workspace</h3>
             <p className="text-sm text-slate-300">This section is now accessible from Studio navigation.</p>
             <p className="text-sm text-slate-400">The current project does not expose a connected database/API for {tab.toLowerCase()} yet. No fake records are displayed, and your existing videos and other creator data are unchanged.</p>

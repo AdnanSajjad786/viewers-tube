@@ -4,15 +4,20 @@ import { headers } from "next/headers";
 import { auth } from "@/lib/auth";
 import { isEligibleStudioUserById } from "@/lib/creator-access";
 import { prisma } from "@/lib/prisma";
-import { S3Client, PutObjectCommand } from "@aws-sdk/client-s3";
+import { S3Client, CreateMultipartUploadCommand, UploadPartCommand, AbortMultipartUploadCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 
 
 const TYPES = new Set(["video/mp4", "video/webm", "video/quicktime"]);
-const MAX_SIZE = 5 * 1024 * 1024 * 1024;
+const MAX_SIZE = 7 * 1024 * 1024 * 1024;
+const MULTIPART_PART_SIZE = 64 * 1024 * 1024;
 
 export async function POST(request: Request) {
   let client: S3Client | undefined;
+  let initializedVideoId: string | undefined;
+  let multipartUploadId: string | undefined;
+  let uploadBucket: string | undefined;
+  let uploadKey: string | undefined;
 
   try {
     const session = await auth.api.getSession({ headers: await headers() });
@@ -90,6 +95,38 @@ export async function POST(request: Request) {
     const contentType = typeof body.contentType === "string" ? body.contentType : "";
     const isShort = body.isShort === true;
     const remixAllowed = body.remixAllowed === true;
+
+    const rawVideoTags: unknown[] = Array.isArray(body.videoTags) ? body.videoTags : [];
+    const videoTags = rawVideoTags
+      .filter((tag: unknown): tag is string => typeof tag === "string")
+      .map((tag: string) => tag.trim())
+      .filter(Boolean);
+
+    const rawCollaborators: unknown[] = Array.isArray(body.collaborators) ? body.collaborators : [];
+    const collaborators = rawCollaborators
+      .filter((name: unknown): name is string => typeof name === "string")
+      .map((name: string) => name.trim())
+      .filter(Boolean);
+
+    const audience = typeof body.audience === "string"
+      ? body.audience
+      : "NOT_MADE_FOR_CHILDREN";
+    const ageRestricted = body.ageRestricted === true;
+    const paidPromotion = body.paidPromotion === true;
+    const brandPartnership = body.brandPartnership === true;
+    const aiDisclosure = body.aiDisclosure === true;
+    const license = typeof body.license === "string" ? body.license : "STANDARD";
+    const embeddingAllowed = body.embeddingAllowed !== false;
+    const notificationsEnabled = body.notificationsEnabled !== false;
+    const commentsEnabled = body.commentsEnabled !== false;
+
+    const recordingDate = typeof body.recordingDate === "string" && body.recordingDate.trim()
+      ? new Date(body.recordingDate)
+      : null;
+    const recordingLocation = typeof body.recordingLocation === "string"
+      ? body.recordingLocation.trim()
+      : "";
+
     const size = Number(body.size);
 
     if (rawHashtags.length > 200 || hashtagCharacters > 20000 ||
@@ -102,7 +139,42 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Enter a title, description (maximum 5,000 characters), valid category, language and visibility." }, { status: 400 });
     }
     if (!TYPES.has(contentType) || !Number.isSafeInteger(size) || size < 1 || size > MAX_SIZE) {
-      return NextResponse.json({ error: "Use an MP4, WebM or MOV video no larger than 5 GB." }, { status: 400 });
+      return NextResponse.json({ error: "Use an MP4, WebM or MOV video no larger than 7 GB." }, { status: 400 });
+    }
+
+    if (
+      rawVideoTags.length > 100 ||
+      videoTags.length !== rawVideoTags.filter((tag: unknown) =>
+        typeof tag === "string" && tag.trim()
+      ).length ||
+      videoTags.some(tag => tag.length > 60)
+    ) {
+      return NextResponse.json({ error: "Use up to 100 video tags, each no longer than 60 characters." }, { status: 400 });
+    }
+
+    if (
+      rawCollaborators.length > 20 ||
+      collaborators.length !== rawCollaborators.filter((name: unknown) =>
+        typeof name === "string" && name.trim()
+      ).length ||
+      collaborators.some(name => name.length > 100)
+    ) {
+      return NextResponse.json({ error: "Use up to 20 collaborators, each no longer than 100 characters." }, { status: 400 });
+    }
+
+    if (!["MADE_FOR_CHILDREN", "NOT_MADE_FOR_CHILDREN"].includes(audience)) {
+      return NextResponse.json({ error: "Choose a valid audience setting." }, { status: 400 });
+    }
+
+    if (!["STANDARD", "CC_BY", "CC_BY_SA", "CC_BY_NC", "CC0"].includes(license)) {
+      return NextResponse.json({ error: "Choose a valid copyright license." }, { status: 400 });
+    }
+
+    if (
+      (recordingDate && Number.isNaN(recordingDate.getTime())) ||
+      recordingLocation.length > 160
+    ) {
+      return NextResponse.json({ error: "Check the recording date and location." }, { status: 400 });
     }
 
     let channel = user.channel;
@@ -125,8 +197,21 @@ export async function POST(request: Request) {
         title,
         description,
         hashtags,
+        videoTags,
+        collaborators,
         isShort,
         remixAllowed,
+        audience,
+        ageRestricted,
+        paidPromotion,
+        brandPartnership,
+        aiDisclosure,
+        license,
+        embeddingAllowed,
+        notificationsEnabled,
+        commentsEnabled,
+        recordingDate,
+        recordingLocation: recordingLocation || null,
         category: category || null,
         language: language || null,
         visibility: scheduledAt ? "PRIVATE" : visibility,
@@ -141,23 +226,83 @@ export async function POST(request: Request) {
       select: { id: true, storageKey: true },
     });
 
-    const command = new PutObjectCommand({
+    initializedVideoId = video.id;
+    uploadBucket = connection.bucketName;
+    uploadKey = video.storageKey!;
+
+    const created = await client.send(new CreateMultipartUploadCommand({
       Bucket: connection.bucketName,
       Key: video.storageKey!,
       ContentType: contentType,
+    }));
+
+    if (!created.UploadId) {
+      throw new Error("Storage provider did not return a multipart upload ID.");
+    }
+    multipartUploadId = created.UploadId;
+
+    // Persist the B2 multipart session so refresh-resume and expiry cleanup
+    // can recover it without trusting browser-supplied session identifiers.
+    if (!initializedVideoId) {
+      throw new Error("Upload video record is unavailable.");
+    }
+
+    await prisma.video.update({
+      where: { id: initializedVideoId },
+      data: {
+        multipartUploadId,
+        multipartPartSize: MULTIPART_PART_SIZE,
+        multipartExpiresAt: new Date(Date.now() + 6 * 60 * 60 * 1000),
+      },
     });
 
-    const uploadUrl = await getSignedUrl(client, command, { expiresIn: 3600 });
+
+    const partCount = Math.ceil(size / MULTIPART_PART_SIZE);
+    const parts: { partNumber: number; url: string }[] = [];
+
+    for (let partNumber = 1; partNumber <= partCount; partNumber++) {
+      const command = new UploadPartCommand({
+        Bucket: connection.bucketName,
+        Key: video.storageKey!,
+        UploadId: created.UploadId,
+        PartNumber: partNumber,
+      });
+      parts.push({
+        partNumber,
+        url: await getSignedUrl(client, command, { expiresIn: 21600 }),
+      });
+    }
 
     return NextResponse.json({
       videoId: video.id,
-      uploadUrl,
-      requiredHeaders: { "Content-Type": contentType },
-      expiresIn: 3600,
+      uploadId: created.UploadId,
+      partSize: MULTIPART_PART_SIZE,
+      parts,
+      expiresIn: 21600,
     });
   } catch (error) {
     console.error("Video upload initialization failed:", error instanceof Error ? error.message : "Unknown error");
-    return NextResponse.json({ error: "Could not start the upload." }, { status: 500 });
+
+    if (client && multipartUploadId && uploadBucket && uploadKey) {
+      await client.send(new AbortMultipartUploadCommand({
+        Bucket: uploadBucket,
+        Key: uploadKey,
+        UploadId: multipartUploadId,
+      })).catch((cleanupError) => {
+        console.warn("Multipart initialization cleanup failed:", cleanupError instanceof Error ? cleanupError.message : "Unknown error");
+      });
+    }
+
+    if (initializedVideoId) {
+      await prisma.video.updateMany({
+        where: { id: initializedVideoId, status: "PROCESSING" },
+        data: { status: "FAILED" },
+      }).catch((cleanupError) => {
+        console.warn("Upload record cleanup failed:", cleanupError instanceof Error ? cleanupError.message : "Unknown error");
+      });
+    }
+
+    return NextResponse.json({ error: "Could not start the upload. Please retry." }, { status: 500 });
   } finally {
     client?.destroy();
   }

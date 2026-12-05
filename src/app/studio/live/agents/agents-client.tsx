@@ -42,7 +42,7 @@ export default function AgentsClient() {
   }, [request]);
 
   useEffect(() => {
-    void refresh();
+    void Promise.resolve().then(() => refresh());
     const timer = window.setInterval(() => void refresh(), 15000);
     return () => window.clearInterval(timer);
   }, [refresh]);

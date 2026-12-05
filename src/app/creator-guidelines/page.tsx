@@ -77,6 +77,133 @@ export default function CreatorGuidelinesPage() {
           </p>
         </section>
 
+
+        <section className="mt-8 rounded-2xl border border-cyan-400/30 bg-cyan-400/5 p-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">
+                Creator upload standards
+              </p>
+              <h2 className="mt-2 text-xl font-bold text-cyan-100">
+                Video Upload Requirements &amp; Format Guide
+              </h2>
+            </div>
+            <span className="rounded-full border border-cyan-300/30 bg-cyan-300/10 px-3 py-1 text-xs font-semibold text-cyan-200">
+              Upload guide
+            </span>
+          </div>
+
+          <p className="mt-3 text-sm leading-6 text-slate-300">
+            Review these requirements before uploading. Preparing your video in
+            a supported format and within the platform limits helps provide a
+            smoother upload and publishing experience.
+          </p>
+
+          <div className="mt-5 grid gap-3 sm:grid-cols-3">
+            <div className="rounded-xl border border-white/10 bg-black/20 p-4">
+              <p className="text-xs font-medium text-slate-400">Maximum file size</p>
+              <p className="mt-1 text-2xl font-bold text-white">7 GB</p>
+              <p className="mt-1 text-xs text-slate-400">Per video upload</p>
+            </div>
+            <div className="rounded-xl border border-white/10 bg-black/20 p-4">
+              <p className="text-xs font-medium text-slate-400">Maximum duration</p>
+              <p className="mt-1 text-2xl font-bold text-white">3 hours</p>
+              <p className="mt-1 text-xs text-slate-400">Per video</p>
+            </div>
+            <div className="rounded-xl border border-white/10 bg-black/20 p-4">
+              <p className="text-xs font-medium text-slate-400">Recommended format</p>
+              <p className="mt-1 text-2xl font-bold text-white">MP4</p>
+              <p className="mt-1 text-xs text-slate-400">H.264 or H.265 video</p>
+            </div>
+          </div>
+
+          <h3 className="mt-6 font-semibold text-cyan-100">
+            Approximate video-duration estimates for an 8 GB file
+          </h3>
+          <p className="mt-2 text-xs leading-5 text-slate-400">
+            The following figures are illustrative estimates. Actual duration
+            depends on bitrate, codec, frame rate, audio settings and content.
+          </p>
+
+          <div className="mt-3 overflow-x-auto rounded-xl border border-white/10">
+            <table className="w-full min-w-[440px] text-left text-sm">
+              <thead className="bg-white/[0.06] text-slate-200">
+                <tr>
+                  <th className="px-4 py-3 font-semibold">Video quality</th>
+                  <th className="px-4 py-3 font-semibold">Approximate duration</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-white/10 text-slate-300">
+                <tr><td className="px-4 py-3">720p compressed</td><td className="px-4 py-3">6–12 hours</td></tr>
+                <tr><td className="px-4 py-3">1080p compressed</td><td className="px-4 py-3">3–6 hours</td></tr>
+                <tr><td className="px-4 py-3">1080p high bitrate</td><td className="px-4 py-3">1 hour 36 minutes–3 hours</td></tr>
+                <tr><td className="px-4 py-3">4K compressed</td><td className="px-4 py-3">48 minutes–2 hours</td></tr>
+                <tr><td className="px-4 py-3">4K high bitrate</td><td className="px-4 py-3">24–48 minutes</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div className="mt-5 rounded-xl border border-amber-300/25 bg-amber-300/5 p-4">
+            <h3 className="font-semibold text-amber-100">Important upload-limit clarification</h3>
+            <p className="mt-2 text-sm leading-6 text-slate-300">
+              VIEWERS TUBE currently accepts videos up to 7 GB in size and
+              3 hours in duration. The 8 GB figures above are reference
+              estimates only; they do not increase or replace the platform&apos;s
+              upload limit. Compress or re-encode your video before uploading
+              when necessary to balance visual quality and file size.
+            </p>
+          </div>
+        </section>
+
+        <section className="mt-6 rounded-2xl border border-violet-400/30 bg-violet-400/5 p-6">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-violet-300">
+            Planning your upload
+          </p>
+          <h2 className="mt-2 text-xl font-bold text-violet-100">
+            Estimated Upload &amp; Publication Times
+          </h2>
+          <p className="mt-3 text-sm leading-6 text-slate-300">
+            The estimates below illustrate how long a 7 GiB video may take to
+            upload and become available after processing. They assume a stable
+            connection that consistently achieves the stated upload speed and
+            successful video transcoding.
+          </p>
+
+          <div className="mt-5 overflow-x-auto rounded-xl border border-white/10">
+            <table className="w-full min-w-[540px] text-left text-sm">
+              <thead className="bg-white/[0.06] text-slate-200">
+                <tr>
+                  <th className="px-4 py-3 font-semibold">Upload speed</th>
+                  <th className="px-4 py-3 font-semibold">Estimated upload time</th>
+                  <th className="px-4 py-3 font-semibold">Estimated time until publication</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-white/10 text-slate-300">
+                <tr><td className="px-4 py-3 font-medium text-white">5 Mbps</td><td className="px-4 py-3">3 hours 20 minutes</td><td className="px-4 py-3">4–6 hours</td></tr>
+                <tr><td className="px-4 py-3 font-medium text-white">10 Mbps</td><td className="px-4 py-3">1 hour 40 minutes</td><td className="px-4 py-3">2.5–4 hours</td></tr>
+                <tr><td className="px-4 py-3 font-medium text-white">20 Mbps</td><td className="px-4 py-3">50 minutes</td><td className="px-4 py-3">1.5–3 hours</td></tr>
+                <tr><td className="px-4 py-3 font-medium text-white">50 Mbps</td><td className="px-4 py-3">20 minutes</td><td className="px-4 py-3">45–90 minutes</td></tr>
+                <tr><td className="px-4 py-3 font-medium text-white">100 Mbps</td><td className="px-4 py-3">10 minutes</td><td className="px-4 py-3">30–60 minutes</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div className="mt-5 rounded-xl border border-white/10 bg-black/20 p-4">
+            <h3 className="font-semibold text-violet-100">How to interpret these estimates</h3>
+            <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-6 text-slate-300">
+              <li>Upload estimates assume the connection sustains the listed upload speed throughout the transfer.</li>
+              <li>Actual upload time can increase because of network congestion, Wi-Fi interference, connection interruptions or retries.</li>
+              <li>Publication time also includes server-side processing and transcoding.</li>
+              <li>Processing duration varies with video codec, resolution, server capacity and the current transcoding workload.</li>
+            </ul>
+          </div>
+          <p className="mt-4 text-xs leading-5 text-slate-400">
+            These figures are planning estimates, not guaranteed completion
+            times. Your video becomes available according to successful upload,
+            validation and processing.
+          </p>
+        </section>
+
         <section className="mt-6 rounded-2xl border border-white/10 bg-white/[0.04] p-6">
           <h2 className="text-xl font-bold">Strikes and suspensions</h2>
           <p className="mt-3 text-sm leading-6 text-slate-300">

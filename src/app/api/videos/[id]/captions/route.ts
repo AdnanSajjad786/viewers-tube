@@ -11,8 +11,17 @@ export async function GET(
       where: {
         id,
         status: "READY",
-      removedAt: null,
+        removedAt: null,
         visibility: { in: ["PUBLIC", "UNLISTED"] },
+        OR: [
+          { scheduledAt: null },
+          { scheduledAt: { lte: new Date() } },
+        ],
+        channel: {
+          owner: {
+            creatorTerminatedAt: null,
+          },
+        },
       },
       select: {
         subtitles: {

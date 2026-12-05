@@ -7,6 +7,100 @@ import { headers } from "next/headers";
 import { auth } from "@/lib/auth";
 import { NativeVideoPlayer } from "./native-video-player";
 import { NativeLivePlayer } from "./native-live-player";
+import type { Metadata } from "next";
+
+const SITE_ORIGIN = "https://web.adnansajjadnew786.workers.dev";
+
+function nativeWatchUrl(id: string) {
+  return `${SITE_ORIGIN}/watch?provider=viewers_tube&id=${encodeURIComponent(id)}`;
+}
+
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<SearchParams>;
+}): Promise<Metadata> {
+  const params = await searchParams;
+  const provider = (params.provider || "").toLowerCase().trim();
+
+  if (provider !== "viewers_tube" || !params.id) {
+    return {
+      title: "Watch videos | Viewers Tube",
+      robots: { index: false, follow: true },
+    };
+  }
+
+  const video = await prisma.video.findUnique({
+    where: { id: params.id },
+    select: {
+      title: true,
+      description: true,
+      thumbnailUrl: true,
+      status: true,
+      visibility: true,
+      scheduledAt: true,
+      removedAt: true,
+      channel: {
+        select: {
+          name: true,
+          owner: { select: { creatorTerminatedAt: true } },
+        },
+      },
+    },
+  });
+
+  const publicReady = !!video &&
+    video.status === "READY" &&
+    video.visibility === "PUBLIC" &&
+    video.removedAt === null &&
+    (!video.scheduledAt || video.scheduledAt <= new Date()) &&
+    video.channel.owner.creatorTerminatedAt === null;
+
+  if (!video || video.removedAt !== null) {
+    return {
+      title: "Video unavailable | Viewers Tube",
+      robots: { index: false, follow: false },
+    };
+  }
+
+  const canonical = nativeWatchUrl(params.id);
+  const description = (video.description || `Watch ${video.title} on Viewers Tube.`).slice(0, 300);
+  const image = video.thumbnailUrl
+    ? video.thumbnailUrl.startsWith("/")
+      ? `${SITE_ORIGIN}${video.thumbnailUrl}`
+      : video.thumbnailUrl
+    : undefined;
+
+  return {
+    title: `${video.title} | Viewers Tube`,
+    description,
+    alternates: { canonical },
+    robots: {
+      index: publicReady,
+      follow: publicReady,
+      googleBot: {
+        index: publicReady,
+        follow: publicReady,
+        "max-video-preview": -1,
+        "max-image-preview": "large",
+      },
+    },
+    openGraph: {
+      type: "website",
+      url: canonical,
+      title: video.title,
+      description,
+      siteName: "Viewers Tube",
+      ...(image ? { images: [{ url: image }] } : {}),
+    },
+    twitter: {
+      card: image ? "summary_large_image" : "summary",
+      title: video.title,
+      description,
+      ...(image ? { images: [image] } : {}),
+    },
+  };
+}
 
 
 type SearchParams = {
@@ -87,6 +181,10 @@ export default async function WatchPage({
           id: true,
           title: true,
           description: true,
+          thumbnailUrl: true,
+          category: true,
+          language: true,
+          createdAt: true,
           ageRestricted: true,
           embeddingAllowed: true,
           paidPromotion: true,
@@ -245,9 +343,34 @@ export default async function WatchPage({
               {nativeVideo.aiDisclosure && <span>AI-generated or altered content</span>}
             </div>
           )}
+          {nativeReady && nativeVideo && nativeVideo.visibility === "PUBLIC" && (
+            <script
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{
+                __html: JSON.stringify({
+                  "@context": "https://schema.org",
+                  "@type": "VideoObject",
+                  name: nativeVideo.title,
+                  description: nativeVideo.description || `Watch ${nativeVideo.title} on Viewers Tube.`,
+                  ...(nativeVideo.thumbnailUrl
+                    ? { thumbnailUrl: [nativeVideo.thumbnailUrl.startsWith("/")
+                        ? `${SITE_ORIGIN}${nativeVideo.thumbnailUrl}`
+                        : nativeVideo.thumbnailUrl] }
+                    : {}),
+                  uploadDate: nativeVideo.createdAt.toISOString(),
+                  ...(nativeVideo.language ? { inLanguage: nativeVideo.language } : {}),
+                  ...(nativeVideo.category ? { genre: nativeVideo.category } : {}),
+                  url: nativeWatchUrl(nativeVideo.id),
+                  embedUrl: nativeWatchUrl(nativeVideo.id),
+                }).replace(/</g, "\\u003c"),
+              }}
+            />
+          )}
           <WatchPageActions
             title={title}
-            shareUrl={`/watch?provider=${encodeURIComponent(provider)}&id=${encodeURIComponent(params.id || "")}`}
+            shareUrl={nativeReady && nativeVideo
+              ? nativeWatchUrl(nativeVideo.id)
+              : `${SITE_ORIGIN}/watch?provider=${encodeURIComponent(provider)}&id=${encodeURIComponent(params.id || "")}`}
           />
           {nativeReady && nativeVideo && !ageGateBlocked && !ageGateUnverified && !embedBlocked && (
             <WatchInteractions

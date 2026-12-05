@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { authClient } from "@/lib/auth-client";
 import NativeVideoCarousel from "@/app/components/native-video-carousel";
 import PublicPodcastsSection from "@/app/components/public-podcasts-section";
@@ -391,7 +392,7 @@ export default function Home() {
     <main className="site-shell vt-cinematic-home">
       <header className="topbar">
         <a className="brand" href="#"><span className="brand-symbol">V</span><span>VIEWERS<span className="brand-accent">TUBE</span><small>WATCH · CREATE · SHARE</small></span></a>
-        <nav className="main-nav"><a className="active" href="#discover">Discover</a><a href="#trending">Trending</a><a href="#creators">Creators</a><a href="/creator-guidelines">Creator Guidelines</a><a href="/studio">Studio</a>{session && (currentAccountRole === "ADMIN" || currentAccountRole === "CREATOR") && <a href="/repair-centre">Repair Centre</a>}</nav>
+        <nav className="main-nav"><a className="active" href="#discover">Discover</a><a href="#trending">Trending</a><a href="#creators">Creators</a><a href="/creator-guidelines">Creator Guidelines</a><Link href="/studio">Studio</Link>{session && (currentAccountRole === "ADMIN" || currentAccountRole === "CREATOR") && <a href="/repair-centre">Repair Centre</a>}</nav>
         <div className="top-actions">
           {sessionPending ? (
             <span className="signin" aria-live="polite">Checking...</span>

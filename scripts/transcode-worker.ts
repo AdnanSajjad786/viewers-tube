@@ -23,7 +23,9 @@ type ProbeResult = {
     codec_type?: string;
     width?: number;
     height?: number;
+    duration?: string;
   }>;
+  format?: { duration?: string };
 };
 
 function runFfmpeg(args: string): Promise<void>;
@@ -47,10 +49,11 @@ function runFfmpeg(args: string[] | string): Promise<void> {
   });
 }
 
-async function probeVideo(file: string): Promise<{ width: number; height: number }> {
+async function probeVideo(file: string): Promise<{ width: number; height: number; durationMs: number }> {
   const { stdout } = await execFileAsync("ffprobe", [
     "-v", "error",
     "-show_streams",
+    "-show_format",
     "-of", "json",
     file,
   ]);
@@ -64,7 +67,18 @@ async function probeVideo(file: string): Promise<{ width: number; height: number
     throw new Error("The uploaded file has no readable video stream.");
   }
 
-  return { width: stream.width, height: stream.height };
+  const duration = Number(result.format?.duration ?? stream.duration);
+  if (!Number.isFinite(duration) || duration <= 0) {
+    throw new Error("The uploaded video duration could not be verified.");
+  }
+  if (duration > 3 * 60 * 60) {
+    throw new Error("Video exceeds the maximum allowed duration of 3 hours.");
+  }
+  const durationMs = Math.ceil(duration * 1000);
+  if (!Number.isSafeInteger(durationMs) || durationMs <= 0) {
+    throw new Error("The uploaded video duration is outside the supported range.");
+  }
+  return { width: stream.width, height: stream.height, durationMs };
 }
 
 async function processJob(jobId: string) {
@@ -244,7 +258,7 @@ async function processJob(jobId: string) {
       });
       await tx.video.update({
         where: { id: video.id },
-        data: { status: "READY" },
+        data: { status: "READY", durationMs: dimensions.durationMs },
       });
     });
 

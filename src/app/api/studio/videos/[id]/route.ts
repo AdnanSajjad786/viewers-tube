@@ -12,6 +12,72 @@ import { createB2Client } from "@/lib/b2-client";
 
 type Context = { params: Promise<{ id: string }> };
 
+function normalizedThumbnailPrefix(value: string) {
+  const prefix = value.replace(/^\/+|\/+$/g, "");
+  if (
+    prefix.includes("\\") ||
+    prefix.split("/").some((part) => !part || part === "." || part === "..")
+  ) return null;
+  return prefix;
+}
+
+function isExactCustomThumbnailUrl(
+  value: string,
+  videoId: string,
+  rawPrefix: string,
+) {
+  try {
+    if (!value.startsWith("/") || value.startsWith("//")) return false;
+
+    const parsed = new URL(value, "https://viewers-tube.invalid");
+    const prefix = normalizedThumbnailPrefix(rawPrefix);
+    if (prefix === null) return false;
+
+    const expectedPath =
+      `/api/studio/videos/${encodeURIComponent(videoId)}/thumbnail`;
+    const keys = parsed.searchParams.getAll("key");
+    const params = [...parsed.searchParams.keys()];
+
+    if (
+      parsed.origin !== "https://viewers-tube.invalid" ||
+      parsed.pathname !== expectedPath ||
+      parsed.hash ||
+      keys.length !== 1 ||
+      params.length !== 1
+    ) return false;
+
+    const parts = keys[0].split("/");
+    const expected = [
+      ...(prefix ? prefix.split("/") : []),
+      "video-thumbnails",
+      videoId,
+    ];
+
+    return (
+      parts.length === expected.length + 1 &&
+      expected.every((part, index) => parts[index] === part) &&
+      /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\.(png|jpg|webp)$/i
+        .test(parts[parts.length - 1])
+    );
+  } catch {
+    return false;
+  }
+}
+
+function isExactGeneratedThumbnailUrl(value: string, videoId: string) {
+  try {
+    if (!value.startsWith("/") || value.startsWith("//")) return false;
+    const parsed = new URL(value, "https://viewers-tube.invalid");
+    return (
+      parsed.origin === "https://viewers-tube.invalid" &&
+      parsed.pathname === `/api/videos/${encodeURIComponent(videoId)}/thumbnail` &&
+      !parsed.hash
+    );
+  } catch {
+    return false;
+  }
+}
+
 async function authorizedVideo(id: string) {
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session?.user?.id) {
@@ -34,7 +100,13 @@ async function authorizedVideo(id: string) {
   const video = await prisma.video.findUnique({
     where: { id },
     include: {
-      channel: { include: { owner: { select: { id: true } } } },
+      channel: { include: { owner: { select: {
+        id: true,
+        role: true,
+        creatorApplicationStatus: true,
+        creatorSuspendedUntil: true,
+        creatorTerminatedAt: true,
+      } } } },
       storageConnection: true,
       transcodeJob: true,
     },
@@ -100,9 +172,21 @@ export async function PATCH(request: Request, context: Context) {
         return false;
       }
     })();
+    const generatedThumbnail =
+      isExactGeneratedThumbnailUrl(thumbnailUrl, id);
+
+    const customThumbnail =
+      !!access.video.storageConnection &&
+      access.video.storageConnection.status === "VERIFIED" &&
+      isExactCustomThumbnailUrl(
+        thumbnailUrl,
+        id,
+        access.video.storageConnection.prefix || "",
+      );
+
     const safeThumbnail = !thumbnailUrl || (
       thumbnailUrl.length <= 2048 &&
-      (thumbnailIsHttps || /^\/api\/videos\/[A-Za-z0-9_-]+\/thumbnail(?:\?.*)?$/.test(thumbnailUrl))
+      (thumbnailIsHttps || generatedThumbnail || customThumbnail)
     );
     if (videoTagsInput.length > 10000 || videoTags.length > 100 ||
         videoTags.some((tag: string) => tag.length > 60 || !/^[\p{L}\p{N}_-]+$/u.test(tag)) ||
@@ -146,6 +230,26 @@ export async function PATCH(request: Request, context: Context) {
           recordingDate.toISOString().slice(0, 10) !== recordingDateInput)) ||
         recordingLocation.length > 160) {
       return NextResponse.json({ error: "Check the title, description, hashtags (maximum 20,000 characters), category, language and visibility fields." }, { status: 400 });
+    }
+
+    // Publishing requires a completed, active video and an eligible Creator.
+    if (finalVisibility !== "PRIVATE") {
+      if (access.video.status !== "READY" || access.video.removedAt !== null) {
+        return NextResponse.json({
+          error: "Only a fully processed, active video can be published. Wait for processing to finish.",
+        }, { status: 409 });
+      }
+
+      const owner = access.video.channel.owner;
+      if (owner.role === "CREATOR" && (
+        owner.creatorApplicationStatus !== "APPROVED" ||
+        owner.creatorTerminatedAt !== null ||
+        (owner.creatorSuspendedUntil !== null && owner.creatorSuspendedUntil > new Date())
+      )) {
+        return NextResponse.json({
+          error: "This Creator account is not currently eligible to publish videos.",
+        }, { status: 403 });
+      }
     }
 
     const nextScheduledAt = hasScheduleField ? scheduledAt : access.video.scheduledAt;
@@ -253,28 +357,56 @@ export async function DELETE(_request: Request, context: Context) {
       }, { status: 409 });
     }
 
-    // Remove only this video's source object and its dedicated HLS folder.
-    if (video.storageKey && video.storageConnection) {
+    const customThumbnailRoute = `/api/studio/videos/${encodeURIComponent(id)}/thumbnail`;
+    const thumbnailClaimsCustomStorage =
+      typeof video.thumbnailUrl === "string" &&
+      video.thumbnailUrl.startsWith(customThumbnailRoute);
+
+    const thumbnailKey = video.thumbnailUrl && video.storageConnection &&
+      isExactCustomThumbnailUrl(
+        video.thumbnailUrl,
+        id,
+        video.storageConnection.prefix || "",
+      )
+      ? new URL(video.thumbnailUrl, "https://viewers-tube.invalid").searchParams.get("key")
+      : null;
+
+    if (thumbnailClaimsCustomStorage && (!video.storageConnection || !thumbnailKey)) {
+      return NextResponse.json({
+        error: "The custom thumbnail storage key could not be verified. The video was not deleted.",
+      }, { status: 409 });
+    }
+
+    // Delete only this video's source, HLS objects, and validated custom thumbnail.
+    if ((video.storageKey || thumbnailKey) && video.storageConnection) {
       const client = createB2Client(video.storageConnection);
       const bucket = video.storageConnection.bucketName;
-      const keys = new Set<string>([video.storageKey]);
-      const prefix = `${video.storageKey}.hls/`;
-      let continuationToken: string | undefined;
+      const keys = new Set<string>();
 
-      do {
-        const page = await client.send(new ListObjectsV2Command({
-          Bucket: bucket,
-          Prefix: prefix,
-          ContinuationToken: continuationToken,
-        }));
+      if (video.storageKey) keys.add(video.storageKey);
+      if (thumbnailKey) keys.add(thumbnailKey);
 
-        for (const object of page.Contents || []) {
-          if (object.Key) keys.add(object.Key);
-        }
-        continuationToken = page.IsTruncated ? page.NextContinuationToken : undefined;
-      } while (continuationToken);
+      if (video.storageKey) {
+        const prefix = `${video.storageKey}.hls/`;
+        let continuationToken: string | undefined;
+
+        do {
+          const page = await client.send(new ListObjectsV2Command({
+            Bucket: bucket,
+            Prefix: prefix,
+            ContinuationToken: continuationToken,
+          }));
+
+          for (const object of page.Contents || []) {
+            if (object.Key) keys.add(object.Key);
+          }
+
+          continuationToken = page.IsTruncated ? page.NextContinuationToken : undefined;
+        } while (continuationToken);
+      }
 
       const allKeys = [...keys];
+
       for (let offset = 0; offset < allKeys.length; offset += 1000) {
         const batch = allKeys.slice(offset, offset + 1000);
         const result = await client.send(new DeleteObjectsCommand({
@@ -286,8 +418,9 @@ export async function DELETE(_request: Request, context: Context) {
           console.error("B2 video deletion errors:", result.Errors.map((item) => ({
             key: item.Key, code: item.Code,
           })));
+
           return NextResponse.json({
-            error: "Backblaze could not delete every video file. The database record was kept; retry after checking the storage connection.",
+            error: "Backblaze could not delete every video or thumbnail file. The database record was kept; retry after checking the storage connection.",
           }, { status: 502 });
         }
       }

@@ -42,6 +42,76 @@ type ChapterDraft = {
   timestamp: string;
 };
 
+type UploadFingerprint = {
+  name: string;
+  size: number;
+  lastModified: number;
+  type: string;
+};
+
+type SavedUploadSession = {
+  videoId: string;
+  uploadId: string;
+  fingerprint: UploadFingerprint;
+  savedAt: number;
+};
+
+type UploadPart = {
+  partNumber: number;
+  url: string;
+};
+
+type CompletedUploadPart = {
+  partNumber: number;
+  etag: string;
+};
+
+type UploadSessionInfo = {
+  partSize: number;
+  totalParts?: number;
+};
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function isUploadPart(value: unknown): value is UploadPart {
+  return (
+    isRecord(value) &&
+    typeof value.partNumber === "number" &&
+    Number.isSafeInteger(value.partNumber) &&
+    typeof value.url === "string"
+  );
+}
+
+function isCompletedUploadPart(value: unknown): value is CompletedUploadPart {
+  return (
+    isRecord(value) &&
+    typeof value.partNumber === "number" &&
+    Number.isSafeInteger(value.partNumber) &&
+    typeof value.etag === "string"
+  );
+}
+
+function isSavedUploadSession(value: unknown): value is SavedUploadSession {
+  if (!isRecord(value) || !isRecord(value.fingerprint)) return false;
+  const fingerprint = value.fingerprint;
+
+  return (
+    typeof value.videoId === "string" &&
+    value.videoId.length > 0 &&
+    typeof value.uploadId === "string" &&
+    value.uploadId.length > 0 &&
+    typeof fingerprint.name === "string" &&
+    typeof fingerprint.size === "number" &&
+    Number.isFinite(fingerprint.size) &&
+    typeof fingerprint.lastModified === "number" &&
+    Number.isFinite(fingerprint.lastModified) &&
+    typeof fingerprint.type === "string" &&
+    typeof value.savedAt === "number"
+  );
+}
+
 function chapterTimestampMs(value: string): number | null {
   const match = value.trim().match(/^(?:(\d{1,2}):)?([0-5]?\d):([0-5]\d)(?:\.(\d{1,3}))?$/);
   if (!match) return null;
@@ -54,6 +124,8 @@ function chapterTimestampMs(value: string): number | null {
 
 const categories = ["Music","Education","Entertainment","Gaming","News","Sports","Technology","Science","Travel","Lifestyle","Comedy","Film & Animation","People & Blogs","How-to & Style","Autos & Vehicles","Nonprofits & Activism"];
 
+const MAX_VIDEO_SIZE = 7 * 1024 * 1024 * 1024;
+
 export function VideoUploadForm() {
   const [uploadType, setUploadType] = useState<"VIDEO" | "SHORT">("VIDEO");
   const [title, setTitle] = useState("");
@@ -63,17 +135,32 @@ export function VideoUploadForm() {
   const [language, setLanguage] = useState("");
   const [visibility, setVisibility] = useState("PUBLIC");
   const [remixAllowed, setRemixAllowed] = useState(false);
+  const [videoTags, setVideoTags] = useState("");
+  const [collaborators, setCollaborators] = useState("");
+  const [audience, setAudience] = useState("NOT_MADE_FOR_CHILDREN");
+  const [ageRestricted, setAgeRestricted] = useState(false);
+  const [paidPromotion, setPaidPromotion] = useState(false);
+  const [brandPartnership, setBrandPartnership] = useState(false);
+  const [aiDisclosure, setAiDisclosure] = useState(false);
+  const [license, setLicense] = useState("STANDARD");
+  const [embeddingAllowed, setEmbeddingAllowed] = useState(true);
+  const [notificationsEnabled, setNotificationsEnabled] = useState(true);
+  const [commentsEnabled, setCommentsEnabled] = useState(true);
+  const [recordingDate, setRecordingDate] = useState("");
+  const [recordingLocation, setRecordingLocation] = useState("");
   const [scheduledAt, setScheduledAt] = useState("");
   const [file, setFile] = useState<File | null>(null);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState(0);
   const uploadXhr = useRef<XMLHttpRequest | null>(null);
+  const uploadXhrs = useRef<XMLHttpRequest[]>([]);
   const cancelRequested = useRef(false);
   const [uploading, setUploading] = useState(false);
   const [subtitles, setSubtitles] = useState<SubtitleDraft[]>([]);
   const [chapters, setChapters] = useState<ChapterDraft[]>([]);
   const [scheduleMin, setScheduleMin] = useState("");
+  const [wizardStep, setWizardStep] = useState(1);
 
   useEffect(() => {
     const minimum = new Date(Date.now() + 60000);
@@ -84,25 +171,21 @@ export function VideoUploadForm() {
 
   async function upload(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!file) return setMessage("Choose a video first.");
+    if (!file) return setMessage("Choose the original video file. To resume, reselect the same file.");
+    if (file.size > MAX_VIDEO_SIZE) return setMessage("The maximum upload size is 7 GiB per video.");
+    if (!title.trim()) return setMessage("Please enter a video title.");
     if (!description.trim()) return setMessage("Please enter a video description.");
 
-    if (subtitles.length > 10) {
-      return setMessage("You can add up to 10 subtitle language tracks.");
-    }
+    if (subtitles.length > 10) return setMessage("You can add up to 10 subtitle language tracks.");
     if (subtitles.some(track =>
       !/^[a-zA-Z0-9-]{2,20}$/.test(track.languageCode.trim()) ||
       !track.languageName.trim() || !track.label.trim() ||
       !track.content.trim() || !/(-->|WEBVTT)/i.test(track.content)
-    )) {
-      return setMessage("Please check the language details and content of each subtitle track.");
-    }
+    )) return setMessage("Please check the language details and content of each subtitle track.");
     if (subtitles.filter(track => track.isDefault).length > 1) {
       return setMessage("Choose no more than one default subtitle language.");
     }
-    if (chapters.length > 100) {
-      return setMessage("You can add up to 100 chapters.");
-    }
+    if (chapters.length > 100) return setMessage("You can add up to 100 chapters.");
 
     const normalizedChapters = chapters.map(chapter => ({
       title: chapter.title.trim(),
@@ -110,114 +193,334 @@ export function VideoUploadForm() {
     }));
     if (normalizedChapters.some(chapter =>
       !chapter.title || chapter.title.length > 120 || chapter.startMs === null
-    )) {
-      return setMessage("Check every chapter title and timestamp. Use MM:SS or HH:MM:SS.");
-    }
+    )) return setMessage("Check every chapter title and timestamp. Use MM:SS or HH:MM:SS.");
+
     for (let i = 1; i < normalizedChapters.length; i++) {
       if (normalizedChapters[i].startMs! <= normalizedChapters[i - 1].startMs!) {
         return setMessage("Chapter timestamps must be in strictly increasing order.");
       }
     }
+
+    const RESUME_KEY = "viewers-tube-video-upload-resume-v1";
+    const fingerprint = {
+      name: file.name,
+      size: file.size,
+      lastModified: file.lastModified,
+      type: file.type,
+    };
+
     setBusy(true);
     setProgress(0);
     setUploading(false);
     cancelRequested.current = false;
+    uploadXhrs.current = [];
+    uploadXhr.current = null;
+
     let initializedVideoId: string | null = null;
+    let multipartUploadId: string | null = null;
+    let keepSession = false;
+
     setMessage("Preparing secure upload...");
 
     try {
-      const initResponse = await fetchWithTimeout("/api/videos/upload/init", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          title, description, hashtags: hashtags.split(/[\s,]+/).map(tag => tag.replace(/^#+/, "").trim().toLowerCase()).filter(Boolean), category, language, visibility,
-          scheduledAt: scheduledAt ? new Date(scheduledAt).toISOString() : null,
-          remixAllowed,
-          isShort: uploadType === "SHORT",
-          contentType: file.type, size: file.size,
-        }),
-      }, 90000);
-      const init = await initResponse.json();
-      if (!initResponse.ok) throw new Error(init.error || "Could not start upload.");
-      initializedVideoId = init.videoId;
-
-      setMessage("Uploading directly to your Backblaze bucket...");
-      await new Promise<void>((resolve, reject) => {
-        const xhr = new XMLHttpRequest();
-        uploadXhr.current = xhr;
-        setUploading(true);
-        let inactivityTimer: number | undefined;
-        let inactivityTimedOut = false;
-
-        const clearInactivityTimer = () => {
-          if (inactivityTimer !== undefined) {
-            window.clearTimeout(inactivityTimer);
-            inactivityTimer = undefined;
+      let saved: SavedUploadSession | null = null;
+      try {
+        const raw = window.localStorage.getItem(RESUME_KEY);
+        if (raw) {
+          const parsed: unknown = JSON.parse(raw);
+          if (isSavedUploadSession(parsed)) {
+            saved = parsed;
+          } else {
+            window.localStorage.removeItem(RESUME_KEY);
           }
+        }
+      } catch {
+        window.localStorage.removeItem(RESUME_KEY);
+      }
+
+      const canResume = saved !== null &&
+        saved.fingerprint.name === fingerprint.name &&
+        saved.fingerprint.size === fingerprint.size &&
+        saved.fingerprint.lastModified === fingerprint.lastModified &&
+        saved.fingerprint.type === fingerprint.type;
+
+      let uploadInfo: UploadSessionInfo;
+      let partsToUpload: UploadPart[] = [];
+      let uploadedParts: CompletedUploadPart[] = [];
+
+      if (canResume && saved !== null) {
+        initializedVideoId = saved.videoId;
+        multipartUploadId = saved.uploadId;
+        keepSession = true;
+        setMessage("Checking previously uploaded parts with Backblaze...");
+
+        const resumeResponse = await fetchWithTimeout("/api/videos/upload/resume", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ videoId: saved.videoId }),
+        }, 90000);
+
+        const resumedData: unknown = await resumeResponse.json();
+        if (!resumeResponse.ok) {
+          const errorMessage =
+            isRecord(resumedData) && typeof resumedData.error === "string"
+              ? resumedData.error
+              : "Could not resume the previous upload.";
+          throw new Error(errorMessage);
+        }
+
+        if (
+          !isRecord(resumedData) ||
+          typeof resumedData.partSize !== "number" ||
+          !Number.isSafeInteger(resumedData.partSize) ||
+          resumedData.partSize <= 0 ||
+          typeof resumedData.totalParts !== "number" ||
+          !Number.isSafeInteger(resumedData.totalParts) ||
+          resumedData.totalParts <= 0 ||
+          !Array.isArray(resumedData.missingParts) ||
+          !resumedData.missingParts.every(isUploadPart) ||
+          !Array.isArray(resumedData.completedParts) ||
+          !resumedData.completedParts.every(isCompletedUploadPart)
+        ) {
+          throw new Error("The storage server returned invalid resume details.");
+        }
+
+        uploadInfo = {
+          partSize: resumedData.partSize,
+          totalParts: resumedData.totalParts,
+        };
+        partsToUpload = resumedData.missingParts;
+        uploadedParts = resumedData.completedParts;
+        setMessage(`Resuming upload: ${uploadedParts.length} parts already stored; ${partsToUpload.length} remaining.`);
+      } else {
+        if (saved) {
+          throw new Error("A different upload is waiting to resume. Reselect the original file to continue it; do not start another upload yet.");
+        }
+
+        const initResponse = await fetchWithTimeout("/api/videos/upload/init", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            title, description,
+            hashtags: hashtags.split(/[\s,]+/).map(tag => tag.replace(/^#+/, "").trim().toLowerCase()).filter(Boolean),
+            category, language, visibility,
+            scheduledAt: scheduledAt ? new Date(scheduledAt).toISOString() : null,
+            remixAllowed,
+            videoTags: videoTags.split(/[\n,]+/).map(tag => tag.trim()).filter(Boolean),
+            collaborators: collaborators.split(/[\n,]+/).map(name => name.trim()).filter(Boolean),
+            audience, ageRestricted, paidPromotion, brandPartnership, aiDisclosure,
+            license, embeddingAllowed, notificationsEnabled, commentsEnabled,
+            recordingDate: recordingDate ? new Date(recordingDate).toISOString() : null,
+            recordingLocation,
+            isShort: uploadType === "SHORT",
+            contentType: file.type,
+            size: file.size,
+          }),
+        }, 90000);
+
+        const initData: unknown = await initResponse.json();
+        if (!initResponse.ok) {
+          const errorMessage =
+            isRecord(initData) && typeof initData.error === "string"
+              ? initData.error
+              : "Could not start upload.";
+          throw new Error(errorMessage);
+        }
+
+        if (
+          !isRecord(initData) ||
+          typeof initData.videoId !== "string" ||
+          typeof initData.uploadId !== "string" ||
+          typeof initData.partSize !== "number" ||
+          !Number.isSafeInteger(initData.partSize) ||
+          initData.partSize <= 0 ||
+          !Array.isArray(initData.parts) ||
+          initData.parts.length === 0 ||
+          !initData.parts.every(isUploadPart)
+        ) {
+          throw new Error("The storage server returned invalid multipart upload details.");
+        }
+
+        const init = initData as {
+          videoId: string;
+          uploadId: string;
+          partSize: number;
+          parts: UploadPart[];
         };
 
-        const resetInactivityTimer = () => {
-          clearInactivityTimer();
-          inactivityTimer = window.setTimeout(() => {
-            inactivityTimedOut = true;
-            xhr.abort();
-          }, 180000);
+        initializedVideoId = init.videoId;
+        multipartUploadId = init.uploadId;
+        uploadInfo = { partSize: init.partSize };
+        partsToUpload = init.parts;
+
+        saved = {
+          videoId: init.videoId,
+          uploadId: init.uploadId,
+          fingerprint,
+          savedAt: Date.now(),
         };
+        window.localStorage.setItem(RESUME_KEY, JSON.stringify(saved));
+      }
 
-        xhr.open("PUT", init.uploadUrl);
-        Object.entries(init.requiredHeaders || {}).forEach(([key, value]) => {
-          xhr.setRequestHeader(key, String(value));
-        });
-        // Use a progress-resetting inactivity timeout, not a total upload limit.
-        xhr.timeout = 0;
+      const partSize = uploadInfo.partSize;
+      if (!Number.isSafeInteger(partSize) || partSize <= 0) {
+        throw new Error("The server returned an invalid part size.");
+      }
 
-        xhr.upload.onprogress = (event) => {
-          resetInactivityTimer();
-          if (event.lengthComputable && event.total > 0) {
-            const percent = Math.round((event.loaded / event.total) * 100);
-            setProgress(percent);
-            setMessage(`Uploading to storage... ${percent}%`);
+      const totalParts = uploadInfo.totalParts ?? Math.ceil(file.size / partSize);
+      if (!Number.isSafeInteger(totalParts) || totalParts <= 0) {
+        throw new Error("The server returned an invalid total part count.");
+      }
+      const knownParts = new Set(uploadedParts.map(part => part.partNumber));
+      const completedBytes = { value: uploadedParts.reduce((sum, part) => {
+        const start = (part.partNumber - 1) * partSize;
+        return sum + Math.min(partSize, file.size - start);
+      }, 0) };
+      const activeProgress = new Map<number, number>();
+
+      setUploading(true);
+      const updateProgress = () => {
+        const activeBytes = Array.from(activeProgress.values()).reduce((a, b) => a + b, 0);
+        setProgress(Math.min(99, Math.round(((completedBytes.value + activeBytes) / file.size) * 100)));
+      };
+
+      const uploadOnePart = async (part: { partNumber: number; url: string }) => {
+        const start = (part.partNumber - 1) * partSize;
+        const chunk = file.slice(start, Math.min(start + partSize, file.size));
+        if (!chunk.size || typeof part.url !== "string") {
+          throw new Error(`Invalid upload details for part ${part.partNumber}.`);
+        }
+
+        let lastError: Error | null = null;
+
+        for (let attempt = 0; attempt < 4; attempt++) {
+          if (cancelRequested.current) throw new Error("Upload cancelled.");
+
+          try {
+            const etag = await new Promise<string>((resolve, reject) => {
+              const xhr = new XMLHttpRequest();
+              uploadXhrs.current.push(xhr);
+              uploadXhr.current = xhr;
+              let inactivityTimer: number | undefined;
+              let inactivityTimedOut = false;
+              let settled = false;
+
+              const cleanup = () => {
+                if (inactivityTimer !== undefined) window.clearTimeout(inactivityTimer);
+                uploadXhrs.current = uploadXhrs.current.filter(item => item !== xhr);
+                if (uploadXhr.current === xhr) {
+                  uploadXhr.current = uploadXhrs.current[uploadXhrs.current.length - 1] || null;
+                }
+                activeProgress.delete(part.partNumber);
+                updateProgress();
+              };
+
+              const finish = (callback: () => void) => {
+                if (settled) return;
+                settled = true;
+                cleanup();
+                callback();
+              };
+
+              const resetTimer = () => {
+                if (inactivityTimer !== undefined) window.clearTimeout(inactivityTimer);
+                inactivityTimer = window.setTimeout(() => {
+                  inactivityTimedOut = true;
+                  xhr.abort();
+                }, 180000);
+              };
+
+              xhr.open("PUT", part.url);
+              xhr.timeout = 0;
+              xhr.upload.onprogress = event => {
+                resetTimer();
+                if (event.lengthComputable) {
+                  activeProgress.set(part.partNumber, event.loaded);
+                  updateProgress();
+                  setMessage(`Uploading ${knownParts.size} of ${totalParts} parts completed; ${part.partNumber} is in progress.`);
+                }
+              };
+              xhr.onload = () => {
+                if (xhr.status < 200 || xhr.status >= 300) {
+                  finish(() => reject(new Error(`Part ${part.partNumber} failed (HTTP ${xhr.status}).`)));
+                  return;
+                }
+                const responseEtag = xhr.getResponseHeader("ETag");
+                if (!responseEtag) {
+                  finish(() => reject(new Error("Backblaze did not expose the ETag header. Check bucket CORS settings.")));
+                  return;
+                }
+                finish(() => resolve(responseEtag));
+              };
+              xhr.onerror = () => finish(() => reject(new Error(`Network error uploading part ${part.partNumber}.`)));
+              xhr.ontimeout = () => finish(() => reject(new Error(`Upload timed out for part ${part.partNumber}.`)));
+              xhr.onabort = () => finish(() => reject(new Error(
+                cancelRequested.current ? "Upload cancelled." :
+                inactivityTimedOut ? `Part ${part.partNumber} stalled for too long.` :
+                `Part ${part.partNumber} was interrupted.`
+              )));
+              resetTimer();
+              xhr.send(chunk);
+            });
+
+            uploadedParts = uploadedParts.filter(item => item.partNumber !== part.partNumber);
+            uploadedParts.push({ partNumber: part.partNumber, etag });
+            knownParts.add(part.partNumber);
+            completedBytes.value += chunk.size;
+            activeProgress.delete(part.partNumber);
+            updateProgress();
+            setMessage(`Uploaded ${knownParts.size} of ${totalParts} parts.`);
+            return;
+          } catch (error) {
+            lastError = error instanceof Error ? error : new Error("Part upload failed.");
+            if (cancelRequested.current) throw lastError;
+            if (attempt < 3) {
+              setMessage(`Retrying part ${part.partNumber} (${attempt + 2}/4)...`);
+              await new Promise(resolve => window.setTimeout(resolve, Math.min(1000 * (2 ** attempt), 8000)));
+            }
           }
-        };
-        xhr.onload = () => {
-          clearInactivityTimer();
-          uploadXhr.current = null;
-          setUploading(false);
-          if (xhr.status >= 200 && xhr.status < 300) resolve();
-          else reject(new Error(`Storage upload failed (HTTP ${xhr.status}). Check storage CORS settings or retry.`));
-        };
-        xhr.onerror = () => {
-          clearInactivityTimer();
-          uploadXhr.current = null;
-          setUploading(false);
-          reject(new Error("Network error during upload. Check your connection and retry."));
-        };
-        xhr.onabort = () => {
-          clearInactivityTimer();
-          uploadXhr.current = null;
-          setUploading(false);
-          reject(new Error(
-            inactivityTimedOut
-              ? "Upload paused for too long without progress and was stopped. Check your connection and retry."
-              : "Upload cancelled. The incomplete upload was not verified."
-          ));
-        };
-        xhr.ontimeout = () => {
-          clearInactivityTimer();
-          uploadXhr.current = null;
-          setUploading(false);
-          reject(new Error("Upload timed out. Check your connection and retry."));
-        };
-        resetInactivityTimer();
-        xhr.send(file);
-      });
+        }
 
-      setMessage("Verifying video and queueing processing...");
+        throw lastError || new Error(`Part ${part.partNumber} failed after retries.`);
+      };
+
+      // Three workers upload separate parts concurrently.
+      let nextPart = 0;
+      let workerFailed = false;
+      let workerError: unknown = null;
+
+      const worker = async () => {
+        while (!workerFailed && !cancelRequested.current) {
+          const index = nextPart++;
+          if (index >= partsToUpload.length) return;
+          try {
+            await uploadOnePart(partsToUpload[index]);
+          } catch (error) {
+            workerFailed = true;
+            workerError = error;
+            return;
+          }
+        }
+      };
+
+      await Promise.all([worker(), worker(), worker()]);
+      if (cancelRequested.current) throw new Error("Upload cancelled.");
+      if (workerFailed) throw workerError;
+
+      if (uploadedParts.length !== totalParts) {
+        throw new Error(`Only ${uploadedParts.length} of ${totalParts} parts are confirmed. Resume to continue.`);
+      }
+
+      setUploading(false);
+      setMessage("All parts uploaded. Verifying video and queueing processing...");
+
       const completeResponse = await fetchWithTimeout("/api/videos/upload/complete", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          videoId: init.videoId,
+          videoId: initializedVideoId,
+          uploadId: multipartUploadId,
+          parts: uploadedParts.sort((a, b) => a.partNumber - b.partNumber),
           subtitles,
           chapters: normalizedChapters.map((chapter, position) => ({
             title: chapter.title,
@@ -226,51 +529,58 @@ export function VideoUploadForm() {
           })),
         }),
       }, 120000);
+
       const complete = await completeResponse.json();
       if (!completeResponse.ok) throw new Error(complete.error || "Video verification failed.");
 
+      window.localStorage.removeItem(RESUME_KEY);
+      keepSession = false;
       setProgress(100);
       setMessage("Upload verified. Your video is processing; it will appear in Studio when ready. ID: " + complete.videoId);
-      setTitle(""); setDescription(""); setHashtags(""); setCategory(""); setLanguage(""); setVisibility("PUBLIC"); setRemixAllowed(false); setScheduledAt(""); setFile(null); setUploadType("VIDEO");
-      setSubtitles([]);
-      setChapters([]);
+
+      setTitle(""); setDescription(""); setHashtags(""); setCategory(""); setLanguage("");
+      setVisibility("PUBLIC"); setRemixAllowed(false);
+      setVideoTags(""); setCollaborators(""); setAudience("NOT_MADE_FOR_CHILDREN");
+      setAgeRestricted(false); setPaidPromotion(false); setBrandPartnership(false);
+      setAiDisclosure(false); setLicense("STANDARD"); setEmbeddingAllowed(true);
+      setNotificationsEnabled(true); setCommentsEnabled(true);
+      setRecordingDate(""); setRecordingLocation(""); setScheduledAt("");
+      setFile(null); setUploadType("VIDEO"); setSubtitles([]); setChapters([]);
+      setWizardStep(1);
       const input = document.getElementById("vt-video-file") as HTMLInputElement | null;
       if (input) input.value = "";
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : "Upload failed.";
 
-      if (initializedVideoId) {
+      if (cancelRequested.current && initializedVideoId) {
         try {
-          const cleanupResponse = await fetchWithTimeout("/api/videos/upload/cancel", {
+          const response = await fetchWithTimeout("/api/videos/upload/cancel", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ videoId: initializedVideoId }),
+            body: JSON.stringify({ videoId: initializedVideoId, uploadId: multipartUploadId }),
           }, 30000);
-
-          const cleanup = await cleanupResponse.json();
-
-          if (!cleanupResponse.ok) {
-            setMessage(`${errorMessage} Server cleanup failed; please check Studio.`);
-          } else if (cleanup.updated > 0) {
-            setMessage(
-              cancelRequested.current
-                ? "Upload cancelled and unfinished video marked as failed."
-                : `${errorMessage} The unfinished upload was safely marked as failed.`
-            );
+          if (response.ok) {
+            window.localStorage.removeItem(RESUME_KEY);
+            keepSession = false;
+            setMessage("Upload cancelled. The unfinished upload was marked for cleanup.");
           } else {
-            setMessage(
-              `${errorMessage} The upload may already be queued for processing; check Studio before retrying.`
-            );
+            setMessage("Cancellation could not be confirmed. The upload session may still be resumable.");
           }
         } catch {
-          setMessage(
-            `${errorMessage} Cleanup could not reach the server. Check Studio before retrying.`
-          );
+          setMessage("Cancellation could not reach the server. The upload may still be resumable.");
         }
+      } else if (initializedVideoId) {
+        // Preserve the multipart session after network errors so Resume can continue it.
+        keepSession = true;
+        setMessage(`${errorMessage} Your uploaded parts are preserved. Reselect the same file and press Resume/Retry.`);
       } else {
         setMessage(errorMessage);
       }
     } finally {
+      uploadXhrs.current.forEach(xhr => {
+        try { xhr.abort(); } catch {}
+      });
+      uploadXhrs.current = [];
       uploadXhr.current = null;
       setUploading(false);
       cancelRequested.current = false;
@@ -279,13 +589,55 @@ export function VideoUploadForm() {
   }
 
   function cancelUpload() {
-    if (!uploadXhr.current) return;
     cancelRequested.current = true;
-    uploadXhr.current.abort();
+    uploadXhrs.current.forEach(xhr => {
+      try { xhr.abort(); } catch {}
+    });
+    uploadXhr.current?.abort();
+  }
+
+  function advanceWizard() {
+    if (busy) return;
+    if (wizardStep === 1 && !file) {
+      setMessage("Choose a video file before continuing.");
+      return;
+    }
+    if (wizardStep === 2 && !title.trim()) {
+      setMessage("Enter a video title before continuing.");
+      return;
+    }
+    if (wizardStep === 2 && !description.trim()) {
+      setMessage("Enter a video description before continuing.");
+      return;
+    }
+    setMessage("");
+    setWizardStep(current => Math.min(4, current + 1));
   }
 
   return (
-    <form onSubmit={upload} className="grid gap-4 md:grid-cols-2">
+    <form onSubmit={event => {
+      if (wizardStep < 4) {
+        event.preventDefault();
+        advanceWizard();
+      } else {
+        void upload(event);
+      }
+    }} className="grid gap-4 md:grid-cols-2">
+      <div className="md:col-span-2 rounded-xl border border-white/10 bg-[#090f1d] p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-sm font-semibold text-white">Upload workflow</p>
+          <p className="text-xs text-slate-400">Step {wizardStep} of 4</p>
+        </div>
+        <div className="mt-3 grid grid-cols-4 gap-2" aria-label="Upload steps">
+          {["Media", "Details", "Permissions", "Review"].map((name, index) => (
+            <div key={name} className="min-w-0">
+              <div className={`h-1.5 rounded-full ${wizardStep >= index + 1 ? "bg-cyan-300" : "bg-slate-700"}`} />
+              <p className={`mt-2 truncate text-[11px] ${wizardStep === index + 1 ? "font-semibold text-cyan-200" : "text-slate-400"}`}>{name}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+      {wizardStep === 1 && <>
       <label className="text-sm text-slate-300 md:col-span-2">Content type
         <select value={uploadType} onChange={e => setUploadType(e.target.value as "VIDEO" | "SHORT")} className="mt-1 w-full rounded-lg border border-white/10 bg-[#090f1d] p-3 text-white">
           <option value="VIDEO">Long-form video</option>
@@ -294,6 +646,34 @@ export function VideoUploadForm() {
         <span className="text-[11px] text-slate-500">Choose where this upload will appear in Studio.</span>
       </label>
 
+      <label className="text-sm text-slate-300 md:col-span-2">Video file <span className="text-red-300">*</span>
+        <input id="vt-video-file" required type="file" accept="video/mp4,video/webm,video/quicktime" onChange={e => {
+          const selected = e.target.files?.[0] ?? null;
+          if (selected && selected.size > MAX_VIDEO_SIZE) {
+            setFile(null);
+            setMessage("The maximum upload size is 7 GB per video.");
+            e.target.value = "";
+            return;
+          }
+          setFile(selected);
+        }} className="mt-2 block w-full rounded-lg border border-dashed border-white/20 bg-[#090f1d] p-4 text-sm text-slate-300 file:mr-3 file:rounded-md file:border-0 file:bg-cyan-300 file:px-3 file:py-2 file:font-semibold file:text-slate-950" />
+        <span className="text-[11px] text-slate-500">MP4, WebM or MOV · Maximum 7 GB per video. Maximum duration: 3 hours. Uploads go directly to your verified storage bucket.</span>
+        <div className="mt-3 rounded-lg border border-white/10 bg-white/[0.03] p-3 text-xs leading-5 text-slate-400 md:col-span-2">
+          <p className="font-semibold text-slate-200">Video upload guide</p>
+          <p>Recommended: MP4 with H.264 or H.265. Compress your video before uploading when needed.</p>
+          <p className="mt-2 font-semibold text-slate-200">Approximate duration of an 8 GB video file (reference only)</p>
+          <ul className="ml-4 list-disc">
+            <li>720p compressed: 6–12 hours</li>
+            <li>1080p compressed: 3–6 hours</li>
+            <li>1080p high bitrate: 1 hr 36 min–3 hours</li>
+            <li>4K compressed: 48 min–2 hours</li>
+            <li>4K high bitrate: 24–48 minutes</li>
+          </ul>
+          <p className="mt-2">Important: the 8 GB estimates are educational examples, not an upload allowance. VIEWERS TUBE allows up to 7 GB and 3 hours per video. Actual duration depends on bitrate, codec, frame rate and audio quality.</p>
+        </div>
+      </label>
+      </>}
+      {wizardStep === 2 && <>
       <label className="text-sm text-slate-300 md:col-span-2">{uploadType === "SHORT" ? "Short title" : "Video title"} <span className="text-red-300">*</span>
         <input required maxLength={180} value={title} onChange={e => setTitle(e.target.value)} placeholder="Add a clear, descriptive title" className="mt-1 w-full rounded-lg border border-white/10 bg-[#090f1d] p-3 text-white outline-none focus:border-cyan-300/60" />
       </label>
@@ -360,12 +740,35 @@ export function VideoUploadForm() {
         </select>
       </label>
 
+      </>}
+      {wizardStep === 4 && <>
       <label className="text-sm text-slate-300">Visibility
         <select value={visibility} onChange={e => setVisibility(e.target.value)} className="mt-1 w-full rounded-lg border border-white/10 bg-[#090f1d] p-3 text-white">
           <option value="PUBLIC">Public</option><option value="UNLISTED">Unlisted</option><option value="PRIVATE">Private</option>
         </select>
       </label>
 
+      <label className="text-sm text-slate-300">Schedule publishing (optional)
+        <input type="datetime-local" value={scheduledAt} onChange={e => setScheduledAt(e.target.value)} min={scheduleMin || undefined} className="mt-1 w-full rounded-lg border border-white/10 bg-[#090f1d] p-3 text-white" />
+        <span className="text-[11px] text-slate-500">Leave blank to publish as soon as processing is complete. Scheduled videos stay private until release.</span>
+      </label>
+
+      <section className="md:col-span-2 rounded-xl border border-cyan-300/20 bg-[#090f1d] p-4">
+        <h3 className="font-semibold text-cyan-200">Review before upload</h3>
+        <dl className="mt-3 grid gap-2 text-sm text-slate-300 sm:grid-cols-2">
+          <div><dt className="text-xs text-slate-500">Content type</dt><dd>{uploadType === "SHORT" ? "Short" : "Video"}</dd></div>
+          <div><dt className="text-xs text-slate-500">Selected file</dt><dd className="break-all">{file?.name || "No file selected"}</dd></div>
+          <div><dt className="text-xs text-slate-500">Title</dt><dd className="break-words">{title || "Not entered"}</dd></div>
+          <div><dt className="text-xs text-slate-500">Visibility</dt><dd>{visibility}</dd></div>
+          <div><dt className="text-xs text-slate-500">Subtitles</dt><dd>{subtitles.length} track(s)</dd></div>
+          <div><dt className="text-xs text-slate-500">Chapters</dt><dd>{chapters.length}</dd></div>
+          <div><dt className="text-xs text-slate-500">Schedule</dt><dd>{scheduledAt || "After processing"}</dd></div>
+        </dl>
+        <p className="mt-3 text-xs text-slate-400">The video will be uploaded and verified before processing. Scheduled videos remain unavailable until their release time.</p>
+      </section>
+
+      </>}
+      {wizardStep === 3 && <>
       <section className="md:col-span-2 rounded-xl border border-white/10 bg-[#090f1d] p-4">
         <label className="flex items-start gap-3 text-sm text-slate-200">
           <input
@@ -384,11 +787,73 @@ export function VideoUploadForm() {
         </label>
       </section>
 
-      <label className="text-sm text-slate-300">Schedule publishing (optional)
-        <input type="datetime-local" value={scheduledAt} onChange={e => setScheduledAt(e.target.value)} min={scheduleMin || undefined} className="mt-1 w-full rounded-lg border border-white/10 bg-[#090f1d] p-3 text-white" />
-        <span className="text-[11px] text-slate-500">Leave blank to publish as soon as processing is complete. Scheduled videos stay private until release.</span>
-      </label>
+      <section className="md:col-span-2 rounded-xl border border-cyan-300/20 bg-[#090f1d] p-4">
+        <h3 className="font-semibold text-cyan-200">Publishing details and permissions</h3>
+        <p className="mt-1 text-xs text-slate-400">These settings are saved with your video.</p>
 
+        <div className="mt-4 grid gap-4 md:grid-cols-2">
+          <label className="text-sm text-slate-300">Video tags (separate from hashtags)
+            <textarea value={videoTags} onChange={e => setVideoTags(e.target.value)}
+              maxLength={6500} rows={3} placeholder="Enter tags separated by commas or new lines"
+              className="mt-1 w-full rounded-lg border border-white/10 bg-[#090f1d] p-3 text-white" />
+          </label>
+          <label className="text-sm text-slate-300">Collaborators
+            <textarea value={collaborators} onChange={e => setCollaborators(e.target.value)}
+              maxLength={2020} rows={3} placeholder="Creator names, separated by commas or new lines"
+              className="mt-1 w-full rounded-lg border border-white/10 bg-[#090f1d] p-3 text-white" />
+          </label>
+
+          <label className="text-sm text-slate-300">Audience
+            <select value={audience} onChange={e => setAudience(e.target.value)}
+              className="mt-1 w-full rounded-lg border border-white/10 bg-[#090f1d] p-3 text-white">
+              <option value="NOT_MADE_FOR_CHILDREN">Not made for children</option>
+              <option value="MADE_FOR_CHILDREN">Made for children</option>
+            </select>
+          </label>
+          <label className="text-sm text-slate-300">Copyright license
+            <select value={license} onChange={e => setLicense(e.target.value)}
+              className="mt-1 w-full rounded-lg border border-white/10 bg-[#090f1d] p-3 text-white">
+              <option value="STANDARD">Standard license</option>
+              <option value="CC_BY">Creative Commons — Attribution</option>
+              <option value="CC_BY_SA">Creative Commons — Attribution-ShareAlike</option>
+              <option value="CC_BY_NC">Creative Commons — Attribution-NonCommercial</option>
+              <option value="CC0">CC0 — Public domain dedication</option>
+            </select>
+          </label>
+
+          <label className="text-sm text-slate-300">Recording date
+            <input type="date" value={recordingDate} onChange={e => setRecordingDate(e.target.value)}
+              className="mt-1 w-full rounded-lg border border-white/10 bg-[#090f1d] p-3 text-white" />
+          </label>
+          <label className="text-sm text-slate-300">Recording location
+            <input value={recordingLocation} onChange={e => setRecordingLocation(e.target.value)}
+              maxLength={160} placeholder="Optional location"
+              className="mt-1 w-full rounded-lg border border-white/10 bg-[#090f1d] p-3 text-white" />
+          </label>
+        </div>
+
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          {[
+            ["age", "Age-restricted content", ageRestricted, setAgeRestricted],
+            ["paid", "Contains paid promotion", paidPromotion, setPaidPromotion],
+            ["brand", "Brand partnership", brandPartnership, setBrandPartnership],
+            ["ai", "AI-generated or altered content", aiDisclosure, setAiDisclosure],
+            ["embed", "Allow embedding", embeddingAllowed, setEmbeddingAllowed],
+            ["notify", "Notify subscribers", notificationsEnabled, setNotificationsEnabled],
+            ["comments", "Allow comments", commentsEnabled, setCommentsEnabled],
+          ].map(([key, label, checked, setter]) => (
+            <label key={String(key)} className="flex items-center gap-3 rounded-lg border border-white/10 p-3 text-sm text-slate-300">
+              <input type="checkbox" checked={Boolean(checked)}
+                onChange={e => (setter as (value: boolean) => void)(e.target.checked)}
+                className="h-4 w-4 accent-cyan-400" />
+              {String(label)}
+            </label>
+          ))}
+        </div>
+      </section>
+
+      </>}
+      {wizardStep === 2 && <>
       <section className="md:col-span-2 rounded-xl border border-cyan-300/20 bg-[#090f1d] p-4">
         <h3 className="font-semibold text-cyan-200">Subtitles and captions (optional)</h3>
         <p className="mt-1 text-xs text-slate-400">
@@ -538,14 +1003,11 @@ export function VideoUploadForm() {
         )}
       </section>
 
-      <label className="text-sm text-slate-300 md:col-span-2">Video file <span className="text-red-300">*</span>
-        <input id="vt-video-file" required type="file" accept="video/mp4,video/webm,video/quicktime" onChange={e => setFile(e.target.files?.[0] ?? null)} className="mt-2 block w-full rounded-lg border border-dashed border-white/20 bg-[#090f1d] p-4 text-sm text-slate-300 file:mr-3 file:rounded-md file:border-0 file:bg-cyan-300 file:px-3 file:py-2 file:font-semibold file:text-slate-950" />
-        <span className="text-[11px] text-slate-500">MP4, WebM or MOV · Maximum 5 GB. Uploads go directly to your verified storage bucket.</span>
-      </label>
+
 
       <div className="md:col-span-2">
         <button type="submit" disabled={busy || !file} className="rounded-lg bg-cyan-300 px-6 py-3 text-sm font-bold text-slate-950 transition hover:bg-cyan-200 disabled:cursor-not-allowed disabled:opacity-50">
-          {busy ? "Uploading…" : uploadType === "SHORT" ? "Upload and process Short" : "Upload and process video"}
+          {busy ? "Uploading…" : "Upload / Resume / Retry video"}
         </button>
         {busy && progress > 0 && (
           <div className="mt-3 w-full" aria-live="polite">
@@ -565,6 +1027,20 @@ export function VideoUploadForm() {
           </button>
         )}
         {message && <p role="status" className="mt-3 break-words text-sm text-cyan-200">{message}</p>}
+      </div>
+      </>}
+      <div className="md:col-span-2 flex flex-wrap items-center justify-between gap-3">
+        <button type="button" disabled={busy || wizardStep === 1}
+          onClick={() => { setMessage(""); setWizardStep(current => Math.max(1, current - 1)); }}
+          className="rounded-lg border border-white/15 px-5 py-3 text-sm text-slate-200 disabled:opacity-40">
+          Back
+        </button>
+        {wizardStep < 4 && (
+          <button type="button" disabled={busy} onClick={advanceWizard}
+            className="rounded-lg bg-cyan-300 px-6 py-3 text-sm font-bold text-slate-950 disabled:opacity-50">
+            Continue
+          </button>
+        )}
       </div>
     </form>
   );

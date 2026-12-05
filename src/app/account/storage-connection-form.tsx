@@ -349,8 +349,10 @@ export function StorageConnectionForm() {
           <li>
             <strong>Configure bucket CORS for browser uploads.</strong> In
             your Backblaze account, configure CORS for your private bucket
-            using its S3-Compatible API settings. Use the <code>PUT</code>
-            method and allow the <code>Content-Type</code> request header.
+            using its S3-Compatible API settings. Allow the <code>PUT</code>
+            method and the <code>Content-Type</code> request header. Also expose
+            the <code>ETag</code> response header so the browser can read each
+            uploaded part&apos;s identifier and complete the multipart upload.
             Allow your exact Viewers Tube website origin.
 
             <strong>If you are using the local development website:</strong>{" "}

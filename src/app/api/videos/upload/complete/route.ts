@@ -5,7 +5,9 @@ import { auth } from "@/lib/auth";
 import { isEligibleStudioUserById } from "@/lib/creator-access";
 import { prisma } from "@/lib/prisma";
 import { notifyUser } from "@/lib/notifications";
-import { S3Client, HeadObjectCommand } from "@aws-sdk/client-s3";
+import { S3Client, HeadObjectCommand, ListPartsCommand, CompleteMultipartUploadCommand } from "@aws-sdk/client-s3";
+
+const MULTIPART_PART_SIZE = 64 * 1024 * 1024;
 
 
 export async function POST(request: Request) {
@@ -107,6 +109,145 @@ export async function POST(request: Request) {
     const connection = video.storageConnection;
     client = createB2Client(connection);
 
+
+    // The database is authoritative for the multipart session.
+    const uploadId = video.multipartUploadId;
+    const suppliedUploadId = typeof body.uploadId === "string" ? body.uploadId : "";
+    const rawParts = Array.isArray(body.parts) ? body.parts : [];
+    const partSize = video.multipartPartSize || MULTIPART_PART_SIZE;
+    const expectedParts = Math.ceil(Number(video.sizeBytes) / partSize);
+
+    if (!Number.isSafeInteger(partSize) || partSize < 5 * 1024 * 1024 ||
+        expectedParts < 1 || expectedParts > 10000 ||
+        rawParts.length !== expectedParts) {
+      return NextResponse.json({ error: "Multipart upload details are invalid." }, { status: 400 });
+    }
+
+    if (suppliedUploadId && uploadId && suppliedUploadId !== uploadId) {
+      return NextResponse.json({ error: "Multipart session does not match this video." }, { status: 400 });
+    }
+
+    const submittedParts: { partNumber: number; etag: string }[] = [];
+    for (let index = 0; index < rawParts.length; index++) {
+      const raw = rawParts[index];
+      if (!raw || typeof raw !== "object") {
+        return NextResponse.json({ error: "An uploaded part is invalid." }, { status: 400 });
+      }
+      const part = raw as Record<string, unknown>;
+      const partNumber = part.partNumber;
+      const etag = typeof part.etag === "string" ? part.etag.trim() : "";
+      if (partNumber !== index + 1 || !etag || etag.length > 200) {
+        return NextResponse.json({ error: "Uploaded parts are incomplete or out of order." }, { status: 400 });
+      }
+      submittedParts.push({ partNumber, etag });
+    }
+
+    const normalizeETag = (value: string) => value.trim().replace(/^"|"$/g, "");
+
+    // Idempotent completion: accept an already assembled object only when
+    // its exact size and content type match this database upload record.
+    let assembledObject = await client.send(new HeadObjectCommand({
+      Bucket: connection.bucketName,
+      Key: video.storageKey,
+    })).catch(() => null);
+
+    let alreadyAssembled = !!assembledObject &&
+      assembledObject.ContentLength != null &&
+      BigInt(assembledObject.ContentLength) === video.sizeBytes &&
+      assembledObject.ContentType === video.contentType;
+
+    if (!alreadyAssembled) {
+      if (!uploadId) {
+        return NextResponse.json({ error: "No active multipart session exists for this video." }, { status: 409 });
+      }
+
+      // Verify every submitted ETag and part size against Backblaze B2.
+      const actualParts = new Map<number, { etag: string; size: number }>();
+      let marker: string | undefined;
+      let pages = 0;
+
+      do {
+        const listed = await client.send(new ListPartsCommand({
+          Bucket: connection.bucketName,
+          Key: video.storageKey,
+          UploadId: uploadId,
+          PartNumberMarker: marker,
+        }));
+
+        for (const part of listed.Parts || []) {
+          if (
+            typeof part.PartNumber !== "number" ||
+            typeof part.ETag !== "string" ||
+            typeof part.Size !== "number"
+          ) {
+            throw new Error("Backblaze returned an invalid multipart part.");
+          }
+          actualParts.set(part.PartNumber, {
+            etag: part.ETag,
+            size: part.Size,
+          });
+        }
+
+        pages++;
+        if (pages > 100) throw new Error("Multipart part listing exceeded its safety limit.");
+        marker = listed.IsTruncated ? listed.NextPartNumberMarker : undefined;
+        if (listed.IsTruncated && !marker) {
+          throw new Error("Backblaze multipart pagination did not return a next marker.");
+        }
+      } while (marker !== undefined);
+
+      if (actualParts.size !== expectedParts) {
+        return NextResponse.json({ error: "Backblaze part count does not match the upload." }, { status: 400 });
+      }
+
+      const verifiedParts: { PartNumber: number; ETag: string }[] = [];
+
+      for (const submitted of submittedParts) {
+        const actual = actualParts.get(submitted.partNumber);
+        const expectedSize = Math.min(
+          partSize,
+          Number(video.sizeBytes) - ((submitted.partNumber - 1) * partSize)
+        );
+
+        if (
+          !actual ||
+          actual.size !== expectedSize ||
+          normalizeETag(actual.etag) !== normalizeETag(submitted.etag)
+        ) {
+          return NextResponse.json({
+            error: `Backblaze verification failed for part ${submitted.partNumber}.`,
+          }, { status: 400 });
+        }
+
+        verifiedParts.push({
+          PartNumber: submitted.partNumber,
+          ETag: actual.etag,
+        });
+      }
+
+      try {
+        await client.send(new CompleteMultipartUploadCommand({
+          Bucket: connection.bucketName,
+          Key: video.storageKey,
+          UploadId: uploadId,
+          MultipartUpload: { Parts: verifiedParts },
+        }));
+      } catch (completionError) {
+        // A concurrent/retried completion may already have assembled the object.
+        assembledObject = await client.send(new HeadObjectCommand({
+          Bucket: connection.bucketName,
+          Key: video.storageKey,
+        })).catch(() => null);
+
+        alreadyAssembled = !!assembledObject &&
+          assembledObject.ContentLength != null &&
+          BigInt(assembledObject.ContentLength) === video.sizeBytes &&
+          assembledObject.ContentType === video.contentType;
+
+        if (!alreadyAssembled) throw completionError;
+      }
+    }
+
     const result = await client.send(new HeadObjectCommand({
       Bucket: connection.bucketName,
       Key: video.storageKey,
@@ -150,6 +291,15 @@ export async function POST(request: Request) {
       skipDuplicates: true,
     });
     transcodeJobQueued = queueResult.count > 0;
+
+      await tx.video.update({
+        where: { id: video.id },
+        data: {
+          multipartUploadId: null,
+          multipartPartSize: null,
+          multipartExpiresAt: null,
+        },
+      });
     });
 
     if (transcodeJobQueued) await notifyUser({

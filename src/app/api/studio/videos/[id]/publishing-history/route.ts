@@ -61,36 +61,90 @@ export async function POST(_request: Request, context: Context) {
     const access = await accessVideo(id);
     if ("response" in access) return access.response;
 
-    const latest = await prisma.videoPublishingEvent.findFirst({
-      where: { videoId: id, rolledBackAt: null },
-      orderBy: { createdAt: "desc" },
-    });
-    if (!latest) {
-      return NextResponse.json({ error: "There is no unused publishing change to roll back." }, { status: 409 });
-    }
-
     const result = await prisma.$transaction(async (tx) => {
-      const claimed = await tx.videoPublishingEvent.updateMany({
-        where: { id: latest.id, rolledBackAt: null },
-        data: { rolledBackAt: new Date() },
+      // Always inspect the newest event, including events already rolled back.
+      const latest = await tx.videoPublishingEvent.findFirst({
+        where: { videoId: id },
+        orderBy: [{ createdAt: "desc" }, { id: "desc" }],
       });
-      if (claimed.count !== 1) return false;
 
-      await tx.video.update({
+      if (!latest || latest.rolledBackAt) {
+        return { status: "NO_UNUSED" as const };
+      }
+
+      const current = await tx.video.findUnique({
         where: { id },
+        select: {
+          id: true,
+          visibility: true,
+          scheduledAt: true,
+          scheduledVisibility: true,
+        },
+      });
+
+      if (!current) return { status: "STALE" as const };
+
+      const sameDate = (a: Date | null, b: Date | null) =>
+        a === null ? b === null : b !== null && a.getTime() === b.getTime();
+
+      // Do not overwrite publishing settings changed after this history event.
+      if (
+        current.visibility !== latest.newVisibility ||
+        !sameDate(current.scheduledAt, latest.newScheduledAt) ||
+        current.scheduledVisibility !== latest.newScheduledVisibility
+      ) {
+        return { status: "STALE" as const };
+      }
+
+      // Compare-and-set the video state before claiming the history event.
+      const restored = await tx.video.updateMany({
+        where: {
+          id,
+          visibility: current.visibility,
+          scheduledAt: current.scheduledAt,
+          scheduledVisibility: current.scheduledVisibility,
+        },
         data: {
           visibility: latest.previousVisibility,
           scheduledAt: latest.previousScheduledAt,
           scheduledVisibility: latest.previousScheduledVisibility,
         },
       });
-      return true;
+
+      if (restored.count !== 1) return { status: "STALE" as const };
+
+      const claimed = await tx.videoPublishingEvent.updateMany({
+        where: { id: latest.id, rolledBackAt: null },
+        data: { rolledBackAt: new Date() },
+      });
+
+      // Throwing rolls back the video update as well.
+      if (claimed.count !== 1) {
+        throw new Error("PUBLISHING_ROLLBACK_CONFLICT");
+      }
+
+      return {
+        status: "SUCCESS" as const,
+        restoredVisibility: latest.previousVisibility,
+      };
     });
 
-    if (!result) {
-      return NextResponse.json({ error: "This publishing change was already rolled back. Refresh and try again." }, { status: 409 });
+    if (result.status === "NO_UNUSED") {
+      return NextResponse.json({
+        error: "There is no latest unused publishing change to roll back.",
+      }, { status: 409 });
     }
-    return NextResponse.json({ success: true, restoredVisibility: latest.previousVisibility });
+
+    if (result.status === "STALE") {
+      return NextResponse.json({
+        error: "Publishing settings have changed since this history event. Refresh the history before trying again.",
+      }, { status: 409 });
+    }
+
+    return NextResponse.json({
+      success: true,
+      restoredVisibility: result.restoredVisibility,
+    });
   } catch (error) {
     console.error("Publishing rollback failed:", error);
     return NextResponse.json({ error: "Could not restore the previous publishing settings." }, { status: 500 });
