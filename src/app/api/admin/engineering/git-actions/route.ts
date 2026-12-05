@@ -2,16 +2,12 @@ import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { callLocalDiagnostics } from "@/lib/local-diagnostics-vpc";
+import { isAllowedAdminOrigin } from "@/lib/admin-origin";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-function sameOrigin(request: NextRequest) {
-  const origin = request.headers.get("origin");
-  if (!origin) return false;
-  try { return new URL(origin).origin === request.nextUrl.origin; }
-  catch { return false; }
-}
+
 
 async function isAdmin(request: NextRequest) {
   const session = await auth.api.getSession({ headers: request.headers });
@@ -43,7 +39,7 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   try {
-    if (!sameOrigin(request)) return NextResponse.json({ error: "Same-origin request required." }, { status: 403 });
+    if (!isAllowedAdminOrigin(request)) return NextResponse.json({ error: "Same-origin request required." }, { status: 403 });
     if (!(await isAdmin(request))) return NextResponse.json({ error: "Administrator access required." }, { status: 403 });
     const body = await request.json() as { action?: string; confirmed?: boolean; files?: string[]; message?: string };
     if (body.confirmed !== true) return NextResponse.json({ error: "Explicit confirmation is required for this Git action." }, { status: 400 });
