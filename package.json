@@ -11,9 +11,10 @@
     "dev:full": "tsx scripts/run-app-with-worker.ts dev",
     "start:full": "tsx scripts/run-app-with-worker.ts start",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
-    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "deploy": "npm run secrets:ensure && opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
-    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
+    "secrets:ensure": "bash scripts/ensure-cloudflare-secrets.sh"
   },
   "dependencies": {
     "@agentclientprotocol/sdk": "2.12.0",
