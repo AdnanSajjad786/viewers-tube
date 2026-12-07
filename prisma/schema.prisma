@@ -1282,3 +1282,12 @@ model StreamingAgentPairingCode {
   @@index([userId, expiresAt])
   @@index([expiresAt])
 }
+
+
+// Shared daily budget for YouTube search.list requests.
+// The day key follows Google's Pacific Time quota reset.
+model YouTubeSearchQuota {
+  dayKey    String   @id
+  count     Int      @default(0)
+  updatedAt DateTime @updatedAt
+}
