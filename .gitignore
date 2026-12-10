@@ -74,3 +74,14 @@ uploads/
 !.dev.vars.example
 
 # Generated Prisma clients (both runtime targets)
+
+# Viewers Tube: local-only temporary helpers and dated backup copies
+/.b2-download-temp.ts
+/.b2-inventory-temp.ts
+/scripts/transcode-worker.ts.backup-*
+/src/app/account/video-upload-form.tsx.backup-*
+/src/app/api/search/route.ts.backup-*
+/src/app/api/videos/upload/complete/route.ts.backup-*
+/src/app/api/videos/upload/init/route.ts.backup-*
+/src/app/studio/studio-dashboard.tsx.backup-*
+/src/app/watch/watch-interactions.tsx.backup-*
