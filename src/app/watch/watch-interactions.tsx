@@ -20,6 +20,61 @@ type Props = {
   commentsEnabled: boolean;
 };
 
+function renderDescriptionWithLinks(value: string) {
+  const pattern = /(https?:\/\/[^\s<>"']+|www\.[^\s<>"']+)/gi;
+  const output: React.ReactNode[] = [];
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+  let key = 0;
+
+  while ((match = pattern.exec(value)) !== null) {
+    const rawUrl = match[0];
+    let url = rawUrl;
+    let trailing = "";
+
+    while (/[),.!?;:]$/.test(url)) {
+      trailing = url.slice(-1) + trailing;
+      url = url.slice(0, -1);
+    }
+
+    if (match.index > lastIndex) {
+      output.push(value.slice(lastIndex, match.index));
+    }
+
+    const href = url.toLowerCase().startsWith("www.")
+      ? `https://${url}`
+      : url;
+
+    let safeUrl = false;
+    try {
+      const parsed = new URL(href);
+      safeUrl = parsed.protocol === "http:" || parsed.protocol === "https:";
+    } catch {
+      safeUrl = false;
+    }
+
+    if (safeUrl) {
+      output.push(
+        <a key={key++} href={href} target="_blank" rel="noopener noreferrer"
+          className="text-cyan-300 underline underline-offset-2 hover:text-cyan-200">
+          {url}
+        </a>
+      );
+    } else {
+      output.push(url);
+    }
+
+    if (trailing) output.push(trailing);
+    lastIndex = match.index + rawUrl.length;
+  }
+
+  if (lastIndex < value.length) {
+    output.push(value.slice(lastIndex));
+  }
+
+  return output;
+}
+
 export function WatchInteractions({
   videoId, title, creator, description, commentsEnabled,
 }: Props) {
@@ -250,9 +305,9 @@ export function WatchInteractions({
       </details>
 
       {description && (
-        <details className="watch-description">
+        <details className="watch-description" open>
           <summary>Video description</summary>
-          <p>{description}</p>
+          <p>{renderDescriptionWithLinks(description)}</p>
         </details>
       )}
 
@@ -281,7 +336,7 @@ export function WatchInteractions({
           {comments.length === 0 && <p>No comments yet. Start the conversation.</p>}
         </section>
       ) : (
-        <p>Comments are disabled by this creator.</p>
+        <p>Comments are disabled for this video.</p>
       )}
 
       <details className="watch-report-panel">

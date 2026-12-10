@@ -6,6 +6,8 @@ import { isEligibleStudioUserById } from "@/lib/creator-access";
 import { prisma } from "@/lib/prisma";
 import { HeadObjectCommand } from "@aws-sdk/client-s3";
 
+export const runtime = "nodejs";
+
 export async function POST(request: Request) {
   let client: ReturnType<typeof createB2Client> | undefined;
   try {

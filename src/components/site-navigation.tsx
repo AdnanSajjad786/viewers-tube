@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type NavItem = {
   label: string;
@@ -22,6 +22,7 @@ const sections: NavSection[] = [
     title: "MAIN MENU",
     items: [
       { label: "Home", href: "/", icon: "⌂" },
+  { label: "Watch Viewers Tube Player", href: "/watch", icon: "▶" },
       { label: "Explore", href: "/#discover", icon: "⌕" },
       { label: "Shorts", href: "/studio/shorts", icon: "▤" },
       { label: "Live", href: "/studio/live", icon: "◉" },
@@ -110,6 +111,10 @@ export function SiteNavigation() {
 
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const mobileNavTriggerRef = useRef<HTMLButtonElement>(null);
+  const mobileNavCloseRef = useRef<HTMLButtonElement>(null);
+  const mobileNavPanelRef = useRef<HTMLDivElement>(null);
   const [permissions, setPermissions] = useState({
     authenticated: false,
     canViewStudio: false,
@@ -119,10 +124,13 @@ export function SiteNavigation() {
 
   useEffect(() => {
     let active = true;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 10000);
 
     fetch("/api/navigation", {
       cache: "no-store",
       credentials: "same-origin",
+      signal: controller.signal,
     })
       .then((response) => {
         if (!response.ok) throw new Error("Permission request failed");
@@ -150,6 +158,8 @@ export function SiteNavigation() {
 
     return () => {
       active = false;
+      clearTimeout(timeout);
+      controller.abort();
     };
   }, []);
 
@@ -186,16 +196,65 @@ export function SiteNavigation() {
   useEffect(() => {
     if (!mobileOpen) return;
 
+    const panel = mobileNavPanelRef.current;
+    const trigger = mobileNavTriggerRef.current;
+    const focusableSelector =
+      'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+    const focusFirst = () => {
+      const target =
+        mobileNavCloseRef.current ??
+        panel?.querySelector<HTMLElement>(focusableSelector);
+      target?.focus();
+    };
+
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMobileOpen(false);
+      if (
+        event.key === "Escape" ||
+        event.key === "BrowserBack" ||
+        event.key === "GoBack" ||
+        event.key === "Back"
+      ) {
+        event.preventDefault();
+        setMobileOpen(false);
+        return;
+      }
+
+      if (event.key !== "Tab" || !panel) return;
+
+      const items = Array.from(
+        panel.querySelectorAll<HTMLElement>(focusableSelector)
+      ).filter((element) => element.getAttribute("aria-disabled") !== "true");
+
+      if (!items.length) {
+        event.preventDefault();
+        return;
+      }
+
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement;
+
+      if (event.shiftKey && (active === first || !panel.contains(active))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (active === last || !panel.contains(active))) {
+        event.preventDefault();
+        first.focus();
+      }
     };
 
     document.addEventListener("keydown", onKeyDown);
     document.body.style.overflow = "hidden";
+    const focusFrame = window.requestAnimationFrame(focusFirst);
 
     return () => {
+      window.cancelAnimationFrame(focusFrame);
       document.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = "";
+      if (trigger?.isConnected) {
+        trigger.focus();
+      }
     };
   }, [mobileOpen]);
 
@@ -397,6 +456,7 @@ export function SiteNavigation() {
   return (
     <>
       <button
+        ref={mobileNavTriggerRef}
         type="button"
         onClick={() => setMobileOpen(true)}
         aria-label="Open navigation"
@@ -428,8 +488,9 @@ export function SiteNavigation() {
             onClick={() => setMobileOpen(false)}
             className="absolute inset-0 bg-black/70 backdrop-blur-sm"
           />
-          <div className="relative h-full w-[min(310px,88vw)] animate-[vtSlideIn_.22s_ease-out]">
+          <div ref={mobileNavPanelRef} className="relative h-full w-[min(310px,88vw)] animate-[vtSlideIn_.22s_ease-out]">
             <button
+              ref={mobileNavCloseRef}
               type="button"
               onClick={() => setMobileOpen(false)}
               aria-label="Close navigation"

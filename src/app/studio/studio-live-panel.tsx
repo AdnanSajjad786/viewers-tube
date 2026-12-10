@@ -50,6 +50,9 @@ type RelayInfo = {
 export function StudioLivePanel() {
   const [streams, setStreams] = useState<LiveStream[]>([]);
   const [loading, setLoading] = useState(true);
+  const [mediaServerStatus, setMediaServerStatus] = useState<
+    "checking" | "available" | "unavailable"
+  >("checking");
   const [error, setError] = useState("");
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
@@ -115,6 +118,9 @@ export function StudioLivePanel() {
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Could not load live sessions.");
       const nextStreams: LiveStream[] = Array.isArray(data.streams) ? data.streams : [];
+      setMediaServerStatus(
+        data.mediaServerStatus === "available" ? "available" : "unavailable"
+      );
       setStreams(nextStreams);
       await loadRelayStatuses(nextStreams);
       setError(data.message || "");
@@ -595,6 +601,14 @@ export function StudioLivePanel() {
         </p>
       )}
 
+      {mediaServerStatus === "unavailable" && (
+        <p role="status" className="rounded-md border border-amber-400/30 bg-amber-400/5 px-3 py-2 text-xs text-amber-200">
+          Media server unavailable. Broadcast status cannot currently be verified.
+          Check the MediaMTX connection and refresh status. Enabled streams are not
+          automatically considered offline while the server is unreachable.
+        </p>
+      )}
+
       <section className="space-y-3 rounded-lg border border-cyan-300/20 bg-cyan-300/5 p-3">
         <div>
           <h4 className="text-sm font-semibold">Twitch and OneStream multistream</h4>
@@ -818,7 +832,15 @@ export function StudioLivePanel() {
                 </td>
                 <td className="px-3 py-2 text-slate-300">Public</td>
                 <td className="px-3 py-2">
-                  {stream.isLive ? <span className="font-semibold text-rose-300">LIVE</span> : stream.enabled ? <span className="text-amber-200">Waiting for publisher</span> : <span className="text-slate-500">Stopped</span>}
+                  {stream.isLive ? (
+                    <span className="font-semibold text-rose-300">LIVE</span>
+                  ) : !stream.enabled ? (
+                    <span className="text-slate-500">Stopped</span>
+                  ) : mediaServerStatus === "unavailable" ? (
+                    <span className="text-amber-200">Media server unavailable</span>
+                  ) : (
+                    <span className="text-amber-200">Waiting for publisher</span>
+                  )}
                 </td>
                 <td className="px-3 py-2">
                   <button disabled={!stream.playbackUrl} onClick={() => void copy(stream.playbackUrl)} className="text-cyan-200 underline disabled:opacity-40">{stream.playbackUrl ? "Copy HLS URL" : "HLS endpoint not configured"}</button>

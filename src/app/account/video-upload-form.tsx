@@ -238,6 +238,38 @@ export function VideoUploadForm() {
         window.localStorage.removeItem(RESUME_KEY);
       }
 
+      // Reconcile browser recovery data with the authenticated server record.
+      // A completed, failed, missing, or expired session must not block new uploads.
+      if (saved !== null) {
+        const statusResponse = await fetchWithTimeout(
+          "/api/videos/upload/session-status",
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ videoId: saved.videoId }),
+          },
+          30000
+        );
+
+        const statusData: unknown = await statusResponse.json();
+        if (
+          !statusResponse.ok ||
+          !isRecord(statusData) ||
+          typeof statusData.resumable !== "boolean"
+        ) {
+          throw new Error(
+            isRecord(statusData) && typeof statusData.error === "string"
+              ? statusData.error
+              : "Could not verify the previous upload session. Please retry."
+          );
+        }
+
+        if (!statusData.resumable) {
+          window.localStorage.removeItem(RESUME_KEY);
+          saved = null;
+        }
+      }
+
       const canResume = saved !== null &&
         saved.fingerprint.name === fingerprint.name &&
         saved.fingerprint.size === fingerprint.size &&
@@ -294,7 +326,7 @@ export function VideoUploadForm() {
         setMessage(`Resuming upload: ${uploadedParts.length} parts already stored; ${partsToUpload.length} remaining.`);
       } else {
         if (saved) {
-          throw new Error("A different upload is waiting to resume. Reselect the original file to continue it; do not start another upload yet.");
+          throw new Error("Another upload is still active. Reselect its original file to resume it before starting a different upload.");
         }
 
         const initResponse = await fetchWithTimeout("/api/videos/upload/init", {
@@ -445,11 +477,9 @@ export function VideoUploadForm() {
                   finish(() => reject(new Error(`Part ${part.partNumber} failed (HTTP ${xhr.status}).`)));
                   return;
                 }
-                const responseEtag = xhr.getResponseHeader("ETag");
-                if (!responseEtag) {
-                  finish(() => reject(new Error("Backblaze did not expose the ETag header. Check bucket CORS settings.")));
-                  return;
-                }
+                // ETag exposure is optional across browsers. The server verifies
+                // every uploaded part directly with Backblaze during completion.
+                const responseEtag = xhr.getResponseHeader("ETag") || "";
                 finish(() => resolve(responseEtag));
               };
               xhr.onerror = () => finish(() => reject(new Error(`Network error uploading part ${part.partNumber}.`)));
@@ -520,7 +550,11 @@ export function VideoUploadForm() {
         body: JSON.stringify({
           videoId: initializedVideoId,
           uploadId: multipartUploadId,
-          parts: uploadedParts.sort((a, b) => a.partNumber - b.partNumber),
+          // If any browser ETag is hidden, let the server obtain and verify
+          // the complete part manifest directly from Backblaze.
+          parts: uploadedParts.every(part => Boolean(part.etag))
+            ? uploadedParts.sort((a, b) => a.partNumber - b.partNumber)
+            : [],
           subtitles,
           chapters: normalizedChapters.map((chapter, position) => ({
             title: chapter.title,
@@ -679,8 +713,8 @@ export function VideoUploadForm() {
       </label>
 
       <label className="text-sm text-slate-300 md:col-span-2">Description <span className="text-red-300">*</span>
-        <textarea required maxLength={5000} rows={4} value={description} onChange={e => setDescription(e.target.value)} placeholder="Tell viewers what your video is about. Avoid sharing private personal information." className="mt-1 w-full rounded-lg border border-white/10 bg-[#090f1d] p-3 text-white outline-none focus:border-cyan-300/60" />
-        <span className="text-[11px] text-slate-500">{description.length}/5,000 characters</span>
+        <textarea required maxLength={20000} rows={6} value={description} onChange={e => setDescription(e.target.value)} placeholder="Tell viewers what your video is about. You can include useful links. Avoid sharing private personal information." className="mt-1 w-full rounded-lg border border-white/10 bg-[#090f1d] p-3 text-white outline-none focus:border-cyan-300/60" />
+        <span className="text-[11px] text-slate-500">{description.length.toLocaleString()}/20,000 characters</span>
       </label>
 
 
@@ -826,9 +860,17 @@ export function VideoUploadForm() {
               className="mt-1 w-full rounded-lg border border-white/10 bg-[#090f1d] p-3 text-white" />
           </label>
           <label className="text-sm text-slate-300">Recording location
-            <input value={recordingLocation} onChange={e => setRecordingLocation(e.target.value)}
-              maxLength={160} placeholder="Optional location"
+            <input list="vt-recording-location-options" value={recordingLocation}
+              onChange={e => setRecordingLocation(e.target.value)}
+              maxLength={160} placeholder="Type or select a recording location"
               className="mt-1 w-full rounded-lg border border-white/10 bg-[#090f1d] p-3 text-white" />
+            <datalist id="vt-recording-location-options">
+              <option value="Karachi, Sindh, Pakistan" />
+              <option value="Buffer Zone, Sector 15-A, Sector 15A2, 3rd Road, R852, Karachi, Sindh, Pakistan" />
+            </datalist>
+            <span className="mt-1 block text-[11px] text-slate-500">
+              Optional. Choose a suggestion or enter your own location. Check this field before publishing.
+            </span>
           </label>
         </div>
 
@@ -1005,29 +1047,6 @@ export function VideoUploadForm() {
 
 
 
-      <div className="md:col-span-2">
-        <button type="submit" disabled={busy || !file} className="rounded-lg bg-cyan-300 px-6 py-3 text-sm font-bold text-slate-950 transition hover:bg-cyan-200 disabled:cursor-not-allowed disabled:opacity-50">
-          {busy ? "Uploading…" : "Upload / Resume / Retry video"}
-        </button>
-        {busy && progress > 0 && (
-          <div className="mt-3 w-full" aria-live="polite">
-            <div className="h-3 w-full overflow-hidden rounded-full bg-slate-700">
-              <div
-                className="h-full rounded-full bg-cyan-300 transition-[width] duration-150"
-                style={{ width: `${progress}%` }}
-              />
-            </div>
-            <p className="mt-1 text-xs text-slate-300">{progress}% uploaded</p>
-          </div>
-        )}
-        {busy && uploading && (
-          <button type="button" onClick={cancelUpload}
-            className="mt-3 rounded-lg border border-red-400/50 px-4 py-2 text-sm text-red-300 hover:bg-red-400/10">
-            Cancel upload
-          </button>
-        )}
-        {message && <p role="status" className="mt-3 break-words text-sm text-cyan-200">{message}</p>}
-      </div>
       </>}
       <div className="md:col-span-2 flex flex-wrap items-center justify-between gap-3">
         <button type="button" disabled={busy || wizardStep === 1}
@@ -1035,11 +1054,40 @@ export function VideoUploadForm() {
           className="rounded-lg border border-white/15 px-5 py-3 text-sm text-slate-200 disabled:opacity-40">
           Back
         </button>
+
         {wizardStep < 4 && (
           <button type="button" disabled={busy} onClick={advanceWizard}
             className="rounded-lg bg-cyan-300 px-6 py-3 text-sm font-bold text-slate-950 disabled:opacity-50">
             Continue
           </button>
+        )}
+
+        {wizardStep === 4 && (
+          <div className="w-full">
+            <button type="submit" disabled={busy || !file}
+              className="rounded-lg bg-cyan-300 px-6 py-3 text-sm font-bold text-slate-950 transition hover:bg-cyan-200 disabled:cursor-not-allowed disabled:opacity-50">
+              {busy ? "Uploading…" : uploadType === "SHORT" ? "Upload Short" : "Upload Video"}
+            </button>
+
+            {busy && progress > 0 && (
+              <div className="mt-3 w-full" aria-live="polite">
+                <div className="h-3 w-full overflow-hidden rounded-full bg-slate-700">
+                  <div className="h-full rounded-full bg-cyan-300 transition-[width] duration-150"
+                    style={{ width: `${progress}%` }} />
+                </div>
+                <p className="mt-1 text-xs text-slate-300">{progress}% uploaded</p>
+              </div>
+            )}
+
+            {busy && uploading && (
+              <button type="button" onClick={cancelUpload}
+                className="mt-3 rounded-lg border border-red-400/50 px-4 py-2 text-sm text-red-300 hover:bg-red-400/10">
+                Cancel upload
+              </button>
+            )}
+
+            {message && <p role="status" className="mt-3 break-words text-sm text-cyan-200">{message}</p>}
+          </div>
         )}
       </div>
     </form>

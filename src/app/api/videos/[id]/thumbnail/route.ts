@@ -10,6 +10,8 @@ import {
   withTransientRetry,
 } from "@/lib/platform-incidents";
 
+export const runtime = "nodejs";
+
 export async function GET(
   _request: Request,
   context: { params: Promise<{ id: string }> }

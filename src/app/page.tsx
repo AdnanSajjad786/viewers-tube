@@ -5,6 +5,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { authClient } from "@/lib/auth-client";
 import NativeVideoCarousel from "@/app/components/native-video-carousel";
+import { NativeVideoPlayer } from "@/app/watch/native-video-player";
+import { WatchPageActions } from "@/app/watch/watch-page-actions";
+import { WatchInteractions } from "@/app/watch/watch-interactions";
 import PublicPodcastsSection from "@/app/components/public-podcasts-section";
 import PublicPostsSection from "@/app/components/public-posts-section";
 
@@ -19,6 +22,22 @@ type Video = {
   provider: string;
 };
 
+type ExternalVideoSelection = Pick<Video, "id" | "title" | "creator" | "provider">;
+
+function providerEmbedUrl(video: ExternalVideoSelection) {
+  const id = encodeURIComponent(video.id);
+  switch (video.provider.toLowerCase()) {
+    case "youtube":
+      return `https://www.youtube-nocookie.com/embed/${id}`;
+    case "vimeo":
+      return `https://player.vimeo.com/video/${id}`;
+    case "dailymotion":
+      return null;
+    default:
+      return null;
+  }
+}
+
 function watchHref(v: Video) {
   const params = new URLSearchParams({
     provider: v.provider,
@@ -29,7 +48,131 @@ function watchHref(v: Video) {
   return `/watch?${params.toString()}`;
 }
 
-const categories = ["For you","Technology","Gaming","Music","Education","Documentary","Travel","Creativity","Bollywood Movies Full","Hollywood Movies Full","18+ (TXXX.porn)"];
+const categoryDirectory = [
+  {
+    name: "Music",
+    subcategories: [
+      "Bollywood Songs", "Hollywood Songs", "English Songs",
+      "Punjabi Songs", "Urdu Songs", "Hindi Songs",
+      "Islamic Nasheeds", "Qawwali", "Classical Music",
+      "Instrumental Music", "Remix & DJ", "Live Concerts",
+      "Old Songs", "Latest Songs"
+    ]
+  },
+  {
+    name: "Movies",
+    subcategories: [
+      "Bollywood Movies Full", "Hollywood Movies Full",
+      "South Indian Movies", "Punjabi Movies",
+      "Urdu Movies", "Hindi Movies", "English Movies",
+      "Action Movies", "Comedy Movies", "Romance Movies",
+      "Thriller & Mystery Movies", "Horror Movies",
+      "Animated Movies", "Classic Movies", "Short Films"
+    ]
+  },
+  { name: "For you", subcategories: [] },
+  {
+    name: "Technology",
+    subcategories: [
+      "Artificial Intelligence", "Computers & Laptops",
+      "Mobile Phones", "Software & Apps", "Programming & Coding",
+      "Cybersecurity", "Science & Innovation", "Gadgets & Reviews"
+    ]
+  },
+  {
+    name: "Gaming",
+    subcategories: [
+      "Mobile Gaming", "PC Gaming", "PlayStation", "Xbox",
+      "Game Reviews", "Gaming Tutorials", "Esports", "Live Gameplay"
+    ]
+  },
+  {
+    name: "Education",
+    subcategories: [
+      "Online Courses", "School Education", "University Education",
+      "English Learning", "Mathematics", "Science", "History",
+      "Career Guidance", "Professional Skills", "Exam Preparation"
+    ]
+  },
+  {
+    name: "Islamic",
+    subcategories: [
+      "Quran Recitation", "Quran Translation", "Tafseer", "Hadith",
+      "Islamic Lectures", "Seerah", "Islamic History", "Naats",
+      "Nasheeds", "Ramadan", "Hajj & Umrah",
+      "Islamic Questions & Answers"
+    ]
+  },
+  {
+    name: "News",
+    subcategories: [
+      "Pakistan News", "International News", "Breaking News",
+      "Politics", "Business & Economy", "Technology News",
+      "Sports News", "Science News", "Weather", "Current Affairs"
+    ]
+  },
+  {
+    name: "Kids & Children",
+    subcategories: [
+      "Cartoons", "Nursery Rhymes", "Kids Songs", "ABC & Numbers",
+      "Educational Videos for Kids", "Moral Stories",
+      "Islamic Stories for Kids", "Science for Kids",
+      "Drawing & Coloring", "Family-Friendly Videos"
+    ]
+  },
+  {
+    name: "Documentary",
+    subcategories: [
+      "Nature & Wildlife", "History Documentaries",
+      "Science Documentaries", "Space", "Biography",
+      "World Cultures", "Technology Documentaries",
+      "True Stories", "Environment"
+    ]
+  },
+  {
+    name: "Travel",
+    subcategories: [
+      "Pakistan Tourism", "International Tourism", "City Tours",
+      "Beaches & Islands", "Mountains", "Hotels & Resorts",
+      "Food Travel", "Travel Vlogs", "Budget Travel", "Adventure Travel"
+    ]
+  },
+  {
+    name: "Road Maps & Navigation",
+    subcategories: [
+      "Pakistan Road Maps", "International Road Maps",
+      "Google Maps Tutorials", "Driving Directions",
+      "Highways & Motorways", "Traffic Updates", "Road Trips",
+      "Public Transport Routes", "Geography & Maps"
+    ]
+  },
+  {
+    name: "Health & Wellness",
+    subcategories: [
+      "General Health Education", "Fitness & Exercise",
+      "Nutrition & Diet", "Mental Wellbeing", "First Aid Education",
+      "Medical Awareness", "Healthy Lifestyle", "Yoga & Meditation",
+      "Public Health"
+    ]
+  },
+  {
+    name: "Creativity",
+    subcategories: [
+      "Photography", "Video Editing", "Graphic Design", "Animation",
+      "Digital Art", "DIY & Crafts", "Architecture & Design",
+      "Writing & Storytelling"
+    ]
+  },
+  {
+    name: "Sex Education",
+    subcategories: [
+      "Reproductive Health", "Puberty Education", "Human Biology",
+      "Relationship Education", "Consent & Personal Safety",
+      "Family Planning", "Sexual Health Awareness",
+      "Medical Questions & Answers"
+    ]
+  }
+] as const;
 const providers = ["All platforms","YouTube","Vimeo","Dailymotion"];
 const countries = ["Worldwide","USA","UK","France","Japan","Korea"];
 const languages = ["All languages","English","French","Arabic"];
@@ -164,9 +307,26 @@ export default function Home() {
             : { href: "/account", label: "Open your account ↗" };
   const [nativeVideos, setNativeVideos] = useState<Array<{
     id: string; title: string; creator: string; thumbnail?: string | null;
-    description?: string | null; ownerType?: string; provider: string;
+    description?: string | null; commentsEnabled: boolean; ownerType?: string; provider: string;
   }>>([]);
   const [nativeLoading, setNativeLoading] = useState(true);
+  const [selectedNativeVideoId, setSelectedNativeVideoId] = useState("");
+  const [selectedExternalVideo, setSelectedExternalVideo] = useState<ExternalVideoSelection | null>(null);
+
+  function selectExternalVideo(video: ExternalVideoSelection) {
+    setSelectedExternalVideo(video);
+
+    if (video.provider.toLowerCase() === "dailymotion") {
+      window.open(
+        `https://www.dailymotion.com/video/${encodeURIComponent(video.id)}`,
+        "_blank",
+        "noopener,noreferrer"
+      );
+    }
+  }
+  const selectedNativeVideo = nativeVideos.find(video => video.id === selectedNativeVideoId)
+    ?? nativeVideos[0]
+    ?? null;
 
   useEffect(() => {
     const controller = new AbortController();
@@ -192,6 +352,11 @@ export default function Home() {
         }
 
         setNativeVideos(data.items);
+        setSelectedNativeVideoId(current =>
+          data.items.some((video: { id: string }) => video.id === current)
+            ? current
+            : (data.items[0]?.id ?? "")
+        );
       } catch (error) {
         if (error instanceof Error && error.name !== "AbortError") {
           console.error("Native library could not load:", error.message);
@@ -235,7 +400,17 @@ export default function Home() {
     return () => controller.abort();
   }, [session?.user?.id]);
   const [query, setQuery] = useState("");
+  const [submittedQuery, setSubmittedQuery] = useState("");
+  const [searchEnabled, setSearchEnabled] = useState(false);
+  const [searchVersion, setSearchVersion] = useState(0);
   const [showSearchSuggestions, setShowSearchSuggestions] = useState(false);
+
+  function submitSearch(value: string = query) {
+    setSubmittedQuery(value.trim());
+    setSearchEnabled(true);
+    setSearchVersion(current => current + 1);
+    setShowSearchSuggestions(false);
+  }
 
   const popularSearches = [
     "Hollywood latest movies",
@@ -276,17 +451,26 @@ export default function Home() {
 
   function chooseSearchSuggestion(value: string) {
     setQuery(value);
-    setShowSearchSuggestions(false);
+    submitSearch(value);
   }
 
-  const [category, setCategory] = useState("For you");
+  const [category, setCategory] = useState("Music");
+  const [expandedCategory, setExpandedCategory] = useState("");
   const [provider, setProvider] = useState("All platforms");
   const [country, setCountry] = useState("Worldwide");
   const [language, setLanguage] = useState("All languages");
+
+  function selectCategory(value: string) {
+    setCategory(value);
+    setSubmittedQuery(query.trim());
+    setSearchEnabled(true);
+    setSearchVersion(current => current + 1);
+    setShowSearchSuggestions(false);
+  }
   const [translated, setTranslated] = useState(false);
   const [translatedTitles, setTranslatedTitles] = useState<Record<string, string>>({});
   const [videos, setVideos] = useState<Video[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [adultGateOpen, setAdultGateOpen] = useState(false);
   const [myChannel, setMyChannel] = useState<{title:string;thumbnail:string;url:string} | null>(null);
@@ -318,44 +502,61 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
+    if (!searchEnabled) return;
+
     const controller = new AbortController();
+    let active = true;
+    let timedOut = false;
+    let requestTimeout: ReturnType<typeof setTimeout> | undefined;
 
     const timer = setTimeout(async () => {
       setLoading(true);
       setError("");
 
       const params = new URLSearchParams({
-        q: query,
+        q: submittedQuery,
         category: category === "For you" ? "" : category,
         country: country === "Worldwide" ? "" : country,
         language: language === "All languages" ? "" : language,
         provider
       });
 
+      requestTimeout = setTimeout(() => {
+        timedOut = true;
+        controller.abort();
+      }, 20000);
+
       try {
         const response = await fetch(`/api/search?${params.toString()}`, {
           signal: controller.signal
         });
         const data = await response.json();
-
         if (!response.ok) throw new Error(data.error || "Search failed.");
-
-        setVideos(data.items || []);
+        if (active) {
+          setVideos(Array.isArray(data.items) ? data.items : []);
+        }
       } catch (err) {
-        if (err instanceof Error && err.name !== "AbortError") {
-          setError(err.message);
+        if (active && (timedOut || !(err instanceof Error && err.name === "AbortError"))) {
+          setError(
+            timedOut
+              ? "Search took too long. Please try again."
+              : err instanceof Error ? err.message : "Search failed. Please try again."
+          );
           setVideos([]);
         }
       } finally {
-        if (!controller.signal.aborted) setLoading(false);
+        if (active) setLoading(false);
+        if (requestTimeout) clearTimeout(requestTimeout);
       }
     }, 500);
 
     return () => {
+      active = false;
       clearTimeout(timer);
+      if (requestTimeout) clearTimeout(requestTimeout);
       controller.abort();
     };
-  }, [query, category, provider, country, language]);
+  }, [searchEnabled, submittedQuery, searchVersion, category, provider, country, language]);
 
 
   useEffect(() => {
@@ -425,6 +626,24 @@ export default function Home() {
         </div>
       </header>
 
+      <nav className="environment-links" aria-label="Viewers Tube environments">
+        <span className="environment-links-label">ENVIRONMENTS</span>
+        <a href="http://localhost:3001" target="_blank" rel="noopener noreferrer">
+          <span className="environment-status environment-status-local" />
+          Local development
+        </a>
+        <a href="http://localhost:8787" target="_blank" rel="noopener noreferrer">
+          <span className="environment-status environment-status-preview" />
+          Cloudflare preview
+        </a>
+        <a href="https://web.adnansajjadnew786.workers.dev/" target="_blank" rel="noopener noreferrer">
+          <span className="environment-status environment-status-live" />
+          Live production
+        </a>
+      </nav>
+
+
+
 
 
       <section className="hero" id="discover">
@@ -480,8 +699,8 @@ export default function Home() {
               }}
               onFocus={() => setShowSearchSuggestions(true)}
               onKeyDown={e => {
-                if (e.key === "Enter" || e.key === "Escape")
-                  setShowSearchSuggestions(false);
+                if (e.key === "Enter") submitSearch();
+                if (e.key === "Escape") setShowSearchSuggestions(false);
               }}
               placeholder="Search Hollywood movies, Indian songs, gaming and more..."
             />
@@ -494,7 +713,7 @@ export default function Home() {
             <button
               type="button"
               className="quick-search-submit"
-              onClick={() => setShowSearchSuggestions(false)}
+              onClick={() => submitSearch()}
             >Search ↗</button>
             <SearchSuggestions
               visible={showSearchSuggestions}
@@ -509,12 +728,152 @@ export default function Home() {
         </div>
       </section>
 
-      <NativeVideoCarousel videos={nativeVideos} loading={nativeLoading} />
+
+      <section className="home-featured-player-section" aria-label="Featured Viewers Tube video player">
+  <div className="home-inline-player-heading">
+    <span className="home-featured-player-eyebrow">VIEWERS TUBE PLAYER</span>
+    <h2>Watch videos <span>right here.</span></h2>
+    <p>Play selected videos directly in the central homepage player.</p>
+  </div>
+  <div className="home-inline-player-frame">
+    {selectedExternalVideo ? (
+      providerEmbedUrl(selectedExternalVideo) ? (
+        <iframe
+          key={`${selectedExternalVideo.provider}-${selectedExternalVideo.id}`}
+          src={providerEmbedUrl(selectedExternalVideo) ?? undefined}
+          title={`${selectedExternalVideo.title} — ${selectedExternalVideo.provider}`}
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowFullScreen
+          referrerPolicy="strict-origin-when-cross-origin"
+          style={{ display: "block", width: "100%", aspectRatio: "16 / 9", border: 0, background: "#000" }}
+        />
+      ) : (
+        <div className="home-inline-player-empty">
+          {selectedExternalVideo.provider.toLowerCase() === "dailymotion" ? (
+            <>
+              <strong>Dailymotion playback opens on Dailymotion.</strong>
+              <p>This video is available externally because embedded playback is not configured for this account.</p>
+              <a
+                href={`https://www.dailymotion.com/video/${encodeURIComponent(selectedExternalVideo.id)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="join-button"
+              >
+                Watch on Dailymotion ↗
+              </a>
+            </>
+          ) : (
+            "This video provider cannot be embedded in the homepage player."
+          )}
+        </div>
+      )
+    ) : selectedNativeVideo ? (
+      <NativeVideoPlayer videoId={selectedNativeVideo.id} />
+    ) : (
+      <div className="home-inline-player-empty">
+        {nativeLoading ? "Loading Viewers Tube videos..." : "No public Viewers Tube videos are available yet."}
+      </div>
+    )}
+  </div>
+  {selectedExternalVideo && (
+    <div className="home-inline-player-caption" style={{ marginTop: 12 }}>
+      <strong>{selectedExternalVideo.title}</strong>
+      <span>{selectedExternalVideo.creator} · {selectedExternalVideo.provider}</span>
+    </div>
+  )}
+  {!selectedExternalVideo && selectedNativeVideo && (
+    <details className="home-inline-player-details" open>
+      <summary className="home-inline-player-details-toggle">
+        <span>Video details &amp; controls</span>
+      </summary>
+      <div className="home-inline-player-details-content">
+        <div className="home-inline-player-caption">
+          <strong>{selectedNativeVideo.title}</strong>
+          <span>{selectedNativeVideo.creator} · Selected Viewers Tube video</span>
+        </div>
+        <WatchPageActions
+          key={`watch-actions-${selectedNativeVideo.id}`}
+          title={selectedNativeVideo.title}
+          shareUrl={`/watch?provider=viewers_tube&id=${encodeURIComponent(selectedNativeVideo.id)}`}
+        />
+        <WatchInteractions
+          key={`watch-interactions-${selectedNativeVideo.id}`}
+          videoId={selectedNativeVideo.id}
+          title={selectedNativeVideo.title}
+          creator={selectedNativeVideo.creator}
+          description={selectedNativeVideo.description}
+          commentsEnabled={selectedNativeVideo.commentsEnabled}
+        />
+      </div>
+      <style jsx>{`
+        .home-inline-player-details {
+          margin-top: 12px;
+          min-width: 0;
+          border: 1px solid rgba(160, 175, 195, .28);
+          border-radius: 14px;
+          background: rgba(255, 255, 255, .035);
+          overflow: hidden;
+        }
+        .home-inline-player-details-toggle {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          padding: 13px 16px;
+          cursor: pointer;
+          list-style: none;
+          font-weight: 700;
+          font-size: 14px;
+          color: inherit;
+          user-select: none;
+        }
+        .home-inline-player-details-toggle::-webkit-details-marker {
+          display: none;
+        }
+        .home-inline-player-details-toggle::after {
+          content: "+ Expand";
+          flex: 0 0 auto;
+          padding: 5px 11px;
+          border: 1px solid rgba(160, 175, 195, .35);
+          border-radius: 999px;
+          font-size: 12px;
+          font-weight: 600;
+        }
+        .home-inline-player-details[open] > .home-inline-player-details-toggle::after {
+          content: "− Minimize";
+        }
+        .home-inline-player-details-toggle:hover {
+          background: rgba(255, 255, 255, .055);
+        }
+        .home-inline-player-details-content {
+          padding: 0 14px 12px;
+          min-width: 0;
+        }
+        @media (max-width: 560px) {
+          .home-inline-player-details-toggle {
+            padding: 11px 12px;
+            font-size: 13px;
+          }
+          .home-inline-player-details-content {
+            padding: 0 9px 10px;
+          }
+        }
+      `}</style>
+    </details>
+  )}
+</section>
+
+<NativeVideoCarousel
+  videos={nativeVideos}
+  loading={nativeLoading}
+  activeVideoId={selectedNativeVideo?.id ?? ""}
+  onSelect={video => { setSelectedExternalVideo(null); setSelectedNativeVideoId(video.id); }}
+/>
 
       <PublicPodcastsSection />
 
       <section className="content-section" id="trending">
-        <div className="section-heading"><div><div className="eyebrow">YOUR WORLD OF VIDEO</div><h2>Discover <span>something new.</span></h2></div><span className="result-count">{loading ? "Searching..." : `${videos.length} videos`}</span></div>
+        <div className="section-heading"><div><div className="eyebrow">YOUR WORLD OF VIDEO</div><h2>Discover <span>something new.</span></h2></div><span className="result-count">{!searchEnabled ? "Ready to explore" : loading ? "Searching..." : `${videos.length} videos`}</span></div>
 
         <div className="search-panel">
           <div className="search-box main-search-box">
@@ -527,8 +886,8 @@ export default function Home() {
               }}
               onFocus={() => setShowSearchSuggestions(true)}
               onKeyDown={e => {
-                if (e.key === "Enter" || e.key === "Escape")
-                  setShowSearchSuggestions(false);
+                if (e.key === "Enter") submitSearch();
+                if (e.key === "Escape") setShowSearchSuggestions(false);
               }}
               placeholder="Search YouTube, Vimeo and Dailymotion videos, creators, topics..."
             />
@@ -549,7 +908,90 @@ export default function Home() {
           <div className="translation-note">{translated ? `Translating titles into ${language === "All languages" ? "English" : language}.` : "Live search powered by YouTube, Vimeo and Dailymotion. Results appear in their original language."}</div>
         </div>
 
-        <div className="category-row">{categories.map(c=><button key={c} onClick={()=>c==="18+ (TXXX.porn)"?setAdultGateOpen(true):setCategory(c)} className={category===c?"category selected":"category"}>{c}</button>)}</div>
+        <div className="category-directory" aria-label="Video categories">
+          {categoryDirectory.map(group => {
+            const categoryIcon = ({
+              "Music": "♫",
+              "Movies": "▣",
+              "For you": "✦",
+              "Technology": "⌘",
+              "Gaming": "🎮",
+              "Education": "🎓",
+              "Islamic": "☪",
+              "News": "▤",
+              "Kids & Children": "🧸",
+              "Documentary": "🎬",
+              "Travel": "✈",
+              "Road Maps & Navigation": "🧭",
+              "Health & Wellness": "♡",
+              "Creativity": "✎",
+              "Sex Education": "📘"
+            } as Record<string, string>)[group.name] || "✦";
+
+            const active = category === group.name ||
+              group.subcategories.some(item => item === category);
+            const expanded = expandedCategory === group.name;
+
+            return (
+              <div className="category-group" key={group.name}>
+                <button
+                  type="button"
+                  className={`category category-parent${active ? " selected" : ""}`}
+                  aria-expanded={group.subcategories.length ? expanded : undefined}
+                  onClick={() => {
+                    // Every parent category must update the actual search category.
+                    // This refreshes YouTube, Vimeo and Dailymotion together.
+                    selectCategory(group.name);
+
+                    if (group.name === "For you" || !group.subcategories.length) {
+                      setExpandedCategory("");
+                      return;
+                    }
+
+                    setExpandedCategory(current =>
+                      current === group.name ? "" : group.name
+                    );
+                  }}
+                >
+                  <span className="category-icon" aria-hidden="true">
+                    {categoryIcon}
+                  </span>
+                  <span className="category-label">{group.name}</span>
+                  {group.subcategories.length > 0 && (
+                    <span className="category-chevron">
+                      {expanded ? "−" : "+"}
+                    </span>
+                  )}
+                </button>
+
+                {expanded && group.subcategories.length > 0 && (
+                  <div className="category-subcategories">
+                    {group.subcategories.map(item => (
+                      <button
+                        type="button"
+                        key={item}
+                        className={`category category-child${category === item ? " selected" : ""}`}
+                        onClick={() => selectCategory(item)}
+                      >
+                        {item}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+
+          <button
+            type="button"
+            className="category category-parent adult-category"
+            onClick={() => setAdultGateOpen(true)}
+          >
+            <span className="category-icon" aria-hidden="true">🔞</span>
+            <span className="category-label">18+ Adult</span>
+            <span className="adult-external-mark">↗</span>
+          </button>
+        </div>
 
         {adultGateOpen && (
           <div role="dialog" aria-modal="true" aria-labelledby="adult-title" style={{position:"fixed",inset:0,zIndex:1000,background:"rgba(5,5,15,.94)",display:"flex",alignItems:"center",justifyContent:"center",padding:24}}>
@@ -564,15 +1006,25 @@ export default function Home() {
           </div>
         )}
 
+        {!searchEnabled && !loading && (
+          <div className="empty-state">
+            <strong>Ready to discover videos</strong>
+            <p>Enter a search above or choose a category to find videos across your selected platforms.</p>
+          </div>
+        )}
         {error && <div className="empty-state"><strong>Search notice</strong><p>{error}</p></div>}
         {loading && <div className="empty-state"><strong>Finding videos...</strong><p>Searching YouTube for your selection.</p></div>}
 
         {!loading && !error && videos.length > 0 && (
-          <div className="provider-sections">
-            {(provider === "All platforms" ? providers.slice(1) : [provider]).map(platform => {
-              const platformVideos = videos.filter(v => v.provider === platform);
+          <div className="provider-carousel-list">
+            {(["YouTube", "Vimeo", "Dailymotion"] as const).map(platform => {
+              const platformVideos = videos
+                .filter(video => video.provider === platform)
+                .slice(0, 12);
+
               if (!platformVideos.length) return null;
 
+              const platformKey = platform.toLowerCase();
               const logo = platform === "YouTube"
                 ? "https://cdn.simpleicons.org/youtube/FF0033"
                 : platform === "Vimeo"
@@ -580,32 +1032,142 @@ export default function Home() {
                   : "https://cdn.simpleicons.org/dailymotion/FFFFFF";
 
               return (
-                <section className={`provider-section provider-section-${platform.toLowerCase()}`} key={platform}>
-                  <div className="provider-section-heading">
-                    <div className="provider-section-brand">
-                      <Image src={logo} alt={`${platform} logo`} width={30} height={30} unoptimized />
+                <section
+                  className={`provider-carousel-section provider-carousel-${platformKey}`}
+                  key={platform}
+                >
+                  <div className="provider-carousel-heading">
+                    <div className="provider-carousel-brand">
+                      <Image
+                        src={logo}
+                        alt={`${platform} logo`}
+                        width={32}
+                        height={32}
+                        unoptimized
+                      />
                       <div>
                         <h3>{platform}</h3>
                         <p>Discover videos on {platform}</p>
                       </div>
                     </div>
-                    <span className="provider-section-count">{platformVideos.length} videos</span>
+
+                    <div className="provider-carousel-controls">
+                      <span>{platformVideos.length} / 12 videos</span>
+                      <button
+                        type="button"
+                        aria-label={`Scroll ${platform} videos left`}
+                        onClick={() =>
+                          document.getElementById(`provider-carousel-${platformKey}`)
+                            ?.scrollBy({ left: -600, behavior: "smooth" })
+                        }
+                      >
+                        ‹
+                      </button>
+                      <button
+                        type="button"
+                        aria-label={`Scroll ${platform} videos right`}
+                        onClick={() =>
+                          document.getElementById(`provider-carousel-${platformKey}`)
+                            ?.scrollBy({ left: 600, behavior: "smooth" })
+                        }
+                      >
+                        ›
+                      </button>
+                    </div>
                   </div>
-                  <div className="video-grid">
+
+                  <div
+                    className="provider-carousel-track"
+                    id={`provider-carousel-${platformKey}`}
+                    aria-label={`${platform} video carousel`}
+                  >
                     {platformVideos.map((v, i) => (
-                      <article className="video-card" key={`${v.provider}-${v.id}`}>
-                        <a href={watchHref(v)} className={`video-art art-${["one","two","three","four","five","six","seven","eight"][i%8]}`} style={{display:"block",position:"relative"}}>
-                          {v.thumbnail && <Image src={v.thumbnail} alt={v.title} fill sizes="(max-width: 650px) 100vw, 25vw" unoptimized style={{objectFit:"cover"}}/>}
-                          <span className={`video-tag provider-tag provider-${v.provider.toLowerCase()}`} style={{zIndex:1}}>{v.provider}</span>
-                          <span className="art-number" style={{zIndex:1}}>0{i+1}</span>
+                      <article
+                        className="video-card provider-carousel-card"
+                        key={`${v.provider}-${v.id}`}
+                      >
+                        <a
+                          href={watchHref(v)}
+                          onClick={event => {
+                            event.preventDefault();
+                            selectExternalVideo({
+                              id: v.id,
+                              title: v.title,
+                              creator: v.creator,
+                              provider: v.provider
+                            });
+                          }}
+                          className={`video-art art-${["one","two","three","four","five","six","seven","eight"][i % 8]}`}
+                          style={{display:"block",position:"relative"}}
+                        >
+                          {v.thumbnail && (
+                            <Image
+                              src={v.thumbnail}
+                              alt={v.title}
+                              fill
+                              sizes="(max-width: 650px) 75vw, 300px"
+                              unoptimized
+                              style={{objectFit:"cover"}}
+                            />
+                          )}
+                          <span
+                            className={`video-tag provider-tag provider-${platformKey}`}
+                            style={{zIndex:1}}
+                          >
+                            {platform}
+                          </span>
+                          <span className="art-number" style={{zIndex:1}}>
+                            {String(i + 1).padStart(2, "0")}
+                          </span>
                           <span className="art-play" style={{zIndex:1}}>▶</span>
                         </a>
+
                         <div className="video-info">
-                          <div className="creator-avatar">{v.creator.charAt(0)}</div>
+                          <div className="creator-avatar">
+                            {v.creator.charAt(0)}
+                          </div>
                           <div className="video-text">
-                            <h3><a href={watchHref(v)}>{translated ? translatedTitles[v.id] || v.title : v.title}</a></h3>
+                            <h3>
+                              <a
+                                href={watchHref(v)}
+                                onClick={event => {
+                                  event.preventDefault();
+                                  selectExternalVideo({
+                                    id: v.id,
+                                    title: v.title,
+                                    creator: v.creator,
+                                    provider: v.provider
+                                  });
+                                }}
+                              >
+                                {translated ? translatedTitles[v.id] || v.title : v.title}
+                              </a>
+                            </h3>
+
+                            <details className="video-card-expand">
+                              <summary>
+                                <span className="expand-more">More details</span>
+                                <span className="expand-less">Less details</span>
+                              </summary>
+                              <p className="video-card-full-title">
+                                {translated ? translatedTitles[v.id] || v.title : v.title}
+                              </p>
+                            </details>
+
                             <p>{v.creator}</p>
-                            <small>{v.published ? new Date(v.published).toLocaleDateString() : "Video"} · <a href={v.url} target="_blank" rel="noopener noreferrer">Original ↗</a></small>
+                            <small>
+                              {v.published
+                                ? new Date(v.published).toLocaleDateString()
+                                : "Video"}
+                              {" · "}
+                              <a
+                                href={v.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                              >
+                                Original ↗
+                              </a>
+                            </small>
                           </div>
                         </div>
                       </article>
@@ -617,7 +1179,7 @@ export default function Home() {
           </div>
         )}
 
-        {!loading && !error && videos.length === 0 && (
+        {searchEnabled && !loading && !error && videos.length === 0 && (
           <div className="empty-state">
             <strong>
               {category === "Bollywood Movies Full" || category === "Hollywood Movies Full"
@@ -633,9 +1195,12 @@ export default function Home() {
               className="join-button"
               onClick={() => {
                 setQuery("");
+                setSubmittedQuery("");
                 setProvider("All platforms");
                 setCountry("Worldwide");
                 setLanguage("All languages");
+                setSearchEnabled(true);
+                setSearchVersion(current => current + 1);
               }}
             >
               Clear filters ↗
@@ -671,7 +1236,7 @@ export default function Home() {
         {!myChannelLoading && !myChannelError && myVideos.length > 0 && (
           <div className="video-grid">
             {myVideos.map((v,i)=><article className="video-card" key={v.id}>
-              <a href={watchHref(v)} className={`video-art art-${["one","two","three","four","five","six","seven","eight"][i%8]}`} style={{display:"block",position:"relative"}}>
+              <a href={watchHref(v)} onClick={event => { event.preventDefault(); selectExternalVideo({ id: v.id, title: v.title, creator: v.creator, provider: v.provider }); }} className={`video-art art-${["one","two","three","four","five","six","seven","eight"][i%8]}`} style={{display:"block",position:"relative"}}>
                 {v.thumbnail && <Image src={v.thumbnail} alt={v.title} fill sizes="(max-width: 650px) 100vw, 25vw" unoptimized style={{objectFit:"cover"}} />}
                 <span className="video-tag" style={{zIndex:1}}>YouTube</span>
                 <span className="art-number" style={{zIndex:1}}>{String(i+1).padStart(2,"0")}</span>
@@ -680,7 +1245,7 @@ export default function Home() {
               <div className="video-info">
                 <div className="creator-avatar">A</div>
                 <div className="video-text">
-                  <h3><a href={watchHref(v)}>{v.title}</a></h3>
+                  <h3><a href={watchHref(v)} onClick={event => { event.preventDefault(); selectExternalVideo({ id: v.id, title: v.title, creator: v.creator, provider: v.provider }); }}>{v.title}</a></h3>
                   <p>{v.creator}</p>
                   <small>{v.published ? new Date(v.published).toLocaleDateString() : "YouTube video"} · <a href={v.url} target="_blank" rel="noopener noreferrer">Original ↗</a></small>
                 </div>

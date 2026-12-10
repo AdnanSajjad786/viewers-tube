@@ -31,24 +31,43 @@ function publicBase(name: string, protocols: string[]) {
   } catch { return null; }
 }
 
-async function getLivePathNames() {
+async function getLivePathNames(): Promise<{
+  available: boolean;
+  paths: Set<string>;
+}> {
   // Never resolve localhost from the deployed Cloudflare Worker: it is the
   // Worker runtime, not the creator's MediaMTX host.
   const configuredBase = process.env.MEDIAMTX_API_URL?.trim();
   const base = (configuredBase || (process.env.NODE_ENV === "development"
     ? "http://127.0.0.1:9997"
     : "")).replace(/\/$/, "");
-  if (!base) return new Set<string>();
+
+  if (!base) return { available: false, paths: new Set<string>() };
+
   try {
     const response = await fetch(`${base}/v3/paths/list`, {
       cache: "no-store",
       signal: AbortSignal.timeout(1500),
     });
-    if (!response.ok) return new Set<string>();
-    const data = await response.json() as { items?: Array<{ name?: string; ready?: boolean }> };
-    return new Set((data.items || []).filter((item) => item.ready && item.name).map((item) => item.name as string));
+
+    if (!response.ok) {
+      return { available: false, paths: new Set<string>() };
+    }
+
+    const data = await response.json() as {
+      items?: Array<{ name?: string; ready?: boolean }>;
+    };
+
+    return {
+      available: true,
+      paths: new Set(
+        (data.items || [])
+          .filter((item) => item.ready && item.name)
+          .map((item) => item.name as string)
+      ),
+    };
   } catch {
-    return new Set<string>();
+    return { available: false, paths: new Set<string>() };
   }
 }
 
@@ -59,7 +78,7 @@ export async function GET() {
     const channel = await prisma.channel.findUnique({ where: { userId: user.id }, select: { id: true } });
     if (!channel && user.role !== "ADMIN") return NextResponse.json({ streams: [], message: "Create a creator channel before starting a live stream." });
 
-    const [streams, livePaths] = await Promise.all([
+    const [streams, mediaServer] = await Promise.all([
       prisma.liveStream.findMany({
         where: user.role === "ADMIN" ? {} : { channelId: channel!.id },
         orderBy: { createdAt: "desc" },
@@ -70,11 +89,12 @@ export async function GET() {
     ]);
 
     return NextResponse.json({
+      mediaServerStatus: mediaServer.available ? "available" : "unavailable",
       streams: streams.map((stream) => ({
         ...stream,
         createdAt: stream.createdAt.toISOString(),
         endedAt: stream.endedAt?.toISOString() || null,
-        isLive: stream.enabled && livePaths.has(stream.streamPath),
+        isLive: stream.enabled && mediaServer.paths.has(stream.streamPath),
         playbackUrl: publicBase("MEDIAMTX_HLS_PUBLIC_URL", ["https:"])
           ? `${publicBase("MEDIAMTX_HLS_PUBLIC_URL", ["https:"])}/${stream.streamPath}/index.m3u8`
           : "",
@@ -102,7 +122,17 @@ export async function POST(request: Request) {
       }, { status: 503 });
     }
 
-    const body = await request.json();
+    let body: Record<string, unknown>;
+    try {
+      const parsed: unknown = await request.json();
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+        return NextResponse.json({ error: "Invalid live stream request." }, { status: 400 });
+      }
+      body = parsed as Record<string, unknown>;
+    } catch {
+      return NextResponse.json({ error: "Request body must contain valid JSON." }, { status: 400 });
+    }
+
     const title = typeof body.title === "string" ? body.title.trim() : "";
     const description = typeof body.description === "string" ? body.description.trim() : "";
     const visibility = "PUBLIC" as const;
@@ -119,14 +149,23 @@ export async function POST(request: Request) {
 
     const publishUrl = `${rtmpBase}/${streamPath}?user=${encodeURIComponent(streamPath)}&pass=${encodeURIComponent(secret)}`;
 
-    await notifyUser({
-      userId: user.id,
-      type: "LIVE_STREAM_CREATED",
-      title: "Live stream created",
-      message: `Your live stream "${stream.title}" has been created and is ready to configure.`,
-      href: "/studio?tab=Live",
-      preference: "notifyLiveEvents",
-    });
+    // Notifications are best-effort: a delivery failure must not hide the
+    // one-time publishing URL after the stream has already been created.
+    try {
+      await notifyUser({
+        userId: user.id,
+        type: "LIVE_STREAM_CREATED",
+        title: "Live stream created",
+        message: `Your live stream "${stream.title}" has been created and is ready to configure.`,
+        href: "/studio?tab=Live",
+        preference: "notifyLiveEvents",
+      });
+    } catch (notificationError) {
+      console.warn(
+        "Live stream was created, but its notification could not be delivered.",
+        notificationError instanceof Error ? notificationError.message : "Unknown notification error"
+      );
+    }
 
     return NextResponse.json({
       stream: { ...stream, createdAt: stream.createdAt.toISOString() },

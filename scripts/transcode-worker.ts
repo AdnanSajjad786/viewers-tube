@@ -188,6 +188,8 @@ async function processJob(jobId: string) {
       console.log(`[${video.id}] Encoding ${height}p`);
 
       const maxRate = Math.max(250, Math.round(height * 3.5));
+      const encodeStartedAt = Date.now();
+
       await runFfmpeg([
         "-hide_banner", "-loglevel", "error", "-y",
         "-i", sourcePath,
@@ -213,8 +215,13 @@ async function processJob(jobId: string) {
         playlistPath,
       ]);
 
+      console.log(
+        `[${video.id}] ${height}p encoding completed in ${((Date.now() - encodeStartedAt) / 1000).toFixed(1)}s`
+      );
+
       const playlistKey = `${storageKey}.hls/${height}/index.m3u8`;
       const files = await readdir(outputDir);
+      const uploadStartedAt = Date.now();
 
       for (const name of files) {
         const path = join(outputDir, name);
@@ -231,6 +238,10 @@ async function processJob(jobId: string) {
             : "video/mp2t",
         }));
       }
+
+      console.log(
+        `[${video.id}] ${height}p uploaded ${files.length} files in ${((Date.now() - uploadStartedAt) / 1000).toFixed(1)}s`
+      );
 
       completed.push({
         height,

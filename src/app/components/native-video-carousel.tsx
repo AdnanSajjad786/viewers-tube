@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type NativeVideo = {
   id: string;
@@ -15,14 +15,37 @@ type NativeVideo = {
 export default function NativeVideoCarousel({
   videos,
   loading,
+  activeVideoId,
+  onSelect,
 }: {
   videos: NativeVideo[];
   loading: boolean;
+  activeVideoId?: string;
+  onSelect?: (video: NativeVideo) => void;
 }) {
   const [active, setActive] = useState(0);
   const startX = useRef<number | null>(null);
+  const activeCardRef = useRef<HTMLAnchorElement | null>(null);
+  const restoreActiveCardFocusRef = useRef(false);
 
-  function move(direction: number) {
+  const [previousActiveVideoId, setPreviousActiveVideoId] = useState(activeVideoId);
+
+  useEffect(() => {
+    if (!restoreActiveCardFocusRef.current) return;
+    restoreActiveCardFocusRef.current = false;
+    activeCardRef.current?.focus({ preventScroll: true });
+  }, [active]);
+
+  // Synchronize external homepage selection without an effect-driven state update.
+  if (activeVideoId !== previousActiveVideoId) {
+    setPreviousActiveVideoId(activeVideoId);
+    const selectedIndex = videos.findIndex(video => video.id === activeVideoId);
+    if (selectedIndex >= 0) setActive(selectedIndex);
+  }
+
+  function move(direction: number, restoreFocus = false) {
+    if (videos.length === 0) return;
+    if (restoreFocus) restoreActiveCardFocusRef.current = true;
     setActive((current) => (current + direction + videos.length) % videos.length);
   }
 
@@ -63,10 +86,10 @@ export default function NativeVideoCarousel({
             onKeyDown={(event) => {
               if (event.key === "ArrowLeft") {
                 event.preventDefault();
-                move(-1);
+                move(-1, true);
               } else if (event.key === "ArrowRight") {
                 event.preventDefault();
-                move(1);
+                move(1, true);
               }
             }}
             onPointerDown={(event) => {
@@ -96,9 +119,22 @@ export default function NativeVideoCarousel({
                 <a
                   key={`${video.id}-${offset}`}
                   className="native-card native-card-active"
-                  href={href(video)}
+                  ref={activeCardRef}
+                  href={onSelect ? undefined : href(video)}
+                  role={onSelect ? "button" : undefined}
+                  tabIndex={0}
                   style={style}
                   draggable={false}
+                  onClick={onSelect ? event => {
+                    event.preventDefault();
+                    onSelect(video);
+                  } : undefined}
+                  onKeyDown={onSelect ? event => {
+                    if (event.key === "Enter" || event.key === " ") {
+                      event.preventDefault();
+                      onSelect(video);
+                    }
+                  } : undefined}
                 >
                   <div className="native-thumb">
                     {video.thumbnail ? (
@@ -120,7 +156,11 @@ export default function NativeVideoCarousel({
                   type="button"
                   className="native-card"
                   style={style}
-                  onClick={() => setActive(index)}
+                  onClick={() => {
+                    restoreActiveCardFocusRef.current = true;
+                    setActive(index);
+                    onSelect?.(video);
+                  }}
                   aria-label={`Select ${video.title}`}
                 >
                   <div className="native-thumb">
@@ -175,7 +215,6 @@ export default function NativeVideoCarousel({
         .native-controls span { color:#aab2c5; font-size:13px; }
         @media(max-width:650px) { .native-stage { height:365px; } .native-card { height:310px; } .native-thumb { height:185px; } .native-library-heading { align-items:start; } }
         @media(max-width:420px) { .native-stage { height:330px; } .native-card { width:min(270px,76vw); height:292px; } .native-thumb { height:170px; } .native-controls { gap:16px; } }
-        @media(prefers-reduced-motion:reduce) { .native-card { transition:none; } }
         @media(prefers-reduced-motion:reduce) { .native-card { transition:none; } }
       `}</style>
     </section>

@@ -15,6 +15,8 @@ const TYPES: Record<string, string> = {
 };
 const MAX_SIZE = 5 * 1024 * 1024 * 1024;
 
+export const runtime = "nodejs";
+
 export async function POST(request: Request) {
   let client: ReturnType<typeof createB2Client> | undefined;
   try {

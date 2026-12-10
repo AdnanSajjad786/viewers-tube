@@ -10,6 +10,8 @@ import { S3Client, HeadObjectCommand, ListPartsCommand, CompleteMultipartUploadC
 const MULTIPART_PART_SIZE = 64 * 1024 * 1024;
 
 
+export const runtime = "nodejs";
+
 export async function POST(request: Request) {
   let client: S3Client | undefined;
 
@@ -119,7 +121,7 @@ export async function POST(request: Request) {
 
     if (!Number.isSafeInteger(partSize) || partSize < 5 * 1024 * 1024 ||
         expectedParts < 1 || expectedParts > 10000 ||
-        rawParts.length !== expectedParts) {
+        (rawParts.length !== 0 && rawParts.length !== expectedParts)) {
       return NextResponse.json({ error: "Multipart upload details are invalid." }, { status: 400 });
     }
 
@@ -202,25 +204,26 @@ export async function POST(request: Request) {
 
       const verifiedParts: { PartNumber: number; ETag: string }[] = [];
 
-      for (const submitted of submittedParts) {
-        const actual = actualParts.get(submitted.partNumber);
+      for (let partNumber = 1; partNumber <= expectedParts; partNumber++) {
+        const actual = actualParts.get(partNumber);
         const expectedSize = Math.min(
           partSize,
-          Number(video.sizeBytes) - ((submitted.partNumber - 1) * partSize)
+          Number(video.sizeBytes) - ((partNumber - 1) * partSize)
         );
+        const submitted = submittedParts[partNumber - 1];
 
         if (
           !actual ||
           actual.size !== expectedSize ||
-          normalizeETag(actual.etag) !== normalizeETag(submitted.etag)
+          (submitted && normalizeETag(actual.etag) !== normalizeETag(submitted.etag))
         ) {
           return NextResponse.json({
-            error: `Backblaze verification failed for part ${submitted.partNumber}.`,
+            error: `Backblaze verification failed for part ${partNumber}.`,
           }, { status: 400 });
         }
 
         verifiedParts.push({
-          PartNumber: submitted.partNumber,
+          PartNumber: partNumber,
           ETag: actual.etag,
         });
       }

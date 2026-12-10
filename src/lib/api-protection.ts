@@ -15,13 +15,37 @@ export function checkRateLimit(
   limit = 30,
   windowMs = 60_000,
 ) {
-  const forwarded = headers.get("x-forwarded-for");
-  const ip = forwarded?.split(",")[0]?.trim()
-    || headers.get("x-real-ip")
-    || "unknown";
+  if (headers.get("x-viewers-tube-edge-rate-limited") === "1") {
+    return { allowed: true, retryAfter: 0 };
+  }
+
+  // Cloudflare overwrites CF-Connecting-IP at its edge.
+  // Do not trust arbitrary client-supplied X-Forwarded-For values.
+  const candidateIp = headers.get("cf-connecting-ip")?.trim();
+  const ip = candidateIp &&
+    candidateIp.length <= 64 &&
+    !/[\\s,]/.test(candidateIp)
+      ? candidateIp
+      : "unknown";
 
   const key = `${bucket}:${ip}`;
   const now = Date.now();
+
+  // Keep the per-isolate map bounded and remove expired entries.
+  if (rates.size > 1000) {
+    for (const [rateKey, rateEntry] of rates) {
+      if (rateEntry.resetAt <= now) rates.delete(rateKey);
+    }
+
+    if (rates.size > 5000) {
+      const targetSize = 4000;
+      for (const rateKey of rates.keys()) {
+        if (rates.size <= targetSize) break;
+        rates.delete(rateKey);
+      }
+    }
+  }
+
   const entry = rates.get(key);
 
   if (!entry || entry.resetAt <= now) {

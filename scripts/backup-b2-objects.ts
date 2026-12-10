@@ -39,8 +39,29 @@ async function main() {
     }),
   });
 
-  const records: any[] = [];
-  const connectionsResult: any[] = [];
+  type BackupObjectRecord = {
+    connectionId: string;
+    bucket: string;
+    key: string;
+    size: number;
+    etag: string | null;
+    lastModified: string | null;
+    status: string;
+    sha256?: string;
+    error?: string;
+  };
+
+  type BackupConnectionSummary = {
+    id: string;
+    label: string | null;
+    bucket: string;
+    status: string;
+    result: string;
+    error?: string;
+  };
+
+  const records: BackupObjectRecord[] = [];
+  const connectionsResult: BackupConnectionSummary[] = [];
 
   const saveManifest = async (status: string) => {
     const temporary = resolve(destination, "manifest.json.tmp");
@@ -67,7 +88,7 @@ async function main() {
     });
 
     for (const connection of connections) {
-      const info: any = {
+      const info: BackupConnectionSummary = {
         id: connection.id,
         label: connection.label,
         bucket: connection.bucketName,

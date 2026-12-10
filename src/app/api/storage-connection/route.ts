@@ -1,7 +1,13 @@
 import { createB2Client, createB2ClientFromCredentials } from "@/lib/b2-client";
 import { NextRequest, NextResponse } from "next/server";
 import { headers } from "next/headers";
-import { ListObjectsV2Command } from "@aws-sdk/client-s3";
+import {
+  ListObjectsV2Command,
+  PutObjectCommand,
+  GetObjectCommand,
+  DeleteObjectCommand,
+} from "@aws-sdk/client-s3";
+import { randomUUID } from "node:crypto";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { encryptStorageSecret } from "@/lib/storage-crypto";
@@ -50,6 +56,8 @@ async function currentAccount() {
 
   return user;
 }
+
+export const runtime = "nodejs";
 
 export async function GET() {
   try {
@@ -131,6 +139,11 @@ export async function GET() {
     return NextResponse.json({
       connections,
       connection: connections[0] ?? null,
+    }, {
+      headers: {
+        "Cache-Control": "private, no-store",
+        "X-Content-Type-Options": "nosniff",
+      },
     });
   } catch {
     return NextResponse.json({ error: "Unable to load storage connections." }, { status: 500 });
@@ -179,11 +192,46 @@ export async function POST(request: NextRequest) {
     });
 
     try {
+      // Verify the permissions the application actually needs:
+      // list, write, read back, and remove a temporary object.
       await client.send(new ListObjectsV2Command({
         Bucket: bucketName,
         Prefix: prefix ? `${prefix}/` : undefined,
         MaxKeys: 1,
       }));
+
+      const probePrefix = prefix ? `${prefix}/${user.id}` : user.id;
+      const probeKey = `${probePrefix}/.viewers-tube-b2-check-${randomUUID()}.txt`;
+      const probeText = "viewers-tube-b2-connection-check";
+      const probeBody = new TextEncoder().encode(probeText);
+
+      await client.send(new PutObjectCommand({
+        Bucket: bucketName,
+        Key: probeKey,
+        Body: probeBody,
+        ContentType: "text/plain",
+      }));
+
+      try {
+        const readResult = await client.send(new GetObjectCommand({
+          Bucket: bucketName,
+          Key: probeKey,
+        }));
+
+        const readBytes = await readResult.Body?.transformToByteArray();
+        const readText = readBytes
+          ? new TextDecoder().decode(readBytes)
+          : "";
+
+        if (readText !== probeText) {
+          throw new Error("B2 read-back verification did not match the uploaded probe.");
+        }
+      } finally {
+        await client.send(new DeleteObjectCommand({
+          Bucket: bucketName,
+          Key: probeKey,
+        }));
+      }
     } catch (error: unknown) {
       const b2Error = error as {
         name?: string;
@@ -326,6 +374,11 @@ const claimed = await prisma.user.updateMany({
       success: true,
       message: "Backblaze bucket verified and securely connected.",
       connection,
+    }, {
+      headers: {
+        "Cache-Control": "private, no-store",
+        "X-Content-Type-Options": "nosniff",
+      },
     });
   } catch (error) {
     console.error("Storage connection error:", error instanceof Error ? error.message : "Unknown error");

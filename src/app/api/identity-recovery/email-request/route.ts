@@ -1,9 +1,23 @@
+import { isSameOriginRequest } from "@/lib/request-origin";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { auditRecovery, consumeRateLimit, getRecoverySession, hashEmailCode, newEmailCode, RecoveryAccountType } from "@/lib/identity-recovery";
 import { sendIdentityRecoveryCode } from "@/lib/email";
 
 export async function POST(request: NextRequest) {
+  // Browser-facing identity endpoint: reject missing or cross-origin requests.
+  const origin = request.headers.get("origin");
+  if (!origin || origin === "null" || !isSameOriginRequest(request)) {
+    return new Response("Forbidden", {
+      status: 403,
+      headers: {
+        "Cache-Control": "no-store",
+        "X-Content-Type-Options": "nosniff"
+      }
+    });
+  }
+
+
   const body = await request.json().catch(() => ({}));
   const type = body.accountType as RecoveryAccountType;
   if (type !== "ADMIN" && type !== "CREATOR") return NextResponse.json({ error: "Invalid recovery type." }, { status: 400 });

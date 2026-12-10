@@ -12,6 +12,8 @@ const TYPES = new Set(["video/mp4", "video/webm", "video/quicktime"]);
 const MAX_SIZE = 7 * 1024 * 1024 * 1024;
 const MULTIPART_PART_SIZE = 64 * 1024 * 1024;
 
+export const runtime = "nodejs";
+
 export async function POST(request: Request) {
   let client: S3Client | undefined;
   let initializedVideoId: string | undefined;
@@ -133,10 +135,10 @@ export async function POST(request: Request) {
         rawHashtags.some((tag: unknown) => typeof tag !== "string" || tag.length > 100)) {
       return NextResponse.json({ error: "Use up to 200 valid hashtags, with a combined maximum of 20,000 characters." }, { status: 400 });
     }
-    if (!title || title.length > 180 || !description || description.length > 5000 ||
+    if (!title || title.length > 180 || !description || description.length > 20000 ||
         category.length > 80 || language.length > 20 ||
         !["PUBLIC", "UNLISTED", "PRIVATE"].includes(visibility)) {
-      return NextResponse.json({ error: "Enter a title, description (maximum 5,000 characters), valid category, language and visibility." }, { status: 400 });
+      return NextResponse.json({ error: "Enter a title, description (maximum 20,000 characters), valid category, language and visibility." }, { status: 400 });
     }
     if (!TYPES.has(contentType) || !Number.isSafeInteger(size) || size < 1 || size > MAX_SIZE) {
       return NextResponse.json({ error: "Use an MP4, WebM or MOV video no larger than 7 GB." }, { status: 400 });

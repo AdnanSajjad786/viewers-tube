@@ -1,7 +1,9 @@
 // OpenNext generates this handler during the Cloudflare build.
+import { DurableObject } from "cloudflare:workers";
 import handler from "./.open-next/worker.js";
 
 type WorkerEnv = {
+  API_RATE_LIMITER: DurableObjectNamespace;
   UPLOAD_CLEANUP_SECRET?: string;
   SCHEDULED_PUBLISH_SECRET?: string;
 };
@@ -33,9 +35,166 @@ async function runInternalTask(
   console.log(`${label} completed:`, cron, result);
 }
 
+
+/**
+ * Persistent, globally coordinated API rate limiter.
+ * Each bucket/client pair is assigned its own Durable Object instance.
+ */
+export class ApiRateLimiter extends DurableObject {
+  async fetch(request: Request): Promise<Response> {
+    if (request.method !== "POST") {
+      return new Response("Method not allowed", { status: 405 });
+    }
+
+    let input: { limit?: number; windowMs?: number };
+    try {
+      input = await request.json() as { limit?: number; windowMs?: number };
+    } catch {
+      return new Response("Invalid request", { status: 400 });
+    }
+
+    const limit = input.limit;
+    const windowMs = input.windowMs;
+
+    if (
+      !Number.isInteger(limit) || !limit || limit < 1 || limit > 1000 ||
+      !Number.isInteger(windowMs) || !windowMs ||
+      windowMs < 1000 || windowMs > 3600000
+    ) {
+      return new Response("Invalid rate-limit policy", { status: 400 });
+    }
+
+    const now = Date.now();
+    let state = await this.ctx.storage.get<{ count: number; resetAt: number }>("window");
+
+    if (!state || now >= state.resetAt) {
+      state = { count: 1, resetAt: now + windowMs };
+      await this.ctx.storage.put("window", state);
+      return Response.json({
+        allowed: true,
+        remaining: Math.max(0, limit - 1),
+        resetAt: state.resetAt
+      });
+    }
+
+    if (state.count >= limit) {
+      const retryAfter = Math.max(1, Math.ceil((state.resetAt - now) / 1000));
+      return Response.json(
+        { allowed: false, retryAfter },
+        {
+          status: 429,
+          headers: {
+            "Retry-After": String(retryAfter),
+            "Cache-Control": "no-store"
+          }
+        }
+      );
+    }
+
+    state.count += 1;
+    await this.ctx.storage.put("window", state);
+
+    return Response.json({
+      allowed: true,
+      remaining: Math.max(0, limit - state.count),
+      resetAt: state.resetAt
+    });
+  }
+}
+
+function getRateLimitPolicy(path: string, method: string) {
+  if (path === "/api/search" && method === "GET")
+    return { bucket: "video-search", limit: 30, windowMs: 60000 };
+
+  if (/^\/api\/live\/[^/]+\/livekit-token$/.test(path))
+    return { bucket: "livekit-viewer-token", limit: 30, windowMs: 60000 };
+
+  if (path === "/api/my-channel" && method === "GET")
+    return { bucket: "my-channel", limit: 20, windowMs: 60000 };
+
+  if (path === "/api/my-channel" && method === "PATCH")
+    return { bucket: "my-channel-update", limit: 10, windowMs: 60000 };
+
+  if (path === "/api/founder-channel")
+    return { bucket: "founder-channel", limit: 30, windowMs: 60000 };
+
+  if (path === "/api/translate")
+    return { bucket: "translation", limit: 10, windowMs: 60000 };
+
+  if (path === "/api/streaming-agent/pair")
+    return { bucket: "streaming-agent-pair", limit: 5, windowMs: 60000 };
+
+  if (/^\/api\/studio\/live\/[^/]+\/browser-credentials$/.test(path))
+    return { bucket: "studio-live-browser-credentials", limit: 10, windowMs: 60000 };
+
+  if (path === "/api/studio/live" && method === "POST")
+    return { bucket: "studio-live-create", limit: 5, windowMs: 60000 };
+
+  return null;
+}
+
 const worker = {
-  fetch(request: Request, env: WorkerEnv, ctx: ExecutionContext) {
-    return openNext.fetch(request, env, ctx);
+  async fetch(request: Request, env: WorkerEnv, ctx: ExecutionContext) {
+    const headers = new Headers(request.headers);
+
+    // Never trust a client-supplied internal bypass header.
+    headers.delete("x-viewers-tube-edge-rate-limited");
+
+    const cleanRequest = new Request(request, { headers });
+    const url = new URL(request.url);
+    const policy = getRateLimitPolicy(url.pathname, request.method);
+
+    if (!policy) {
+      return openNext.fetch(cleanRequest, env, ctx);
+    }
+
+    // Cloudflare supplies this header on proxied production requests.
+    // Local development without it continues to use the existing app limiter.
+    const ip = request.headers.get("cf-connecting-ip")?.trim();
+    if (!ip || ip.length > 64 || /[\\s,]/.test(ip)) {
+      return openNext.fetch(cleanRequest, env, ctx);
+    }
+
+    try {
+      const id = env.API_RATE_LIMITER.idFromName(`${policy.bucket}:${ip}`);
+      const stub = env.API_RATE_LIMITER.get(id);
+      const result = await stub.fetch("https://rate-limit.internal/check", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          limit: policy.limit,
+          windowMs: policy.windowMs
+        })
+      });
+
+      if (result.status === 429) {
+        return new Response("Too many requests. Please try again later.", {
+          status: 429,
+          headers: {
+            "Retry-After": result.headers.get("Retry-After") || "60",
+            "Cache-Control": "no-store",
+            "Content-Type": "text/plain; charset=utf-8"
+          }
+        });
+      }
+
+      if (!result.ok) {
+        console.error("Distributed rate limiter returned:", result.status);
+        return new Response("Rate limiting temporarily unavailable.", {
+          status: 503,
+          headers: { "Retry-After": "30", "Cache-Control": "no-store" }
+        });
+      }
+
+      headers.set("x-viewers-tube-edge-rate-limited", "1");
+      return openNext.fetch(new Request(request, { headers }), env, ctx);
+    } catch (error) {
+      console.error("Distributed rate limiter unavailable:", error);
+      return new Response("Rate limiting temporarily unavailable.", {
+        status: 503,
+        headers: { "Retry-After": "30", "Cache-Control": "no-store" }
+      });
+    }
   },
 
   async scheduled(

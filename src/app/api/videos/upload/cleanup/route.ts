@@ -3,6 +3,8 @@ import { AbortMultipartUploadCommand } from "@aws-sdk/client-s3";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 
+export const runtime = "nodejs";
+
 export async function POST(request: Request) {
   const secret = process.env.UPLOAD_CLEANUP_SECRET;
   const authorization = request.headers.get("authorization");

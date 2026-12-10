@@ -2,3 +2,15 @@
 # https://opennext.js.org/cloudflare/caching#static-assets-caching
 /_next/static/*
   Cache-Control: public,max-age=31536000,immutable
+
+# BEGIN VIEWERS TUBE STATIC CACHE
+
+/*.svg
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/*.ico
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/images/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+# END VIEWERS TUBE STATIC CACHE

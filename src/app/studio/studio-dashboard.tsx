@@ -107,8 +107,8 @@ export function StudioDashboard({ role, displayName, image }: { role: string; di
   const [thumbnailPreviews, setThumbnailPreviews] = useState<Record<string, string>>({});
   const [thumbnailStatuses, setThumbnailStatuses] = useState<Record<string, string>>({});
 
-  const load = useCallback(async () => {
-    setLoading(true);
+  const load = useCallback(async (silent = false) => {
+    if (!silent) setLoading(true);
     try {
       const response = await fetch("/api/studio/videos?limit=100", { cache: "no-store" });
       const data = await response.json();
@@ -132,7 +132,7 @@ export function StudioDashboard({ role, displayName, image }: { role: string; di
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not load Studio.");
     } finally {
-      setLoading(false);
+      if (!silent) setLoading(false);
     }
   }, []);
 
@@ -177,6 +177,32 @@ export function StudioDashboard({ role, displayName, image }: { role: string; di
   }
 
   useEffect(() => { void load(); }, [load]);
+
+  // Refresh upload/transcoding status without resetting the loading screen.
+  // This covers both Videos and Shorts while Studio is visible.
+  useEffect(() => {
+    let active = true;
+    let inFlight = false;
+
+    const refreshQuietly = async () => {
+      if (!active || inFlight || document.visibilityState !== "visible") return;
+      inFlight = true;
+      try {
+        await load(true);
+      } finally {
+        inFlight = false;
+      }
+    };
+
+    const timer = window.setInterval(() => {
+      void refreshQuietly();
+    }, 10_000);
+
+    return () => {
+      active = false;
+      window.clearInterval(timer);
+    };
+  }, [load]);
 
   // Keep the selected section synchronized with direct URLs and browser history.
   useEffect(() => {

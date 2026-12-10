@@ -7,6 +7,7 @@ import { headers } from "next/headers";
 import { auth } from "@/lib/auth";
 import { NativeVideoPlayer } from "./native-video-player";
 import { NativeLivePlayer } from "./native-live-player";
+import { EmptyWatchPlayer } from "./empty-watch-player";
 import type { Metadata } from "next";
 
 const SITE_ORIGIN = "https://web.adnansajjadnew786.workers.dev";
@@ -265,7 +266,9 @@ export default async function WatchPage({
     <main className="watch-page" style={{ minHeight: "100vh", background: "#080b12", color: "#f5f7fb", padding: "32px 5%", fontFamily: "Arial, sans-serif" }}>
       <Link href="/" style={{ color: "#9ba9ff", textDecoration: "none" }}>← Back to Viewers Tube</Link>
       <div className="watch-content" style={{ maxWidth: 1100, margin: "28px auto" }}>
-        {provider === "viewers_tube_live" ? (
+        {(!params.id && (!provider || provider === "viewers_tube")) ? (
+          <EmptyWatchPlayer />
+        ) : provider === "viewers_tube_live" ? (
           nativeLiveReady && nativeLive ? (
             <NativeLivePlayer streamId={nativeLive.id} />
           ) : (
@@ -288,18 +291,37 @@ export default async function WatchPage({
               </p>
             </>
           ) : (
-            <p style={{ marginTop: 24, color: "#ffb5b5" }}>
-              This Viewers Tube video is unavailable, private, or still processing.
-            </p>
+            <>
+              <EmptyWatchPlayer />
+              <p style={{ marginTop: 16, color: "#ffb5b5" }}>
+                This Viewers Tube video is unavailable, private, or still processing.
+              </p>
+            </>
           )
         ) : player ? (
           <>
-            {player.name === "TeraBox" ? (
+            {player.name === "TeraBox" || player.name === "Dailymotion" ? (
               <div style={{ padding: 28, background: "#151c2b", borderRadius: 14 }}>
                 <h2>TeraBox video</h2>
                 <p style={{ color: "#aab2c5", margin: "12px 0 20px" }}>
-                  TeraBox playback is not currently supported inside the Viewers Tube player. No external viewing redirect is provided.
+                  {player.name} playback opens on its official external video site.
                 </p>
+                <a
+                  href={player.original}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    display: "inline-block",
+                    padding: "12px 20px",
+                    borderRadius: 9,
+                    background: "#70e5ed",
+                    color: "#07111a",
+                    fontWeight: 700,
+                    textDecoration: "none",
+                  }}
+                >
+                  Open {player.name} video ↗
+                </a>
 
               </div>
             ) : (
@@ -322,9 +344,12 @@ export default async function WatchPage({
             )}
           </>
         ) : (
-          <p style={{ marginTop: 24, color: "#ffb5b5" }}>
-            This video link or provider is not supported. Return to Viewers Tube and select another video.
-          </p>
+          <>
+            <EmptyWatchPlayer />
+            <p style={{ marginTop: 16, color: "#ffb5b5" }}>
+              This video link or provider is not supported. Return to Viewers Tube and select another video.
+            </p>
+          </>
         )}
         <section className="watch-video-information">
           <h1 style={{ fontSize: "clamp(21px, 3vw, 32px)", margin: "24px 0 8px", lineHeight: 1.25 }}>

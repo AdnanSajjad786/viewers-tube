@@ -13,6 +13,7 @@ export async function GET() {
         where: {
           status: "READY",
           visibility: "PUBLIC",
+          ageRestricted: false,
           storageConnection: {
             is: { status: "VERIFIED" },
           },
@@ -30,6 +31,8 @@ export async function GET() {
           id: true,
           title: true,
           description: true,
+          commentsEnabled: true,
+          audience: true,
           thumbnailUrl: true,
           category: true,
           createdAt: true,
@@ -39,6 +42,7 @@ export async function GET() {
               owner: {
                 select: {
                   role: true,
+                  creatorCommentsEnabled: true,
                 },
               },
             },
@@ -51,6 +55,10 @@ export async function GET() {
         id: video.id,
         title: video.title,
         description: video.description,
+        commentsEnabled:
+          video.commentsEnabled &&
+          video.audience !== "MADE_FOR_CHILDREN" &&
+          video.channel.owner.creatorCommentsEnabled,
         thumbnail: video.thumbnailUrl,
         category: video.category,
         published: video.createdAt,

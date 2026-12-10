@@ -4,6 +4,8 @@ import { NextResponse } from "next/server";
 import { createB2Client } from "@/lib/b2-client";
 import { prisma } from "@/lib/prisma";
 
+export const runtime = "nodejs";
+
 export async function GET(
   _request: Request,
   context: { params: Promise<{ id: string }> }
@@ -44,7 +46,7 @@ export async function GET(
     );
 
     return NextResponse.redirect(url, {
-      headers: { "Cache-Control": "public, max-age=60" },
+      headers: { "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff" },
     });
   } catch (error) {
     console.error("Podcast thumbnail request failed:", error);

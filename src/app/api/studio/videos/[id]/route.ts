@@ -123,6 +123,8 @@ async function authorizedVideo(id: string) {
   return { user, video };
 }
 
+export const runtime = "nodejs";
+
 export async function PATCH(request: Request, context: Context) {
   try {
     const { id } = await context.params;

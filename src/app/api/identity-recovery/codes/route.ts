@@ -1,9 +1,23 @@
+import { isSameOriginRequest } from "@/lib/request-origin";
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { createRecoveryCodes, accountTypeAllowed, normalizeAccountType, auditRecovery } from "@/lib/identity-recovery";
 import { prisma } from "@/lib/prisma";
 
 export async function POST(request: NextRequest) {
+  // Browser-facing identity endpoint: reject missing or cross-origin requests.
+  const origin = request.headers.get("origin");
+  if (!origin || origin === "null" || !isSameOriginRequest(request)) {
+    return new Response("Forbidden", {
+      status: 403,
+      headers: {
+        "Cache-Control": "no-store",
+        "X-Content-Type-Options": "nosniff"
+      }
+    });
+  }
+
+
   try {
     const session = await auth.api.getSession({ headers: request.headers });
     if (!session?.user?.id) {

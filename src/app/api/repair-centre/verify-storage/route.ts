@@ -82,6 +82,8 @@ function diagnose(error: unknown) {
 }
 
 
+export const runtime = "nodejs";
+
 export async function GET() {
   try {
     const session = await auth.api.getSession({

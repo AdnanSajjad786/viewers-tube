@@ -170,6 +170,16 @@ export function NativeVideoPlayer({ videoId }: { videoId: string }) {
   const [quality, setQuality] = useState("auto");
   const [playbackRate, setPlaybackRate] = useState(1);
   const [theater, setTheater] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+
+  useEffect(() => {
+    const syncFullscreen = () => {
+      setIsFullscreen(document.fullscreenElement === playerContainerRef.current);
+    };
+    document.addEventListener("fullscreenchange", syncFullscreen);
+    syncFullscreen();
+    return () => document.removeEventListener("fullscreenchange", syncFullscreen);
+  }, []);
   const [audioEnabled, setAudioEnabled] = useState(false);
   const [audioError, setAudioError] = useState("");
   const [bass, setBass] = useState(0);
@@ -213,6 +223,15 @@ export function NativeVideoPlayer({ videoId }: { videoId: string }) {
     }
   };
 
+  const toggleFullscreen = async () => {
+    const player = playerContainerRef.current;
+    if (document.fullscreenElement) {
+      await document.exitFullscreen();
+    } else if (player?.requestFullscreen) {
+      await player.requestFullscreen();
+    }
+  };
+
   useEffect(() => {
     return () => {
       if (controlsHideTimer.current) clearTimeout(controlsHideTimer.current);
@@ -248,8 +267,17 @@ export function NativeVideoPlayer({ videoId }: { videoId: string }) {
 
   useEffect(() => {
     let active = true;
+    let timedOut = false;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+    }, 20000);
 
-    fetch(`/api/videos/${encodeURIComponent(videoId)}/playback`)
+    fetch(`/api/videos/${encodeURIComponent(videoId)}/playback`, {
+      signal: controller.signal,
+      cache: "no-store",
+    })
       .then(async (response) => {
         const data = await response.json();
         if (!response.ok) throw new Error(data.error || "Playback unavailable.");
@@ -268,13 +296,18 @@ export function NativeVideoPlayer({ videoId }: { videoId: string }) {
         if (active) {
           setPlaybackError({
             videoId,
-            message: err instanceof Error ? err.message : "Could not load video.",
+            message: timedOut
+              ? "Playback request timed out. Please try again."
+              : err instanceof Error ? err.message : "Could not load video.",
           });
         }
-      });
+      })
+      .finally(() => clearTimeout(timeout));
 
     return () => {
       active = false;
+      clearTimeout(timeout);
+      controller.abort();
     };
   }, [videoId]);
 
@@ -548,6 +581,10 @@ export function NativeVideoPlayer({ videoId }: { videoId: string }) {
     <div
       className="native-lcd-frame"
       style={{
+        boxSizing: "border-box",
+        width: "100%",
+        maxWidth: "100%",
+        minWidth: 0,
         background: "linear-gradient(145deg, #f8fafc 0%, #aeb8c4 22%, #e8edf2 48%, #8996a5 100%)",
         border: "1px solid #d5dde6",
         borderRadius: 20,
@@ -564,10 +601,86 @@ export function NativeVideoPlayer({ videoId }: { videoId: string }) {
         onKeyDown={showPlayerControls}
         onFocusCapture={showPlayerControls}
         onBlurCapture={() => scheduleControlsHide(700)}
-        style={{ position: "relative", width: "100%", lineHeight: 0, background: "#000", borderRadius: 10, overflow: "hidden" }}
+        style={{
+          boxSizing: "border-box",
+          position: "relative",
+          width: isFullscreen ? "100vw" : "100%",
+          maxWidth: "100%",
+          minWidth: 0,
+          height: isFullscreen ? "100vh" : "auto",
+          lineHeight: 0,
+          background: "#000",
+          borderRadius: isFullscreen ? 0 : 10,
+          overflow: "hidden",
+          display: isFullscreen ? "flex" : "block",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
       >
       <video
         ref={videoRef}
+        tabIndex={0}
+        aria-label="Video player. Use left and right arrows to seek, up and down arrows for volume, and Enter or Space to play or pause."
+        onKeyDown={(event) => {
+          const video = videoRef.current;
+          if (!video) return;
+
+          // Leave native buttons, sliders, and dropdowns to their own controls.
+          if (event.target !== event.currentTarget) return;
+
+          const key = event.key;
+
+          if (key === "ArrowLeft" || key === "ArrowRight") {
+            event.preventDefault();
+            const step = key === "ArrowLeft" ? -10 : 10;
+            const limit = Number.isFinite(video.duration)
+              ? video.duration
+              : Math.max(video.currentTime + step, 0);
+            video.currentTime = Math.max(0, Math.min(limit, video.currentTime + step));
+            setCurrentTime(video.currentTime);
+            showPlayerControls();
+            return;
+          }
+
+          if (key === "ArrowUp" || key === "ArrowDown") {
+            event.preventDefault();
+            const next = Math.max(
+              0,
+              Math.min(1, video.volume + (key === "ArrowUp" ? 0.05 : -0.05))
+            );
+            video.volume = next;
+            video.muted = next === 0;
+            setVolume(next);
+            setMuted(next === 0);
+            showPlayerControls();
+            return;
+          }
+
+          if (
+            key === "Enter" ||
+            key === " " ||
+            event.code === "Space" ||
+            key === "MediaPlayPause"
+          ) {
+            event.preventDefault();
+            if (video.paused) {
+              void video.play().catch(error =>
+                console.error("Remote playback failed:", error)
+              );
+            } else {
+              video.pause();
+            }
+            showPlayerControls();
+            return;
+          }
+
+          if (key === "Escape" && document.fullscreenElement) {
+            event.preventDefault();
+            void document.exitFullscreen().catch(error =>
+              console.error("Remote fullscreen exit failed:", error)
+            );
+          }
+        }}
         playsInline
         preload="metadata"
         onPlay={() => {
@@ -610,11 +723,88 @@ export function NativeVideoPlayer({ videoId }: { videoId: string }) {
           aspectRatio: "16 / 9",
           background: "#000",
           borderRadius: 10,
-          maxHeight: theater ? "none" : undefined,
+          maxHeight: isFullscreen ? "100vh" : (theater ? "none" : undefined),
+          height: isFullscreen ? "100%" : undefined,
+          objectFit: isFullscreen ? "contain" : undefined,
         }}
       >
         Your browser does not support HTML video playback.
       </video>
+
+      {url && !isPlaying && (
+        <button
+          type="button"
+          aria-label="Play video"
+          title="Play video"
+          onClick={() => {
+            const video = videoRef.current;
+            if (!video) return;
+            void video.play().catch(error => {
+              console.error("Playback failed:", error);
+            });
+          }}
+          style={{
+            position: "absolute",
+            inset: 0,
+            zIndex: 8,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            width: "100%",
+            height: "100%",
+            padding: 16,
+            border: 0,
+            background: "rgba(0,0,0,.22)",
+            cursor: "pointer",
+            lineHeight: 1,
+          }}
+        >
+          <span style={{
+            position: "relative",
+            display: "block",
+            width: "clamp(104px, 22%, 172px)",
+            aspectRatio: "1",
+          }}>
+            <img
+              src="/images/viewers-tube-center-play-logo.png"
+              alt=""
+              aria-hidden="true"
+              draggable={false}
+              style={{
+                display: "block",
+                width: "100%",
+                height: "100%",
+                objectFit: "contain",
+                borderRadius: 18,
+                filter: "drop-shadow(0 5px 18px rgba(0,0,0,.65))",
+              }}
+            />
+            <span
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                left: "50%",
+                top: "50%",
+                transform: "translate(-50%, -50%)",
+                display: "grid",
+                placeItems: "center",
+                width: 64,
+                height: 64,
+                paddingLeft: 5,
+                borderRadius: "50%",
+                color: "#fff",
+                background: "rgba(0,0,0,.76)",
+                border: "2px solid rgba(255,255,255,.95)",
+                boxShadow: "0 3px 18px rgba(0,0,0,.55)",
+                fontSize: 30,
+                lineHeight: 1,
+              }}
+            >
+              ▶
+            </span>
+          </span>
+        </button>
+      )}
 
       {videoElements
         .filter(item => currentTime * 1000 >= item.startMs &&
@@ -675,6 +865,8 @@ export function NativeVideoPlayer({ videoId }: { videoId: string }) {
           left: 8,
           right: 8,
           bottom: 8,
+          boxSizing: "border-box",
+          minWidth: 0,
           zIndex: 8,
           display: "flex",
           flexDirection: "column",
@@ -712,6 +904,9 @@ export function NativeVideoPlayer({ videoId }: { videoId: string }) {
             display: "flex",
             alignItems: "center",
             flexWrap: "wrap",
+            width: "100%",
+            minWidth: 0,
+            boxSizing: "border-box",
             gap: 7,
             color: "#fff",
             fontSize: 12,
@@ -833,15 +1028,22 @@ export function NativeVideoPlayer({ videoId }: { videoId: string }) {
 
             <button
               type="button"
-              aria-label="Fullscreen"
-              title="Fullscreen"
+              aria-label={isFullscreen ? "Exit fullscreen" : "Fullscreen"}
+              title={isFullscreen ? "Exit fullscreen" : "Fullscreen"}
+              aria-pressed={isFullscreen}
               onClick={() => {
-                const player = playerContainerRef.current;
-                if (player?.requestFullscreen) {
-                  void player.requestFullscreen().catch(err => console.error("Fullscreen unavailable:", err));
-                }
+                void toggleFullscreen().catch(err => console.error("Fullscreen toggle failed:", err));
               }}
-              style={{ ...button, background: "rgba(255,255,255,.12)", color: "#fff", border: "1px solid rgba(255,255,255,.3)", padding: "6px 9px", marginLeft: "auto" }}
+              style={{
+                ...button,
+                flex: "0 0 auto",
+                marginLeft: "auto",
+                whiteSpace: "nowrap",
+                background: "rgba(255,255,255,.12)",
+                color: "#fff",
+                border: "1px solid rgba(255,255,255,.3)",
+                padding: "6px 9px",
+              }}
             >
               ⛶
             </button>
@@ -1006,16 +1208,14 @@ export function NativeVideoPlayer({ videoId }: { videoId: string }) {
           <button
             type="button"
             style={button}
+            aria-pressed={isFullscreen}
             onClick={() => {
-              const video = videoRef.current;
-              if (video?.requestFullscreen) {
-                void video.requestFullscreen().catch((err) =>
-                  console.error("Fullscreen unavailable:", err)
-                );
-              }
+              void toggleFullscreen().catch(err =>
+                console.error("Fullscreen toggle failed:", err)
+              );
             }}
           >
-            Fullscreen
+            {isFullscreen ? "Exit fullscreen" : "Fullscreen"}
           </button>
 
           <span style={{ color: "#526171", fontSize: 12 }}>

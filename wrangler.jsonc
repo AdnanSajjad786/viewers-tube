@@ -2,6 +2,14 @@
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"main": "./custom-worker.ts",
 	"name": "web",
+	"durable_objects": {
+		"bindings": [
+			{ "name": "API_RATE_LIMITER", "class_name": "ApiRateLimiter" }
+		]
+	},
+	"migrations": [
+		{ "tag": "rate-limit-v1", "new_sqlite_classes": ["ApiRateLimiter"] }
+	],
 	"compatibility_date": "2026-11-15",
 	"compatibility_flags": [
 		"nodejs_compat",

@@ -7,6 +7,8 @@ import { S3Client, GetObjectCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 
 
+export const runtime = "nodejs";
+
 export async function GET(
   _request: Request,
   context: { params: Promise<{ id: string }> }
@@ -108,6 +110,11 @@ export async function GET(
             bandwidth: item.bandwidth,
           }))
         : [],
+    }, {
+      headers: {
+        "Cache-Control": "private, no-store",
+        "X-Content-Type-Options": "nosniff",
+      },
     });
   } catch (error) {
     console.error("Video playback URL failed:", error instanceof Error ? error.message : "Unknown error");
