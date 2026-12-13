@@ -1,14 +1,16 @@
 import {
   GetObjectCommand,
+  HeadObjectCommand,
   PutObjectCommand,
+  type PutObjectCommandInput,
 } from "@aws-sdk/client-s3";
 import { createB2Client } from "../src/lib/b2-client";
 import { prisma } from "./worker-prisma";
 import { reconcileLiveRelays, stopLiveRelays } from "./live-relay-manager";
 import { spawn, execFile } from "node:child_process";
 import { promisify } from "node:util";
-import { createReadStream, createWriteStream } from "node:fs";
-import { mkdtemp, readdir, rm, stat } from "node:fs/promises";
+import { createWriteStream } from "node:fs";
+import { mkdtemp, readdir, readFile, rm, stat } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pipeline } from "node:stream/promises";
@@ -81,6 +83,62 @@ async function probeVideo(file: string): Promise<{ width: number; height: number
   return { width: stream.width, height: stream.height, durationMs };
 }
 
+
+async function putObjectVerified(
+  client: ReturnType<typeof createB2Client>,
+  input: PutObjectCommandInput,
+  expectedSize: number,
+): Promise<void> {
+  let lastError: unknown;
+
+  for (let attempt = 1; attempt <= 4; attempt++) {
+    try {
+      await client.send(new PutObjectCommand(input));
+
+      const head = await client.send(new HeadObjectCommand({
+        Bucket: input.Bucket,
+        Key: input.Key,
+      }));
+
+      if (head.ContentLength !== expectedSize) {
+        throw new Error(
+          `B2 object size verification failed: expected ${expectedSize}, received ${head.ContentLength ?? "unknown"}.`
+        );
+      }
+
+      return;
+    } catch (error) {
+      lastError = error;
+
+      const details = error as {
+        $metadata?: { httpStatusCode?: number };
+        code?: string;
+        name?: string;
+      };
+      const status = details?.$metadata?.httpStatusCode;
+      const permanent =
+        status !== undefined &&
+        status >= 400 &&
+        status < 500 &&
+        status !== 408 &&
+        status !== 429;
+
+      if (permanent || attempt === 4) break;
+
+      const delay = Math.min(1000 * (2 ** (attempt - 1)), 8000);
+      console.warn(
+        `[worker] B2 upload/verification attempt ${attempt}/4 failed; retrying in ${delay}ms.`,
+        { code: details?.code, name: details?.name, status }
+      );
+      await new Promise((resolve) => setTimeout(resolve, delay));
+    }
+  }
+
+  throw lastError instanceof Error
+    ? lastError
+    : new Error("B2 upload or verification failed after four attempts.");
+}
+
 async function processJob(jobId: string) {
   const job = await prisma.transcodeJob.findUnique({
     where: { id: jobId },
@@ -144,13 +202,13 @@ async function processJob(jobId: string) {
     const thumbnailKey = `${storageKey}.hls/thumbnail.jpg`;
     const thumbnailStat = await stat(thumbnailPath);
 
-    await client.send(new PutObjectCommand({
+    await putObjectVerified(client, {
       Bucket: connection.bucketName,
       Key: thumbnailKey,
-      Body: createReadStream(thumbnailPath),
+      Body: await readFile(thumbnailPath),
       ContentLength: thumbnailStat.size,
       ContentType: "image/jpeg",
-    }));
+    }, thumbnailStat.size);
 
     await prisma.video.update({
       where: { id: video.id },
@@ -228,15 +286,15 @@ async function processJob(jobId: string) {
         const fileStat = await stat(path);
         const isPlaylist = name.endsWith(".m3u8");
 
-        await client.send(new PutObjectCommand({
+        await putObjectVerified(client, {
           Bucket: connection.bucketName,
           Key: `${storageKey}.hls/${height}/${name}`,
-          Body: createReadStream(path),
+          Body: await readFile(path),
           ContentLength: fileStat.size,
           ContentType: isPlaylist
             ? "application/vnd.apple.mpegurl"
             : "video/mp2t",
-        }));
+        }, fileStat.size);
       }
 
       console.log(
@@ -308,24 +366,66 @@ async function processNextJob(): Promise<boolean> {
     const message = error instanceof Error ? error.message : "Unknown transcoding error";
     console.error(`[${candidate.id}] Transcoding failed:`, message);
 
-    await prisma.transcodeJob.update({
-      where: { id: candidate.id },
-      data: {
-        status: "FAILED",
-        error: message.slice(0, 4000),
-      },
-    }).catch((dbError) => {
-      console.error("Could not update failed job:", dbError);
-    });
-    await prisma.video.update({
-      where: { id: (await prisma.transcodeJob.findUniqueOrThrow({
+    try {
+      const failedJob = await prisma.transcodeJob.findUnique({
         where: { id: candidate.id },
-        select: { videoId: true },
-      })).videoId },
-      data: { status: "FAILED" },
-    }).catch((dbError) => {
-      console.error("Could not mark video as failed:", dbError);
-    });
+        select: { attempts: true, videoId: true },
+      });
+
+      if (!failedJob) {
+        console.error(`[${candidate.id}] Job disappeared while handling failure.`);
+      } else {
+        const willRetry = failedJob.attempts < 3;
+
+        if (willRetry) {
+          const delay = Math.min(3000 * (2 ** (failedJob.attempts - 1)), 15000);
+          console.warn(
+            `[${candidate.id}] Scheduling automatic retry ${failedJob.attempts + 1}/3 in ${delay}ms.`
+          );
+          await new Promise((resolve) => setTimeout(resolve, delay));
+        }
+
+        const changed = await prisma.$transaction(async (tx) => {
+          const updated = await tx.transcodeJob.updateMany({
+            where: {
+              id: candidate.id,
+              status: "RUNNING",
+              attempts: failedJob.attempts,
+            },
+            data: {
+              status: willRetry ? "PENDING" : "FAILED",
+              error: message.slice(0, 4000),
+            },
+          });
+
+          if (updated.count !== 1) return false;
+
+          if (!willRetry) {
+            await tx.video.updateMany({
+              where: {
+                id: failedJob.videoId,
+                status: "PROCESSING",
+              },
+              data: { status: "FAILED" },
+            });
+          }
+
+          return true;
+        });
+
+        if (changed) {
+          console.warn(
+            willRetry
+              ? `[${candidate.id}] Requeued; video remains PROCESSING.`
+              : `[${candidate.id}] Maximum attempts reached; video marked FAILED.`
+          );
+        } else {
+          console.warn(`[${candidate.id}] Job state changed; no failure status was overwritten.`);
+        }
+      }
+    } catch (dbError) {
+      console.error(`[${candidate.id}] Could not safely record job failure/retry:`, dbError);
+    }
   }
 
   return true;
@@ -391,13 +491,13 @@ async function processNextPodcastThumbnail(): Promise<boolean> {
     const thumbnailKey = `${episode.storageKey}.hls/thumbnail.jpg`;
     const thumbnailStat = await stat(thumbnailPath);
 
-    await client.send(new PutObjectCommand({
+    await putObjectVerified(client, {
       Bucket: connection.bucketName,
       Key: thumbnailKey,
-      Body: createReadStream(thumbnailPath),
+      Body: await readFile(thumbnailPath),
       ContentLength: thumbnailStat.size,
       ContentType: "image/jpeg",
-    }));
+    }, thumbnailStat.size);
 
     await prisma.podcastEpisode.update({
       where: { id: episode.id },
@@ -465,10 +565,18 @@ async function main() {
         update: { lastSeenAt: now },
       });
     } catch (error) {
-      console.error(
-        "[worker] Heartbeat update failed:",
-        error instanceof Error ? error.message : String(error)
-      );
+      const details = error as {
+        code?: unknown;
+        meta?: unknown;
+        clientVersion?: unknown;
+      };
+      console.error("[worker] Heartbeat update failed:", {
+        message: error instanceof Error ? error.message : String(error),
+        code: details?.code,
+        meta: details?.meta,
+        clientVersion: details?.clientVersion,
+        stack: error instanceof Error ? error.stack : undefined,
+      });
     }
   };
 

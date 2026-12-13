@@ -90,6 +90,14 @@ export default function NativeVideoCarousel({
               } else if (event.key === "ArrowRight") {
                 event.preventDefault();
                 move(1, true);
+              } else if (event.key === "Home") {
+                event.preventDefault();
+                restoreActiveCardFocusRef.current = true;
+                setActive(0);
+              } else if (event.key === "End") {
+                event.preventDefault();
+                restoreActiveCardFocusRef.current = true;
+                setActive(videos.length - 1);
               }
             }}
             onPointerDown={(event) => {
@@ -181,7 +189,7 @@ export default function NativeVideoCarousel({
 
           <div className="native-controls">
             <button type="button" onClick={() => move(-1)} aria-label="Previous video">←</button>
-            <span>{active + 1} / {videos.length}</span>
+            <span aria-live="polite" aria-atomic="true">{active + 1} / {videos.length}</span>
             <button type="button" onClick={() => move(1)} aria-label="Next video">→</button>
           </div>
         </>

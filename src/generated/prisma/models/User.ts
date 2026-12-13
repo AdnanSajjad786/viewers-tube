@@ -416,6 +416,7 @@ export type UserWhereInput = {
   notifyPublishing?: Prisma.BoolFilter<"User"> | boolean
   channel?: Prisma.XOR<Prisma.ChannelNullableScalarRelationFilter, Prisma.ChannelWhereInput> | null
   twitchConnection?: Prisma.XOR<Prisma.TwitchConnectionNullableScalarRelationFilter, Prisma.TwitchConnectionWhereInput> | null
+  twitchManualStreamKey?: Prisma.XOR<Prisma.TwitchManualStreamKeyNullableScalarRelationFilter, Prisma.TwitchManualStreamKeyWhereInput> | null
   oneStreamConnection?: Prisma.XOR<Prisma.OneStreamConnectionNullableScalarRelationFilter, Prisma.OneStreamConnectionWhereInput> | null
   streamingAgents?: Prisma.StreamingAgentListRelationFilter
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeListRelationFilter
@@ -444,6 +445,8 @@ export type UserWhereInput = {
   bookmarks?: Prisma.BookmarkListRelationFilter
   watchHistory?: Prisma.WatchHistoryListRelationFilter
   notifications?: Prisma.NotificationListRelationFilter
+  sentLiveInvites?: Prisma.LiveStreamInviteListRelationFilter
+  acceptedLiveInvites?: Prisma.LiveStreamInviteListRelationFilter
   playbackEvents?: Prisma.VideoPlaybackEventListRelationFilter
   playlists?: Prisma.PlaylistListRelationFilter
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemListRelationFilter
@@ -486,6 +489,7 @@ export type UserOrderByWithRelationInput = {
   notifyPublishing?: Prisma.SortOrder
   channel?: Prisma.ChannelOrderByWithRelationInput
   twitchConnection?: Prisma.TwitchConnectionOrderByWithRelationInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyOrderByWithRelationInput
   oneStreamConnection?: Prisma.OneStreamConnectionOrderByWithRelationInput
   streamingAgents?: Prisma.StreamingAgentOrderByRelationAggregateInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeOrderByRelationAggregateInput
@@ -514,6 +518,8 @@ export type UserOrderByWithRelationInput = {
   bookmarks?: Prisma.BookmarkOrderByRelationAggregateInput
   watchHistory?: Prisma.WatchHistoryOrderByRelationAggregateInput
   notifications?: Prisma.NotificationOrderByRelationAggregateInput
+  sentLiveInvites?: Prisma.LiveStreamInviteOrderByRelationAggregateInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteOrderByRelationAggregateInput
   playbackEvents?: Prisma.VideoPlaybackEventOrderByRelationAggregateInput
   playlists?: Prisma.PlaylistOrderByRelationAggregateInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemOrderByRelationAggregateInput
@@ -559,6 +565,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   notifyPublishing?: Prisma.BoolFilter<"User"> | boolean
   channel?: Prisma.XOR<Prisma.ChannelNullableScalarRelationFilter, Prisma.ChannelWhereInput> | null
   twitchConnection?: Prisma.XOR<Prisma.TwitchConnectionNullableScalarRelationFilter, Prisma.TwitchConnectionWhereInput> | null
+  twitchManualStreamKey?: Prisma.XOR<Prisma.TwitchManualStreamKeyNullableScalarRelationFilter, Prisma.TwitchManualStreamKeyWhereInput> | null
   oneStreamConnection?: Prisma.XOR<Prisma.OneStreamConnectionNullableScalarRelationFilter, Prisma.OneStreamConnectionWhereInput> | null
   streamingAgents?: Prisma.StreamingAgentListRelationFilter
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeListRelationFilter
@@ -587,6 +594,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   bookmarks?: Prisma.BookmarkListRelationFilter
   watchHistory?: Prisma.WatchHistoryListRelationFilter
   notifications?: Prisma.NotificationListRelationFilter
+  sentLiveInvites?: Prisma.LiveStreamInviteListRelationFilter
+  acceptedLiveInvites?: Prisma.LiveStreamInviteListRelationFilter
   playbackEvents?: Prisma.VideoPlaybackEventListRelationFilter
   playlists?: Prisma.PlaylistListRelationFilter
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemListRelationFilter
@@ -709,6 +718,7 @@ export type UserCreateInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeCreateNestedManyWithoutOwnerInput
@@ -737,6 +747,8 @@ export type UserCreateInput = {
   bookmarks?: Prisma.BookmarkCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemCreateNestedManyWithoutOwnerInput
@@ -779,6 +791,7 @@ export type UserUncheckedCreateInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelUncheckedCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentUncheckedCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedCreateNestedManyWithoutOwnerInput
@@ -807,6 +820,8 @@ export type UserUncheckedCreateInput = {
   bookmarks?: Prisma.BookmarkUncheckedCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistUncheckedCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedCreateNestedManyWithoutOwnerInput
@@ -849,6 +864,7 @@ export type UserUpdateInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUpdateManyWithoutOwnerNestedInput
@@ -877,6 +893,8 @@ export type UserUpdateInput = {
   bookmarks?: Prisma.BookmarkUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUpdateManyWithoutOwnerNestedInput
@@ -919,6 +937,7 @@ export type UserUncheckedUpdateInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUncheckedUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUncheckedUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedUpdateManyWithoutOwnerNestedInput
@@ -947,6 +966,8 @@ export type UserUncheckedUpdateInput = {
   bookmarks?: Prisma.BookmarkUncheckedUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUncheckedUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedUpdateManyWithoutOwnerNestedInput
@@ -1642,6 +1663,20 @@ export type UserUpdateOneRequiredWithoutTwitchConnectionNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTwitchConnectionInput, Prisma.UserUpdateWithoutTwitchConnectionInput>, Prisma.UserUncheckedUpdateWithoutTwitchConnectionInput>
 }
 
+export type UserCreateNestedOneWithoutTwitchManualStreamKeyInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTwitchManualStreamKeyInput, Prisma.UserUncheckedCreateWithoutTwitchManualStreamKeyInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTwitchManualStreamKeyInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutTwitchManualStreamKeyNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTwitchManualStreamKeyInput, Prisma.UserUncheckedCreateWithoutTwitchManualStreamKeyInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTwitchManualStreamKeyInput
+  upsert?: Prisma.UserUpsertWithoutTwitchManualStreamKeyInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTwitchManualStreamKeyInput, Prisma.UserUpdateWithoutTwitchManualStreamKeyInput>, Prisma.UserUncheckedUpdateWithoutTwitchManualStreamKeyInput>
+}
+
 export type UserCreateNestedOneWithoutOneStreamConnectionInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutOneStreamConnectionInput, Prisma.UserUncheckedCreateWithoutOneStreamConnectionInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutOneStreamConnectionInput
@@ -1684,6 +1719,36 @@ export type UserUpdateOneRequiredWithoutStreamingAgentPairingCodesNestedInput = 
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutStreamingAgentPairingCodesInput, Prisma.UserUpdateWithoutStreamingAgentPairingCodesInput>, Prisma.UserUncheckedUpdateWithoutStreamingAgentPairingCodesInput>
 }
 
+export type UserCreateNestedOneWithoutSentLiveInvitesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSentLiveInvitesInput, Prisma.UserUncheckedCreateWithoutSentLiveInvitesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSentLiveInvitesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutAcceptedLiveInvitesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAcceptedLiveInvitesInput, Prisma.UserUncheckedCreateWithoutAcceptedLiveInvitesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAcceptedLiveInvitesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutSentLiveInvitesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSentLiveInvitesInput, Prisma.UserUncheckedCreateWithoutSentLiveInvitesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSentLiveInvitesInput
+  upsert?: Prisma.UserUpsertWithoutSentLiveInvitesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSentLiveInvitesInput, Prisma.UserUpdateWithoutSentLiveInvitesInput>, Prisma.UserUncheckedUpdateWithoutSentLiveInvitesInput>
+}
+
+export type UserUpdateOneWithoutAcceptedLiveInvitesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAcceptedLiveInvitesInput, Prisma.UserUncheckedCreateWithoutAcceptedLiveInvitesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAcceptedLiveInvitesInput
+  upsert?: Prisma.UserUpsertWithoutAcceptedLiveInvitesInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAcceptedLiveInvitesInput, Prisma.UserUpdateWithoutAcceptedLiveInvitesInput>, Prisma.UserUncheckedUpdateWithoutAcceptedLiveInvitesInput>
+}
+
 export type UserCreateWithoutSessionsInput = {
   id?: string
   email: string
@@ -1721,6 +1786,7 @@ export type UserCreateWithoutSessionsInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeCreateNestedManyWithoutOwnerInput
@@ -1748,6 +1814,8 @@ export type UserCreateWithoutSessionsInput = {
   bookmarks?: Prisma.BookmarkCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemCreateNestedManyWithoutOwnerInput
@@ -1790,6 +1858,7 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelUncheckedCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentUncheckedCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedCreateNestedManyWithoutOwnerInput
@@ -1817,6 +1886,8 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   bookmarks?: Prisma.BookmarkUncheckedCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistUncheckedCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedCreateNestedManyWithoutOwnerInput
@@ -1875,6 +1946,7 @@ export type UserUpdateWithoutSessionsInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUpdateManyWithoutOwnerNestedInput
@@ -1902,6 +1974,8 @@ export type UserUpdateWithoutSessionsInput = {
   bookmarks?: Prisma.BookmarkUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUpdateManyWithoutOwnerNestedInput
@@ -1944,6 +2018,7 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUncheckedUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUncheckedUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedUpdateManyWithoutOwnerNestedInput
@@ -1971,6 +2046,8 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   bookmarks?: Prisma.BookmarkUncheckedUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUncheckedUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedUpdateManyWithoutOwnerNestedInput
@@ -2013,6 +2090,7 @@ export type UserCreateWithoutAccountsInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeCreateNestedManyWithoutOwnerInput
@@ -2040,6 +2118,8 @@ export type UserCreateWithoutAccountsInput = {
   bookmarks?: Prisma.BookmarkCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemCreateNestedManyWithoutOwnerInput
@@ -2082,6 +2162,7 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelUncheckedCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentUncheckedCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedCreateNestedManyWithoutOwnerInput
@@ -2109,6 +2190,8 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   bookmarks?: Prisma.BookmarkUncheckedCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistUncheckedCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedCreateNestedManyWithoutOwnerInput
@@ -2167,6 +2250,7 @@ export type UserUpdateWithoutAccountsInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUpdateManyWithoutOwnerNestedInput
@@ -2194,6 +2278,8 @@ export type UserUpdateWithoutAccountsInput = {
   bookmarks?: Prisma.BookmarkUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUpdateManyWithoutOwnerNestedInput
@@ -2236,6 +2322,7 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUncheckedUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUncheckedUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedUpdateManyWithoutOwnerNestedInput
@@ -2263,6 +2350,8 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   bookmarks?: Prisma.BookmarkUncheckedUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUncheckedUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedUpdateManyWithoutOwnerNestedInput
@@ -2304,6 +2393,7 @@ export type UserCreateWithoutChannelInput = {
   notifyLiveEvents?: boolean
   notifyPublishing?: boolean
   twitchConnection?: Prisma.TwitchConnectionCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeCreateNestedManyWithoutOwnerInput
@@ -2332,6 +2422,8 @@ export type UserCreateWithoutChannelInput = {
   bookmarks?: Prisma.BookmarkCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemCreateNestedManyWithoutOwnerInput
@@ -2373,6 +2465,7 @@ export type UserUncheckedCreateWithoutChannelInput = {
   notifyLiveEvents?: boolean
   notifyPublishing?: boolean
   twitchConnection?: Prisma.TwitchConnectionUncheckedCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentUncheckedCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedCreateNestedManyWithoutOwnerInput
@@ -2401,6 +2494,8 @@ export type UserUncheckedCreateWithoutChannelInput = {
   bookmarks?: Prisma.BookmarkUncheckedCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistUncheckedCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedCreateNestedManyWithoutOwnerInput
@@ -2458,6 +2553,7 @@ export type UserUpdateWithoutChannelInput = {
   notifyLiveEvents?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitchConnection?: Prisma.TwitchConnectionUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUpdateManyWithoutOwnerNestedInput
@@ -2486,6 +2582,8 @@ export type UserUpdateWithoutChannelInput = {
   bookmarks?: Prisma.BookmarkUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUpdateManyWithoutOwnerNestedInput
@@ -2527,6 +2625,7 @@ export type UserUncheckedUpdateWithoutChannelInput = {
   notifyLiveEvents?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   twitchConnection?: Prisma.TwitchConnectionUncheckedUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUncheckedUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedUpdateManyWithoutOwnerNestedInput
@@ -2555,6 +2654,8 @@ export type UserUncheckedUpdateWithoutChannelInput = {
   bookmarks?: Prisma.BookmarkUncheckedUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUncheckedUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedUpdateManyWithoutOwnerNestedInput
@@ -2597,6 +2698,7 @@ export type UserCreateWithoutStorageConnectionsInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeCreateNestedManyWithoutOwnerInput
@@ -2624,6 +2726,8 @@ export type UserCreateWithoutStorageConnectionsInput = {
   bookmarks?: Prisma.BookmarkCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemCreateNestedManyWithoutOwnerInput
@@ -2666,6 +2770,7 @@ export type UserUncheckedCreateWithoutStorageConnectionsInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelUncheckedCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentUncheckedCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedCreateNestedManyWithoutOwnerInput
@@ -2693,6 +2798,8 @@ export type UserUncheckedCreateWithoutStorageConnectionsInput = {
   bookmarks?: Prisma.BookmarkUncheckedCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistUncheckedCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedCreateNestedManyWithoutOwnerInput
@@ -2751,6 +2858,7 @@ export type UserUpdateWithoutStorageConnectionsInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUpdateManyWithoutOwnerNestedInput
@@ -2778,6 +2886,8 @@ export type UserUpdateWithoutStorageConnectionsInput = {
   bookmarks?: Prisma.BookmarkUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUpdateManyWithoutOwnerNestedInput
@@ -2820,6 +2930,7 @@ export type UserUncheckedUpdateWithoutStorageConnectionsInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUncheckedUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUncheckedUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedUpdateManyWithoutOwnerNestedInput
@@ -2847,6 +2958,8 @@ export type UserUncheckedUpdateWithoutStorageConnectionsInput = {
   bookmarks?: Prisma.BookmarkUncheckedUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUncheckedUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedUpdateManyWithoutOwnerNestedInput
@@ -2889,6 +3002,7 @@ export type UserCreateWithoutAiProviderProfilesInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeCreateNestedManyWithoutOwnerInput
@@ -2916,6 +3030,8 @@ export type UserCreateWithoutAiProviderProfilesInput = {
   bookmarks?: Prisma.BookmarkCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemCreateNestedManyWithoutOwnerInput
@@ -2958,6 +3074,7 @@ export type UserUncheckedCreateWithoutAiProviderProfilesInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelUncheckedCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentUncheckedCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedCreateNestedManyWithoutOwnerInput
@@ -2985,6 +3102,8 @@ export type UserUncheckedCreateWithoutAiProviderProfilesInput = {
   bookmarks?: Prisma.BookmarkUncheckedCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistUncheckedCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedCreateNestedManyWithoutOwnerInput
@@ -3043,6 +3162,7 @@ export type UserUpdateWithoutAiProviderProfilesInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUpdateManyWithoutOwnerNestedInput
@@ -3070,6 +3190,8 @@ export type UserUpdateWithoutAiProviderProfilesInput = {
   bookmarks?: Prisma.BookmarkUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUpdateManyWithoutOwnerNestedInput
@@ -3112,6 +3234,7 @@ export type UserUncheckedUpdateWithoutAiProviderProfilesInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUncheckedUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUncheckedUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedUpdateManyWithoutOwnerNestedInput
@@ -3139,6 +3262,8 @@ export type UserUncheckedUpdateWithoutAiProviderProfilesInput = {
   bookmarks?: Prisma.BookmarkUncheckedUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUncheckedUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedUpdateManyWithoutOwnerNestedInput
@@ -3181,6 +3306,7 @@ export type UserCreateWithoutAiConversationsInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeCreateNestedManyWithoutOwnerInput
@@ -3208,6 +3334,8 @@ export type UserCreateWithoutAiConversationsInput = {
   bookmarks?: Prisma.BookmarkCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemCreateNestedManyWithoutOwnerInput
@@ -3250,6 +3378,7 @@ export type UserUncheckedCreateWithoutAiConversationsInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelUncheckedCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentUncheckedCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedCreateNestedManyWithoutOwnerInput
@@ -3277,6 +3406,8 @@ export type UserUncheckedCreateWithoutAiConversationsInput = {
   bookmarks?: Prisma.BookmarkUncheckedCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistUncheckedCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedCreateNestedManyWithoutOwnerInput
@@ -3335,6 +3466,7 @@ export type UserUpdateWithoutAiConversationsInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUpdateManyWithoutOwnerNestedInput
@@ -3362,6 +3494,8 @@ export type UserUpdateWithoutAiConversationsInput = {
   bookmarks?: Prisma.BookmarkUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUpdateManyWithoutOwnerNestedInput
@@ -3404,6 +3538,7 @@ export type UserUncheckedUpdateWithoutAiConversationsInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUncheckedUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUncheckedUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedUpdateManyWithoutOwnerNestedInput
@@ -3431,6 +3566,8 @@ export type UserUncheckedUpdateWithoutAiConversationsInput = {
   bookmarks?: Prisma.BookmarkUncheckedUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUncheckedUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedUpdateManyWithoutOwnerNestedInput
@@ -3473,6 +3610,7 @@ export type UserCreateWithoutAiChatAttachmentsInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeCreateNestedManyWithoutOwnerInput
@@ -3500,6 +3638,8 @@ export type UserCreateWithoutAiChatAttachmentsInput = {
   bookmarks?: Prisma.BookmarkCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemCreateNestedManyWithoutOwnerInput
@@ -3542,6 +3682,7 @@ export type UserUncheckedCreateWithoutAiChatAttachmentsInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelUncheckedCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentUncheckedCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedCreateNestedManyWithoutOwnerInput
@@ -3569,6 +3710,8 @@ export type UserUncheckedCreateWithoutAiChatAttachmentsInput = {
   bookmarks?: Prisma.BookmarkUncheckedCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistUncheckedCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedCreateNestedManyWithoutOwnerInput
@@ -3627,6 +3770,7 @@ export type UserUpdateWithoutAiChatAttachmentsInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUpdateManyWithoutOwnerNestedInput
@@ -3654,6 +3798,8 @@ export type UserUpdateWithoutAiChatAttachmentsInput = {
   bookmarks?: Prisma.BookmarkUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUpdateManyWithoutOwnerNestedInput
@@ -3696,6 +3842,7 @@ export type UserUncheckedUpdateWithoutAiChatAttachmentsInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUncheckedUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUncheckedUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedUpdateManyWithoutOwnerNestedInput
@@ -3723,6 +3870,8 @@ export type UserUncheckedUpdateWithoutAiChatAttachmentsInput = {
   bookmarks?: Prisma.BookmarkUncheckedUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUncheckedUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedUpdateManyWithoutOwnerNestedInput
@@ -3765,6 +3914,7 @@ export type UserCreateWithoutBookmarksInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeCreateNestedManyWithoutOwnerInput
@@ -3792,6 +3942,8 @@ export type UserCreateWithoutBookmarksInput = {
   aiChatAttachments?: Prisma.AIChatAttachmentCreateNestedManyWithoutOwnerInput
   watchHistory?: Prisma.WatchHistoryCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemCreateNestedManyWithoutOwnerInput
@@ -3834,6 +3986,7 @@ export type UserUncheckedCreateWithoutBookmarksInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelUncheckedCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentUncheckedCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedCreateNestedManyWithoutOwnerInput
@@ -3861,6 +4014,8 @@ export type UserUncheckedCreateWithoutBookmarksInput = {
   aiChatAttachments?: Prisma.AIChatAttachmentUncheckedCreateNestedManyWithoutOwnerInput
   watchHistory?: Prisma.WatchHistoryUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistUncheckedCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedCreateNestedManyWithoutOwnerInput
@@ -3919,6 +4074,7 @@ export type UserUpdateWithoutBookmarksInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUpdateManyWithoutOwnerNestedInput
@@ -3946,6 +4102,8 @@ export type UserUpdateWithoutBookmarksInput = {
   aiChatAttachments?: Prisma.AIChatAttachmentUpdateManyWithoutOwnerNestedInput
   watchHistory?: Prisma.WatchHistoryUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUpdateManyWithoutOwnerNestedInput
@@ -3988,6 +4146,7 @@ export type UserUncheckedUpdateWithoutBookmarksInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUncheckedUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUncheckedUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedUpdateManyWithoutOwnerNestedInput
@@ -4015,6 +4174,8 @@ export type UserUncheckedUpdateWithoutBookmarksInput = {
   aiChatAttachments?: Prisma.AIChatAttachmentUncheckedUpdateManyWithoutOwnerNestedInput
   watchHistory?: Prisma.WatchHistoryUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUncheckedUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedUpdateManyWithoutOwnerNestedInput
@@ -4057,6 +4218,7 @@ export type UserCreateWithoutLikesInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeCreateNestedManyWithoutOwnerInput
@@ -4084,6 +4246,8 @@ export type UserCreateWithoutLikesInput = {
   bookmarks?: Prisma.BookmarkCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemCreateNestedManyWithoutOwnerInput
@@ -4126,6 +4290,7 @@ export type UserUncheckedCreateWithoutLikesInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelUncheckedCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentUncheckedCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedCreateNestedManyWithoutOwnerInput
@@ -4153,6 +4318,8 @@ export type UserUncheckedCreateWithoutLikesInput = {
   bookmarks?: Prisma.BookmarkUncheckedCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistUncheckedCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedCreateNestedManyWithoutOwnerInput
@@ -4211,6 +4378,7 @@ export type UserUpdateWithoutLikesInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUpdateManyWithoutOwnerNestedInput
@@ -4238,6 +4406,8 @@ export type UserUpdateWithoutLikesInput = {
   bookmarks?: Prisma.BookmarkUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUpdateManyWithoutOwnerNestedInput
@@ -4280,6 +4450,7 @@ export type UserUncheckedUpdateWithoutLikesInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUncheckedUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUncheckedUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedUpdateManyWithoutOwnerNestedInput
@@ -4307,6 +4478,8 @@ export type UserUncheckedUpdateWithoutLikesInput = {
   bookmarks?: Prisma.BookmarkUncheckedUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUncheckedUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedUpdateManyWithoutOwnerNestedInput
@@ -4349,6 +4522,7 @@ export type UserCreateWithoutVideoReportsInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeCreateNestedManyWithoutOwnerInput
@@ -4376,6 +4550,8 @@ export type UserCreateWithoutVideoReportsInput = {
   bookmarks?: Prisma.BookmarkCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemCreateNestedManyWithoutOwnerInput
@@ -4418,6 +4594,7 @@ export type UserUncheckedCreateWithoutVideoReportsInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelUncheckedCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentUncheckedCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedCreateNestedManyWithoutOwnerInput
@@ -4445,6 +4622,8 @@ export type UserUncheckedCreateWithoutVideoReportsInput = {
   bookmarks?: Prisma.BookmarkUncheckedCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistUncheckedCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedCreateNestedManyWithoutOwnerInput
@@ -4503,6 +4682,7 @@ export type UserUpdateWithoutVideoReportsInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUpdateManyWithoutOwnerNestedInput
@@ -4530,6 +4710,8 @@ export type UserUpdateWithoutVideoReportsInput = {
   bookmarks?: Prisma.BookmarkUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUpdateManyWithoutOwnerNestedInput
@@ -4572,6 +4754,7 @@ export type UserUncheckedUpdateWithoutVideoReportsInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUncheckedUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUncheckedUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedUpdateManyWithoutOwnerNestedInput
@@ -4599,6 +4782,8 @@ export type UserUncheckedUpdateWithoutVideoReportsInput = {
   bookmarks?: Prisma.BookmarkUncheckedUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUncheckedUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedUpdateManyWithoutOwnerNestedInput
@@ -4641,6 +4826,7 @@ export type UserCreateWithoutSubscriptionsInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeCreateNestedManyWithoutOwnerInput
@@ -4668,6 +4854,8 @@ export type UserCreateWithoutSubscriptionsInput = {
   bookmarks?: Prisma.BookmarkCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemCreateNestedManyWithoutOwnerInput
@@ -4710,6 +4898,7 @@ export type UserUncheckedCreateWithoutSubscriptionsInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelUncheckedCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentUncheckedCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedCreateNestedManyWithoutOwnerInput
@@ -4737,6 +4926,8 @@ export type UserUncheckedCreateWithoutSubscriptionsInput = {
   bookmarks?: Prisma.BookmarkUncheckedCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistUncheckedCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedCreateNestedManyWithoutOwnerInput
@@ -4795,6 +4986,7 @@ export type UserUpdateWithoutSubscriptionsInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUpdateManyWithoutOwnerNestedInput
@@ -4822,6 +5014,8 @@ export type UserUpdateWithoutSubscriptionsInput = {
   bookmarks?: Prisma.BookmarkUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUpdateManyWithoutOwnerNestedInput
@@ -4864,6 +5058,7 @@ export type UserUncheckedUpdateWithoutSubscriptionsInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUncheckedUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUncheckedUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedUpdateManyWithoutOwnerNestedInput
@@ -4891,6 +5086,8 @@ export type UserUncheckedUpdateWithoutSubscriptionsInput = {
   bookmarks?: Prisma.BookmarkUncheckedUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUncheckedUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedUpdateManyWithoutOwnerNestedInput
@@ -4933,6 +5130,7 @@ export type UserCreateWithoutCommentsInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeCreateNestedManyWithoutOwnerInput
@@ -4960,6 +5158,8 @@ export type UserCreateWithoutCommentsInput = {
   bookmarks?: Prisma.BookmarkCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemCreateNestedManyWithoutOwnerInput
@@ -5002,6 +5202,7 @@ export type UserUncheckedCreateWithoutCommentsInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelUncheckedCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentUncheckedCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedCreateNestedManyWithoutOwnerInput
@@ -5029,6 +5230,8 @@ export type UserUncheckedCreateWithoutCommentsInput = {
   bookmarks?: Prisma.BookmarkUncheckedCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistUncheckedCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedCreateNestedManyWithoutOwnerInput
@@ -5087,6 +5290,7 @@ export type UserUpdateWithoutCommentsInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUpdateManyWithoutOwnerNestedInput
@@ -5114,6 +5318,8 @@ export type UserUpdateWithoutCommentsInput = {
   bookmarks?: Prisma.BookmarkUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUpdateManyWithoutOwnerNestedInput
@@ -5156,6 +5362,7 @@ export type UserUncheckedUpdateWithoutCommentsInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUncheckedUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUncheckedUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedUpdateManyWithoutOwnerNestedInput
@@ -5183,6 +5390,8 @@ export type UserUncheckedUpdateWithoutCommentsInput = {
   bookmarks?: Prisma.BookmarkUncheckedUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUncheckedUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedUpdateManyWithoutOwnerNestedInput
@@ -5225,6 +5434,7 @@ export type UserCreateWithoutModerationStrikesInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeCreateNestedManyWithoutOwnerInput
@@ -5252,6 +5462,8 @@ export type UserCreateWithoutModerationStrikesInput = {
   bookmarks?: Prisma.BookmarkCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemCreateNestedManyWithoutOwnerInput
@@ -5294,6 +5506,7 @@ export type UserUncheckedCreateWithoutModerationStrikesInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelUncheckedCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentUncheckedCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedCreateNestedManyWithoutOwnerInput
@@ -5321,6 +5534,8 @@ export type UserUncheckedCreateWithoutModerationStrikesInput = {
   bookmarks?: Prisma.BookmarkUncheckedCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistUncheckedCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedCreateNestedManyWithoutOwnerInput
@@ -5379,6 +5594,7 @@ export type UserUpdateWithoutModerationStrikesInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUpdateManyWithoutOwnerNestedInput
@@ -5406,6 +5622,8 @@ export type UserUpdateWithoutModerationStrikesInput = {
   bookmarks?: Prisma.BookmarkUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUpdateManyWithoutOwnerNestedInput
@@ -5448,6 +5666,7 @@ export type UserUncheckedUpdateWithoutModerationStrikesInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUncheckedUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUncheckedUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedUpdateManyWithoutOwnerNestedInput
@@ -5475,6 +5694,8 @@ export type UserUncheckedUpdateWithoutModerationStrikesInput = {
   bookmarks?: Prisma.BookmarkUncheckedUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUncheckedUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedUpdateManyWithoutOwnerNestedInput
@@ -5517,6 +5738,7 @@ export type UserCreateWithoutModerationAppealsInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeCreateNestedManyWithoutOwnerInput
@@ -5544,6 +5766,8 @@ export type UserCreateWithoutModerationAppealsInput = {
   bookmarks?: Prisma.BookmarkCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemCreateNestedManyWithoutOwnerInput
@@ -5586,6 +5810,7 @@ export type UserUncheckedCreateWithoutModerationAppealsInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelUncheckedCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentUncheckedCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedCreateNestedManyWithoutOwnerInput
@@ -5613,6 +5838,8 @@ export type UserUncheckedCreateWithoutModerationAppealsInput = {
   bookmarks?: Prisma.BookmarkUncheckedCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistUncheckedCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedCreateNestedManyWithoutOwnerInput
@@ -5671,6 +5898,7 @@ export type UserUpdateWithoutModerationAppealsInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUpdateManyWithoutOwnerNestedInput
@@ -5698,6 +5926,8 @@ export type UserUpdateWithoutModerationAppealsInput = {
   bookmarks?: Prisma.BookmarkUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUpdateManyWithoutOwnerNestedInput
@@ -5740,6 +5970,7 @@ export type UserUncheckedUpdateWithoutModerationAppealsInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUncheckedUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUncheckedUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedUpdateManyWithoutOwnerNestedInput
@@ -5767,6 +5998,8 @@ export type UserUncheckedUpdateWithoutModerationAppealsInput = {
   bookmarks?: Prisma.BookmarkUncheckedUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUncheckedUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedUpdateManyWithoutOwnerNestedInput
@@ -5809,6 +6042,7 @@ export type UserCreateWithoutCreatorTerminationsInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeCreateNestedManyWithoutOwnerInput
@@ -5836,6 +6070,8 @@ export type UserCreateWithoutCreatorTerminationsInput = {
   bookmarks?: Prisma.BookmarkCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemCreateNestedManyWithoutOwnerInput
@@ -5878,6 +6114,7 @@ export type UserUncheckedCreateWithoutCreatorTerminationsInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelUncheckedCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentUncheckedCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedCreateNestedManyWithoutOwnerInput
@@ -5905,6 +6142,8 @@ export type UserUncheckedCreateWithoutCreatorTerminationsInput = {
   bookmarks?: Prisma.BookmarkUncheckedCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistUncheckedCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedCreateNestedManyWithoutOwnerInput
@@ -5963,6 +6202,7 @@ export type UserUpdateWithoutCreatorTerminationsInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUpdateManyWithoutOwnerNestedInput
@@ -5990,6 +6230,8 @@ export type UserUpdateWithoutCreatorTerminationsInput = {
   bookmarks?: Prisma.BookmarkUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUpdateManyWithoutOwnerNestedInput
@@ -6032,6 +6274,7 @@ export type UserUncheckedUpdateWithoutCreatorTerminationsInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUncheckedUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUncheckedUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedUpdateManyWithoutOwnerNestedInput
@@ -6059,6 +6302,8 @@ export type UserUncheckedUpdateWithoutCreatorTerminationsInput = {
   bookmarks?: Prisma.BookmarkUncheckedUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUncheckedUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedUpdateManyWithoutOwnerNestedInput
@@ -6101,6 +6346,7 @@ export type UserCreateWithoutPromotionAccessRequestsInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeCreateNestedManyWithoutOwnerInput
@@ -6128,6 +6374,8 @@ export type UserCreateWithoutPromotionAccessRequestsInput = {
   bookmarks?: Prisma.BookmarkCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemCreateNestedManyWithoutOwnerInput
@@ -6170,6 +6418,7 @@ export type UserUncheckedCreateWithoutPromotionAccessRequestsInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelUncheckedCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentUncheckedCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedCreateNestedManyWithoutOwnerInput
@@ -6197,6 +6446,8 @@ export type UserUncheckedCreateWithoutPromotionAccessRequestsInput = {
   bookmarks?: Prisma.BookmarkUncheckedCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistUncheckedCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedCreateNestedManyWithoutOwnerInput
@@ -6244,6 +6495,7 @@ export type UserCreateWithoutReviewedPromotionRequestsInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeCreateNestedManyWithoutOwnerInput
@@ -6271,6 +6523,8 @@ export type UserCreateWithoutReviewedPromotionRequestsInput = {
   bookmarks?: Prisma.BookmarkCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemCreateNestedManyWithoutOwnerInput
@@ -6313,6 +6567,7 @@ export type UserUncheckedCreateWithoutReviewedPromotionRequestsInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelUncheckedCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentUncheckedCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedCreateNestedManyWithoutOwnerInput
@@ -6340,6 +6595,8 @@ export type UserUncheckedCreateWithoutReviewedPromotionRequestsInput = {
   bookmarks?: Prisma.BookmarkUncheckedCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistUncheckedCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedCreateNestedManyWithoutOwnerInput
@@ -6398,6 +6655,7 @@ export type UserUpdateWithoutPromotionAccessRequestsInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUpdateManyWithoutOwnerNestedInput
@@ -6425,6 +6683,8 @@ export type UserUpdateWithoutPromotionAccessRequestsInput = {
   bookmarks?: Prisma.BookmarkUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUpdateManyWithoutOwnerNestedInput
@@ -6467,6 +6727,7 @@ export type UserUncheckedUpdateWithoutPromotionAccessRequestsInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUncheckedUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUncheckedUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedUpdateManyWithoutOwnerNestedInput
@@ -6494,6 +6755,8 @@ export type UserUncheckedUpdateWithoutPromotionAccessRequestsInput = {
   bookmarks?: Prisma.BookmarkUncheckedUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUncheckedUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedUpdateManyWithoutOwnerNestedInput
@@ -6547,6 +6810,7 @@ export type UserUpdateWithoutReviewedPromotionRequestsInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUpdateManyWithoutOwnerNestedInput
@@ -6574,6 +6838,8 @@ export type UserUpdateWithoutReviewedPromotionRequestsInput = {
   bookmarks?: Prisma.BookmarkUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUpdateManyWithoutOwnerNestedInput
@@ -6616,6 +6882,7 @@ export type UserUncheckedUpdateWithoutReviewedPromotionRequestsInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUncheckedUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUncheckedUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedUpdateManyWithoutOwnerNestedInput
@@ -6643,6 +6910,8 @@ export type UserUncheckedUpdateWithoutReviewedPromotionRequestsInput = {
   bookmarks?: Prisma.BookmarkUncheckedUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUncheckedUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedUpdateManyWithoutOwnerNestedInput
@@ -6685,6 +6954,7 @@ export type UserCreateWithoutPromotionCampaignsInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeCreateNestedManyWithoutOwnerInput
@@ -6712,6 +6982,8 @@ export type UserCreateWithoutPromotionCampaignsInput = {
   bookmarks?: Prisma.BookmarkCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemCreateNestedManyWithoutOwnerInput
@@ -6754,6 +7026,7 @@ export type UserUncheckedCreateWithoutPromotionCampaignsInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelUncheckedCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentUncheckedCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedCreateNestedManyWithoutOwnerInput
@@ -6781,6 +7054,8 @@ export type UserUncheckedCreateWithoutPromotionCampaignsInput = {
   bookmarks?: Prisma.BookmarkUncheckedCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistUncheckedCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedCreateNestedManyWithoutOwnerInput
@@ -6839,6 +7114,7 @@ export type UserUpdateWithoutPromotionCampaignsInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUpdateManyWithoutOwnerNestedInput
@@ -6866,6 +7142,8 @@ export type UserUpdateWithoutPromotionCampaignsInput = {
   bookmarks?: Prisma.BookmarkUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUpdateManyWithoutOwnerNestedInput
@@ -6908,6 +7186,7 @@ export type UserUncheckedUpdateWithoutPromotionCampaignsInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUncheckedUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUncheckedUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedUpdateManyWithoutOwnerNestedInput
@@ -6935,6 +7214,8 @@ export type UserUncheckedUpdateWithoutPromotionCampaignsInput = {
   bookmarks?: Prisma.BookmarkUncheckedUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUncheckedUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedUpdateManyWithoutOwnerNestedInput
@@ -6977,6 +7258,7 @@ export type UserCreateWithoutPromotionReviewsInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeCreateNestedManyWithoutOwnerInput
@@ -7004,6 +7286,8 @@ export type UserCreateWithoutPromotionReviewsInput = {
   bookmarks?: Prisma.BookmarkCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemCreateNestedManyWithoutOwnerInput
@@ -7046,6 +7330,7 @@ export type UserUncheckedCreateWithoutPromotionReviewsInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelUncheckedCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentUncheckedCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedCreateNestedManyWithoutOwnerInput
@@ -7073,6 +7358,8 @@ export type UserUncheckedCreateWithoutPromotionReviewsInput = {
   bookmarks?: Prisma.BookmarkUncheckedCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistUncheckedCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedCreateNestedManyWithoutOwnerInput
@@ -7131,6 +7418,7 @@ export type UserUpdateWithoutPromotionReviewsInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUpdateManyWithoutOwnerNestedInput
@@ -7158,6 +7446,8 @@ export type UserUpdateWithoutPromotionReviewsInput = {
   bookmarks?: Prisma.BookmarkUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUpdateManyWithoutOwnerNestedInput
@@ -7200,6 +7490,7 @@ export type UserUncheckedUpdateWithoutPromotionReviewsInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUncheckedUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUncheckedUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedUpdateManyWithoutOwnerNestedInput
@@ -7227,6 +7518,8 @@ export type UserUncheckedUpdateWithoutPromotionReviewsInput = {
   bookmarks?: Prisma.BookmarkUncheckedUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUncheckedUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedUpdateManyWithoutOwnerNestedInput
@@ -7269,6 +7562,7 @@ export type UserCreateWithoutIdentityRecoveryCodesInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeCreateNestedManyWithoutOwnerInput
@@ -7296,6 +7590,8 @@ export type UserCreateWithoutIdentityRecoveryCodesInput = {
   bookmarks?: Prisma.BookmarkCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemCreateNestedManyWithoutOwnerInput
@@ -7338,6 +7634,7 @@ export type UserUncheckedCreateWithoutIdentityRecoveryCodesInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelUncheckedCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentUncheckedCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedCreateNestedManyWithoutOwnerInput
@@ -7365,6 +7662,8 @@ export type UserUncheckedCreateWithoutIdentityRecoveryCodesInput = {
   bookmarks?: Prisma.BookmarkUncheckedCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistUncheckedCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedCreateNestedManyWithoutOwnerInput
@@ -7423,6 +7722,7 @@ export type UserUpdateWithoutIdentityRecoveryCodesInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUpdateManyWithoutOwnerNestedInput
@@ -7450,6 +7750,8 @@ export type UserUpdateWithoutIdentityRecoveryCodesInput = {
   bookmarks?: Prisma.BookmarkUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUpdateManyWithoutOwnerNestedInput
@@ -7492,6 +7794,7 @@ export type UserUncheckedUpdateWithoutIdentityRecoveryCodesInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUncheckedUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUncheckedUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedUpdateManyWithoutOwnerNestedInput
@@ -7519,6 +7822,8 @@ export type UserUncheckedUpdateWithoutIdentityRecoveryCodesInput = {
   bookmarks?: Prisma.BookmarkUncheckedUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUncheckedUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedUpdateManyWithoutOwnerNestedInput
@@ -7561,6 +7866,7 @@ export type UserCreateWithoutIdentityRecoverySessionsInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeCreateNestedManyWithoutOwnerInput
@@ -7588,6 +7894,8 @@ export type UserCreateWithoutIdentityRecoverySessionsInput = {
   bookmarks?: Prisma.BookmarkCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemCreateNestedManyWithoutOwnerInput
@@ -7630,6 +7938,7 @@ export type UserUncheckedCreateWithoutIdentityRecoverySessionsInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelUncheckedCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentUncheckedCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedCreateNestedManyWithoutOwnerInput
@@ -7657,6 +7966,8 @@ export type UserUncheckedCreateWithoutIdentityRecoverySessionsInput = {
   bookmarks?: Prisma.BookmarkUncheckedCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistUncheckedCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedCreateNestedManyWithoutOwnerInput
@@ -7715,6 +8026,7 @@ export type UserUpdateWithoutIdentityRecoverySessionsInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUpdateManyWithoutOwnerNestedInput
@@ -7742,6 +8054,8 @@ export type UserUpdateWithoutIdentityRecoverySessionsInput = {
   bookmarks?: Prisma.BookmarkUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUpdateManyWithoutOwnerNestedInput
@@ -7784,6 +8098,7 @@ export type UserUncheckedUpdateWithoutIdentityRecoverySessionsInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUncheckedUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUncheckedUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedUpdateManyWithoutOwnerNestedInput
@@ -7811,6 +8126,8 @@ export type UserUncheckedUpdateWithoutIdentityRecoverySessionsInput = {
   bookmarks?: Prisma.BookmarkUncheckedUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUncheckedUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedUpdateManyWithoutOwnerNestedInput
@@ -7853,6 +8170,7 @@ export type UserCreateWithoutIdentityRecoveryChallengesInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeCreateNestedManyWithoutOwnerInput
@@ -7880,6 +8198,8 @@ export type UserCreateWithoutIdentityRecoveryChallengesInput = {
   bookmarks?: Prisma.BookmarkCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemCreateNestedManyWithoutOwnerInput
@@ -7922,6 +8242,7 @@ export type UserUncheckedCreateWithoutIdentityRecoveryChallengesInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelUncheckedCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentUncheckedCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedCreateNestedManyWithoutOwnerInput
@@ -7949,6 +8270,8 @@ export type UserUncheckedCreateWithoutIdentityRecoveryChallengesInput = {
   bookmarks?: Prisma.BookmarkUncheckedCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistUncheckedCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedCreateNestedManyWithoutOwnerInput
@@ -8007,6 +8330,7 @@ export type UserUpdateWithoutIdentityRecoveryChallengesInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUpdateManyWithoutOwnerNestedInput
@@ -8034,6 +8358,8 @@ export type UserUpdateWithoutIdentityRecoveryChallengesInput = {
   bookmarks?: Prisma.BookmarkUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUpdateManyWithoutOwnerNestedInput
@@ -8076,6 +8402,7 @@ export type UserUncheckedUpdateWithoutIdentityRecoveryChallengesInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUncheckedUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUncheckedUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedUpdateManyWithoutOwnerNestedInput
@@ -8103,6 +8430,8 @@ export type UserUncheckedUpdateWithoutIdentityRecoveryChallengesInput = {
   bookmarks?: Prisma.BookmarkUncheckedUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUncheckedUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedUpdateManyWithoutOwnerNestedInput
@@ -8145,6 +8474,7 @@ export type UserCreateWithoutIdentityUpdateChallengesInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeCreateNestedManyWithoutOwnerInput
@@ -8172,6 +8502,8 @@ export type UserCreateWithoutIdentityUpdateChallengesInput = {
   bookmarks?: Prisma.BookmarkCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemCreateNestedManyWithoutOwnerInput
@@ -8214,6 +8546,7 @@ export type UserUncheckedCreateWithoutIdentityUpdateChallengesInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelUncheckedCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentUncheckedCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedCreateNestedManyWithoutOwnerInput
@@ -8241,6 +8574,8 @@ export type UserUncheckedCreateWithoutIdentityUpdateChallengesInput = {
   bookmarks?: Prisma.BookmarkUncheckedCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistUncheckedCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedCreateNestedManyWithoutOwnerInput
@@ -8299,6 +8634,7 @@ export type UserUpdateWithoutIdentityUpdateChallengesInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUpdateManyWithoutOwnerNestedInput
@@ -8326,6 +8662,8 @@ export type UserUpdateWithoutIdentityUpdateChallengesInput = {
   bookmarks?: Prisma.BookmarkUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUpdateManyWithoutOwnerNestedInput
@@ -8368,6 +8706,7 @@ export type UserUncheckedUpdateWithoutIdentityUpdateChallengesInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUncheckedUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUncheckedUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedUpdateManyWithoutOwnerNestedInput
@@ -8395,6 +8734,8 @@ export type UserUncheckedUpdateWithoutIdentityUpdateChallengesInput = {
   bookmarks?: Prisma.BookmarkUncheckedUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUncheckedUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedUpdateManyWithoutOwnerNestedInput
@@ -8437,6 +8778,7 @@ export type UserCreateWithoutIdentityRecoveryAuditsInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeCreateNestedManyWithoutOwnerInput
@@ -8464,6 +8806,8 @@ export type UserCreateWithoutIdentityRecoveryAuditsInput = {
   bookmarks?: Prisma.BookmarkCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemCreateNestedManyWithoutOwnerInput
@@ -8506,6 +8850,7 @@ export type UserUncheckedCreateWithoutIdentityRecoveryAuditsInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelUncheckedCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentUncheckedCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedCreateNestedManyWithoutOwnerInput
@@ -8533,6 +8878,8 @@ export type UserUncheckedCreateWithoutIdentityRecoveryAuditsInput = {
   bookmarks?: Prisma.BookmarkUncheckedCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistUncheckedCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedCreateNestedManyWithoutOwnerInput
@@ -8591,6 +8938,7 @@ export type UserUpdateWithoutIdentityRecoveryAuditsInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUpdateManyWithoutOwnerNestedInput
@@ -8618,6 +8966,8 @@ export type UserUpdateWithoutIdentityRecoveryAuditsInput = {
   bookmarks?: Prisma.BookmarkUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUpdateManyWithoutOwnerNestedInput
@@ -8660,6 +9010,7 @@ export type UserUncheckedUpdateWithoutIdentityRecoveryAuditsInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUncheckedUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUncheckedUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedUpdateManyWithoutOwnerNestedInput
@@ -8687,6 +9038,8 @@ export type UserUncheckedUpdateWithoutIdentityRecoveryAuditsInput = {
   bookmarks?: Prisma.BookmarkUncheckedUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUncheckedUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedUpdateManyWithoutOwnerNestedInput
@@ -8729,6 +9082,7 @@ export type UserCreateWithoutWatchHistoryInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeCreateNestedManyWithoutOwnerInput
@@ -8756,6 +9110,8 @@ export type UserCreateWithoutWatchHistoryInput = {
   aiChatAttachments?: Prisma.AIChatAttachmentCreateNestedManyWithoutOwnerInput
   bookmarks?: Prisma.BookmarkCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemCreateNestedManyWithoutOwnerInput
@@ -8798,6 +9154,7 @@ export type UserUncheckedCreateWithoutWatchHistoryInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelUncheckedCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentUncheckedCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedCreateNestedManyWithoutOwnerInput
@@ -8825,6 +9182,8 @@ export type UserUncheckedCreateWithoutWatchHistoryInput = {
   aiChatAttachments?: Prisma.AIChatAttachmentUncheckedCreateNestedManyWithoutOwnerInput
   bookmarks?: Prisma.BookmarkUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistUncheckedCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedCreateNestedManyWithoutOwnerInput
@@ -8883,6 +9242,7 @@ export type UserUpdateWithoutWatchHistoryInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUpdateManyWithoutOwnerNestedInput
@@ -8910,6 +9270,8 @@ export type UserUpdateWithoutWatchHistoryInput = {
   aiChatAttachments?: Prisma.AIChatAttachmentUpdateManyWithoutOwnerNestedInput
   bookmarks?: Prisma.BookmarkUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUpdateManyWithoutOwnerNestedInput
@@ -8952,6 +9314,7 @@ export type UserUncheckedUpdateWithoutWatchHistoryInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUncheckedUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUncheckedUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedUpdateManyWithoutOwnerNestedInput
@@ -8979,6 +9342,8 @@ export type UserUncheckedUpdateWithoutWatchHistoryInput = {
   aiChatAttachments?: Prisma.AIChatAttachmentUncheckedUpdateManyWithoutOwnerNestedInput
   bookmarks?: Prisma.BookmarkUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUncheckedUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedUpdateManyWithoutOwnerNestedInput
@@ -9021,6 +9386,7 @@ export type UserCreateWithoutNotificationsInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeCreateNestedManyWithoutOwnerInput
@@ -9048,6 +9414,8 @@ export type UserCreateWithoutNotificationsInput = {
   aiChatAttachments?: Prisma.AIChatAttachmentCreateNestedManyWithoutOwnerInput
   bookmarks?: Prisma.BookmarkCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemCreateNestedManyWithoutOwnerInput
@@ -9090,6 +9458,7 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelUncheckedCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentUncheckedCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedCreateNestedManyWithoutOwnerInput
@@ -9117,6 +9486,8 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   aiChatAttachments?: Prisma.AIChatAttachmentUncheckedCreateNestedManyWithoutOwnerInput
   bookmarks?: Prisma.BookmarkUncheckedCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryUncheckedCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistUncheckedCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedCreateNestedManyWithoutOwnerInput
@@ -9175,6 +9546,7 @@ export type UserUpdateWithoutNotificationsInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUpdateManyWithoutOwnerNestedInput
@@ -9202,6 +9574,8 @@ export type UserUpdateWithoutNotificationsInput = {
   aiChatAttachments?: Prisma.AIChatAttachmentUpdateManyWithoutOwnerNestedInput
   bookmarks?: Prisma.BookmarkUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUpdateManyWithoutOwnerNestedInput
@@ -9244,6 +9618,7 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUncheckedUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUncheckedUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedUpdateManyWithoutOwnerNestedInput
@@ -9271,6 +9646,8 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   aiChatAttachments?: Prisma.AIChatAttachmentUncheckedUpdateManyWithoutOwnerNestedInput
   bookmarks?: Prisma.BookmarkUncheckedUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUncheckedUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUncheckedUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedUpdateManyWithoutOwnerNestedInput
@@ -9313,6 +9690,7 @@ export type UserCreateWithoutPlaybackEventsInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeCreateNestedManyWithoutOwnerInput
@@ -9341,6 +9719,8 @@ export type UserCreateWithoutPlaybackEventsInput = {
   bookmarks?: Prisma.BookmarkCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutAcceptedByInput
   playlists?: Prisma.PlaylistCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemCreateNestedManyWithoutOwnerInput
 }
@@ -9382,6 +9762,7 @@ export type UserUncheckedCreateWithoutPlaybackEventsInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelUncheckedCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentUncheckedCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedCreateNestedManyWithoutOwnerInput
@@ -9410,6 +9791,8 @@ export type UserUncheckedCreateWithoutPlaybackEventsInput = {
   bookmarks?: Prisma.BookmarkUncheckedCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutAcceptedByInput
   playlists?: Prisma.PlaylistUncheckedCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedCreateNestedManyWithoutOwnerInput
 }
@@ -9467,6 +9850,7 @@ export type UserUpdateWithoutPlaybackEventsInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUpdateManyWithoutOwnerNestedInput
@@ -9495,6 +9879,8 @@ export type UserUpdateWithoutPlaybackEventsInput = {
   bookmarks?: Prisma.BookmarkUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutAcceptedByNestedInput
   playlists?: Prisma.PlaylistUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUpdateManyWithoutOwnerNestedInput
 }
@@ -9536,6 +9922,7 @@ export type UserUncheckedUpdateWithoutPlaybackEventsInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUncheckedUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUncheckedUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedUpdateManyWithoutOwnerNestedInput
@@ -9564,6 +9951,8 @@ export type UserUncheckedUpdateWithoutPlaybackEventsInput = {
   bookmarks?: Prisma.BookmarkUncheckedUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
   playlists?: Prisma.PlaylistUncheckedUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedUpdateManyWithoutOwnerNestedInput
 }
@@ -9605,6 +9994,7 @@ export type UserCreateWithoutPlaylistsInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeCreateNestedManyWithoutOwnerInput
@@ -9633,6 +10023,8 @@ export type UserCreateWithoutPlaylistsInput = {
   bookmarks?: Prisma.BookmarkCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventCreateNestedManyWithoutUserInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemCreateNestedManyWithoutOwnerInput
 }
@@ -9674,6 +10066,7 @@ export type UserUncheckedCreateWithoutPlaylistsInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelUncheckedCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentUncheckedCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedCreateNestedManyWithoutOwnerInput
@@ -9702,6 +10095,8 @@ export type UserUncheckedCreateWithoutPlaylistsInput = {
   bookmarks?: Prisma.BookmarkUncheckedCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedCreateNestedManyWithoutUserInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedCreateNestedManyWithoutOwnerInput
 }
@@ -9759,6 +10154,7 @@ export type UserUpdateWithoutPlaylistsInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUpdateManyWithoutOwnerNestedInput
@@ -9787,6 +10183,8 @@ export type UserUpdateWithoutPlaylistsInput = {
   bookmarks?: Prisma.BookmarkUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUpdateManyWithoutUserNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUpdateManyWithoutOwnerNestedInput
 }
@@ -9828,6 +10226,7 @@ export type UserUncheckedUpdateWithoutPlaylistsInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUncheckedUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUncheckedUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedUpdateManyWithoutOwnerNestedInput
@@ -9856,11 +10255,621 @@ export type UserUncheckedUpdateWithoutPlaylistsInput = {
   bookmarks?: Prisma.BookmarkUncheckedUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedUpdateManyWithoutUserNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutStudioWorkspaceItemsInput = {
+  id?: string
+  email: string
+  username: string
+  passwordHash?: string | null
+  displayName: string
+  firstName?: string | null
+  lastName?: string | null
+  dateOfBirth?: string | null
+  gender?: string | null
+  country?: string | null
+  emailVerified?: boolean
+  image?: string | null
+  role?: $Enums.UserRole
+  signupType?: $Enums.AccountType
+  creatorAgreementVersion?: string | null
+  creatorAgreementAcceptedAt?: Date | string | null
+  creatorApplicationStatus?: $Enums.CreatorApplicationStatus
+  creatorApplicationSubmittedAt?: Date | string | null
+  creatorApplicationReviewedAt?: Date | string | null
+  creatorApplicationReviewedById?: string | null
+  creatorApplicationReviewNote?: string | null
+  creatorSuspendedUntil?: Date | string | null
+  creatorTerminatedAt?: Date | string | null
+  creatorEmailVerifiedNotifiedAt?: Date | string | null
+  creatorStorageVerifiedNotifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  watchHistoryPaused?: boolean
+  creatorDefaultVisibility?: string
+  creatorDefaultLanguage?: string
+  creatorCommentsEnabled?: boolean
+  notifyUploadStatus?: boolean
+  notifyLiveEvents?: boolean
+  notifyPublishing?: boolean
+  channel?: Prisma.ChannelCreateNestedOneWithoutOwnerInput
+  twitchConnection?: Prisma.TwitchConnectionCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyCreateNestedOneWithoutOwnerInput
+  oneStreamConnection?: Prisma.OneStreamConnectionCreateNestedOneWithoutOwnerInput
+  streamingAgents?: Prisma.StreamingAgentCreateNestedManyWithoutOwnerInput
+  streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeCreateNestedManyWithoutOwnerInput
+  likes?: Prisma.VideoLikeCreateNestedManyWithoutUserInput
+  videoReports?: Prisma.VideoReportCreateNestedManyWithoutUserInput
+  comments?: Prisma.CommentCreateNestedManyWithoutUserInput
+  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutSubscriberInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  moderationStrikes?: Prisma.ModerationStrikeCreateNestedManyWithoutUserInput
+  moderationAppeals?: Prisma.ModerationAppealCreateNestedManyWithoutSubmittedByInput
+  creatorTerminations?: Prisma.CreatorTerminationCreateNestedManyWithoutUserInput
+  storageConnections?: Prisma.StorageConnectionCreateNestedManyWithoutOwnerInput
+  promotionAccessRequests?: Prisma.PromotionAccessRequestCreateNestedManyWithoutApplicantInput
+  reviewedPromotionRequests?: Prisma.PromotionAccessRequestCreateNestedManyWithoutReviewerInput
+  promotionCampaigns?: Prisma.PromotionCampaignCreateNestedManyWithoutOwnerInput
+  promotionReviews?: Prisma.PromotionReviewCreateNestedManyWithoutReviewerInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeCreateNestedManyWithoutUserInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionCreateNestedManyWithoutUserInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeCreateNestedManyWithoutUserInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeCreateNestedManyWithoutUserInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditCreateNestedManyWithoutUserInput
+  aiConversations?: Prisma.AIConversationCreateNestedManyWithoutOwnerInput
+  aiProviderProfiles?: Prisma.AIProviderProfileCreateNestedManyWithoutOwnerInput
+  aiChatAttachments?: Prisma.AIChatAttachmentCreateNestedManyWithoutOwnerInput
+  bookmarks?: Prisma.BookmarkCreateNestedManyWithoutUserInput
+  watchHistory?: Prisma.WatchHistoryCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutAcceptedByInput
+  playbackEvents?: Prisma.VideoPlaybackEventCreateNestedManyWithoutUserInput
+  playlists?: Prisma.PlaylistCreateNestedManyWithoutOwnerInput
+}
+
+export type UserUncheckedCreateWithoutStudioWorkspaceItemsInput = {
+  id?: string
+  email: string
+  username: string
+  passwordHash?: string | null
+  displayName: string
+  firstName?: string | null
+  lastName?: string | null
+  dateOfBirth?: string | null
+  gender?: string | null
+  country?: string | null
+  emailVerified?: boolean
+  image?: string | null
+  role?: $Enums.UserRole
+  signupType?: $Enums.AccountType
+  creatorAgreementVersion?: string | null
+  creatorAgreementAcceptedAt?: Date | string | null
+  creatorApplicationStatus?: $Enums.CreatorApplicationStatus
+  creatorApplicationSubmittedAt?: Date | string | null
+  creatorApplicationReviewedAt?: Date | string | null
+  creatorApplicationReviewedById?: string | null
+  creatorApplicationReviewNote?: string | null
+  creatorSuspendedUntil?: Date | string | null
+  creatorTerminatedAt?: Date | string | null
+  creatorEmailVerifiedNotifiedAt?: Date | string | null
+  creatorStorageVerifiedNotifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  watchHistoryPaused?: boolean
+  creatorDefaultVisibility?: string
+  creatorDefaultLanguage?: string
+  creatorCommentsEnabled?: boolean
+  notifyUploadStatus?: boolean
+  notifyLiveEvents?: boolean
+  notifyPublishing?: boolean
+  channel?: Prisma.ChannelUncheckedCreateNestedOneWithoutOwnerInput
+  twitchConnection?: Prisma.TwitchConnectionUncheckedCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedCreateNestedOneWithoutOwnerInput
+  oneStreamConnection?: Prisma.OneStreamConnectionUncheckedCreateNestedOneWithoutOwnerInput
+  streamingAgents?: Prisma.StreamingAgentUncheckedCreateNestedManyWithoutOwnerInput
+  streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedCreateNestedManyWithoutOwnerInput
+  likes?: Prisma.VideoLikeUncheckedCreateNestedManyWithoutUserInput
+  videoReports?: Prisma.VideoReportUncheckedCreateNestedManyWithoutUserInput
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutUserInput
+  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutSubscriberInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  moderationStrikes?: Prisma.ModerationStrikeUncheckedCreateNestedManyWithoutUserInput
+  moderationAppeals?: Prisma.ModerationAppealUncheckedCreateNestedManyWithoutSubmittedByInput
+  creatorTerminations?: Prisma.CreatorTerminationUncheckedCreateNestedManyWithoutUserInput
+  storageConnections?: Prisma.StorageConnectionUncheckedCreateNestedManyWithoutOwnerInput
+  promotionAccessRequests?: Prisma.PromotionAccessRequestUncheckedCreateNestedManyWithoutApplicantInput
+  reviewedPromotionRequests?: Prisma.PromotionAccessRequestUncheckedCreateNestedManyWithoutReviewerInput
+  promotionCampaigns?: Prisma.PromotionCampaignUncheckedCreateNestedManyWithoutOwnerInput
+  promotionReviews?: Prisma.PromotionReviewUncheckedCreateNestedManyWithoutReviewerInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUncheckedCreateNestedManyWithoutUserInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUncheckedCreateNestedManyWithoutUserInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUncheckedCreateNestedManyWithoutUserInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUncheckedCreateNestedManyWithoutUserInput
+  aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutOwnerInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUncheckedCreateNestedManyWithoutOwnerInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedCreateNestedManyWithoutOwnerInput
+  bookmarks?: Prisma.BookmarkUncheckedCreateNestedManyWithoutUserInput
+  watchHistory?: Prisma.WatchHistoryUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutAcceptedByInput
+  playbackEvents?: Prisma.VideoPlaybackEventUncheckedCreateNestedManyWithoutUserInput
+  playlists?: Prisma.PlaylistUncheckedCreateNestedManyWithoutOwnerInput
+}
+
+export type UserCreateOrConnectWithoutStudioWorkspaceItemsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutStudioWorkspaceItemsInput, Prisma.UserUncheckedCreateWithoutStudioWorkspaceItemsInput>
+}
+
+export type UserUpsertWithoutStudioWorkspaceItemsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutStudioWorkspaceItemsInput, Prisma.UserUncheckedUpdateWithoutStudioWorkspaceItemsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutStudioWorkspaceItemsInput, Prisma.UserUncheckedCreateWithoutStudioWorkspaceItemsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutStudioWorkspaceItemsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutStudioWorkspaceItemsInput, Prisma.UserUncheckedUpdateWithoutStudioWorkspaceItemsInput>
+}
+
+export type UserUpdateWithoutStudioWorkspaceItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  signupType?: Prisma.EnumAccountTypeFieldUpdateOperationsInput | $Enums.AccountType
+  creatorAgreementVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorAgreementAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationStatus?: Prisma.EnumCreatorApplicationStatusFieldUpdateOperationsInput | $Enums.CreatorApplicationStatus
+  creatorApplicationSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationReviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorApplicationReviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorSuspendedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorTerminatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorEmailVerifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorStorageVerifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  watchHistoryPaused?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  creatorDefaultVisibility?: Prisma.StringFieldUpdateOperationsInput | string
+  creatorDefaultLanguage?: Prisma.StringFieldUpdateOperationsInput | string
+  creatorCommentsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyUploadStatus?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyLiveEvents?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  channel?: Prisma.ChannelUpdateOneWithoutOwnerNestedInput
+  twitchConnection?: Prisma.TwitchConnectionUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUpdateOneWithoutOwnerNestedInput
+  oneStreamConnection?: Prisma.OneStreamConnectionUpdateOneWithoutOwnerNestedInput
+  streamingAgents?: Prisma.StreamingAgentUpdateManyWithoutOwnerNestedInput
+  streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUpdateManyWithoutOwnerNestedInput
+  likes?: Prisma.VideoLikeUpdateManyWithoutUserNestedInput
+  videoReports?: Prisma.VideoReportUpdateManyWithoutUserNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutUserNestedInput
+  subscriptions?: Prisma.SubscriptionUpdateManyWithoutSubscriberNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  moderationStrikes?: Prisma.ModerationStrikeUpdateManyWithoutUserNestedInput
+  moderationAppeals?: Prisma.ModerationAppealUpdateManyWithoutSubmittedByNestedInput
+  creatorTerminations?: Prisma.CreatorTerminationUpdateManyWithoutUserNestedInput
+  storageConnections?: Prisma.StorageConnectionUpdateManyWithoutOwnerNestedInput
+  promotionAccessRequests?: Prisma.PromotionAccessRequestUpdateManyWithoutApplicantNestedInput
+  reviewedPromotionRequests?: Prisma.PromotionAccessRequestUpdateManyWithoutReviewerNestedInput
+  promotionCampaigns?: Prisma.PromotionCampaignUpdateManyWithoutOwnerNestedInput
+  promotionReviews?: Prisma.PromotionReviewUpdateManyWithoutReviewerNestedInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUpdateManyWithoutUserNestedInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUpdateManyWithoutUserNestedInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUpdateManyWithoutUserNestedInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUpdateManyWithoutUserNestedInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUpdateManyWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUpdateManyWithoutOwnerNestedInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUpdateManyWithoutOwnerNestedInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUpdateManyWithoutOwnerNestedInput
+  bookmarks?: Prisma.BookmarkUpdateManyWithoutUserNestedInput
+  watchHistory?: Prisma.WatchHistoryUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutAcceptedByNestedInput
+  playbackEvents?: Prisma.VideoPlaybackEventUpdateManyWithoutUserNestedInput
+  playlists?: Prisma.PlaylistUpdateManyWithoutOwnerNestedInput
+}
+
+export type UserUncheckedUpdateWithoutStudioWorkspaceItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  signupType?: Prisma.EnumAccountTypeFieldUpdateOperationsInput | $Enums.AccountType
+  creatorAgreementVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorAgreementAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationStatus?: Prisma.EnumCreatorApplicationStatusFieldUpdateOperationsInput | $Enums.CreatorApplicationStatus
+  creatorApplicationSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationReviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorApplicationReviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorSuspendedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorTerminatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorEmailVerifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorStorageVerifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  watchHistoryPaused?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  creatorDefaultVisibility?: Prisma.StringFieldUpdateOperationsInput | string
+  creatorDefaultLanguage?: Prisma.StringFieldUpdateOperationsInput | string
+  creatorCommentsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyUploadStatus?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyLiveEvents?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  channel?: Prisma.ChannelUncheckedUpdateOneWithoutOwnerNestedInput
+  twitchConnection?: Prisma.TwitchConnectionUncheckedUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedUpdateOneWithoutOwnerNestedInput
+  oneStreamConnection?: Prisma.OneStreamConnectionUncheckedUpdateOneWithoutOwnerNestedInput
+  streamingAgents?: Prisma.StreamingAgentUncheckedUpdateManyWithoutOwnerNestedInput
+  streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedUpdateManyWithoutOwnerNestedInput
+  likes?: Prisma.VideoLikeUncheckedUpdateManyWithoutUserNestedInput
+  videoReports?: Prisma.VideoReportUncheckedUpdateManyWithoutUserNestedInput
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutUserNestedInput
+  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutSubscriberNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  moderationStrikes?: Prisma.ModerationStrikeUncheckedUpdateManyWithoutUserNestedInput
+  moderationAppeals?: Prisma.ModerationAppealUncheckedUpdateManyWithoutSubmittedByNestedInput
+  creatorTerminations?: Prisma.CreatorTerminationUncheckedUpdateManyWithoutUserNestedInput
+  storageConnections?: Prisma.StorageConnectionUncheckedUpdateManyWithoutOwnerNestedInput
+  promotionAccessRequests?: Prisma.PromotionAccessRequestUncheckedUpdateManyWithoutApplicantNestedInput
+  reviewedPromotionRequests?: Prisma.PromotionAccessRequestUncheckedUpdateManyWithoutReviewerNestedInput
+  promotionCampaigns?: Prisma.PromotionCampaignUncheckedUpdateManyWithoutOwnerNestedInput
+  promotionReviews?: Prisma.PromotionReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUncheckedUpdateManyWithoutUserNestedInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUncheckedUpdateManyWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUncheckedUpdateManyWithoutOwnerNestedInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedUpdateManyWithoutOwnerNestedInput
+  bookmarks?: Prisma.BookmarkUncheckedUpdateManyWithoutUserNestedInput
+  watchHistory?: Prisma.WatchHistoryUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
+  playbackEvents?: Prisma.VideoPlaybackEventUncheckedUpdateManyWithoutUserNestedInput
+  playlists?: Prisma.PlaylistUncheckedUpdateManyWithoutOwnerNestedInput
+}
+
+export type UserCreateWithoutTwitchConnectionInput = {
+  id?: string
+  email: string
+  username: string
+  passwordHash?: string | null
+  displayName: string
+  firstName?: string | null
+  lastName?: string | null
+  dateOfBirth?: string | null
+  gender?: string | null
+  country?: string | null
+  emailVerified?: boolean
+  image?: string | null
+  role?: $Enums.UserRole
+  signupType?: $Enums.AccountType
+  creatorAgreementVersion?: string | null
+  creatorAgreementAcceptedAt?: Date | string | null
+  creatorApplicationStatus?: $Enums.CreatorApplicationStatus
+  creatorApplicationSubmittedAt?: Date | string | null
+  creatorApplicationReviewedAt?: Date | string | null
+  creatorApplicationReviewedById?: string | null
+  creatorApplicationReviewNote?: string | null
+  creatorSuspendedUntil?: Date | string | null
+  creatorTerminatedAt?: Date | string | null
+  creatorEmailVerifiedNotifiedAt?: Date | string | null
+  creatorStorageVerifiedNotifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  watchHistoryPaused?: boolean
+  creatorDefaultVisibility?: string
+  creatorDefaultLanguage?: string
+  creatorCommentsEnabled?: boolean
+  notifyUploadStatus?: boolean
+  notifyLiveEvents?: boolean
+  notifyPublishing?: boolean
+  channel?: Prisma.ChannelCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyCreateNestedOneWithoutOwnerInput
+  oneStreamConnection?: Prisma.OneStreamConnectionCreateNestedOneWithoutOwnerInput
+  streamingAgents?: Prisma.StreamingAgentCreateNestedManyWithoutOwnerInput
+  streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeCreateNestedManyWithoutOwnerInput
+  likes?: Prisma.VideoLikeCreateNestedManyWithoutUserInput
+  videoReports?: Prisma.VideoReportCreateNestedManyWithoutUserInput
+  comments?: Prisma.CommentCreateNestedManyWithoutUserInput
+  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutSubscriberInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  moderationStrikes?: Prisma.ModerationStrikeCreateNestedManyWithoutUserInput
+  moderationAppeals?: Prisma.ModerationAppealCreateNestedManyWithoutSubmittedByInput
+  creatorTerminations?: Prisma.CreatorTerminationCreateNestedManyWithoutUserInput
+  storageConnections?: Prisma.StorageConnectionCreateNestedManyWithoutOwnerInput
+  promotionAccessRequests?: Prisma.PromotionAccessRequestCreateNestedManyWithoutApplicantInput
+  reviewedPromotionRequests?: Prisma.PromotionAccessRequestCreateNestedManyWithoutReviewerInput
+  promotionCampaigns?: Prisma.PromotionCampaignCreateNestedManyWithoutOwnerInput
+  promotionReviews?: Prisma.PromotionReviewCreateNestedManyWithoutReviewerInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeCreateNestedManyWithoutUserInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionCreateNestedManyWithoutUserInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeCreateNestedManyWithoutUserInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeCreateNestedManyWithoutUserInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditCreateNestedManyWithoutUserInput
+  aiConversations?: Prisma.AIConversationCreateNestedManyWithoutOwnerInput
+  aiProviderProfiles?: Prisma.AIProviderProfileCreateNestedManyWithoutOwnerInput
+  aiChatAttachments?: Prisma.AIChatAttachmentCreateNestedManyWithoutOwnerInput
+  bookmarks?: Prisma.BookmarkCreateNestedManyWithoutUserInput
+  watchHistory?: Prisma.WatchHistoryCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutAcceptedByInput
+  playbackEvents?: Prisma.VideoPlaybackEventCreateNestedManyWithoutUserInput
+  playlists?: Prisma.PlaylistCreateNestedManyWithoutOwnerInput
+  studioWorkspaceItems?: Prisma.StudioWorkspaceItemCreateNestedManyWithoutOwnerInput
+}
+
+export type UserUncheckedCreateWithoutTwitchConnectionInput = {
+  id?: string
+  email: string
+  username: string
+  passwordHash?: string | null
+  displayName: string
+  firstName?: string | null
+  lastName?: string | null
+  dateOfBirth?: string | null
+  gender?: string | null
+  country?: string | null
+  emailVerified?: boolean
+  image?: string | null
+  role?: $Enums.UserRole
+  signupType?: $Enums.AccountType
+  creatorAgreementVersion?: string | null
+  creatorAgreementAcceptedAt?: Date | string | null
+  creatorApplicationStatus?: $Enums.CreatorApplicationStatus
+  creatorApplicationSubmittedAt?: Date | string | null
+  creatorApplicationReviewedAt?: Date | string | null
+  creatorApplicationReviewedById?: string | null
+  creatorApplicationReviewNote?: string | null
+  creatorSuspendedUntil?: Date | string | null
+  creatorTerminatedAt?: Date | string | null
+  creatorEmailVerifiedNotifiedAt?: Date | string | null
+  creatorStorageVerifiedNotifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  watchHistoryPaused?: boolean
+  creatorDefaultVisibility?: string
+  creatorDefaultLanguage?: string
+  creatorCommentsEnabled?: boolean
+  notifyUploadStatus?: boolean
+  notifyLiveEvents?: boolean
+  notifyPublishing?: boolean
+  channel?: Prisma.ChannelUncheckedCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedCreateNestedOneWithoutOwnerInput
+  oneStreamConnection?: Prisma.OneStreamConnectionUncheckedCreateNestedOneWithoutOwnerInput
+  streamingAgents?: Prisma.StreamingAgentUncheckedCreateNestedManyWithoutOwnerInput
+  streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedCreateNestedManyWithoutOwnerInput
+  likes?: Prisma.VideoLikeUncheckedCreateNestedManyWithoutUserInput
+  videoReports?: Prisma.VideoReportUncheckedCreateNestedManyWithoutUserInput
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutUserInput
+  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutSubscriberInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  moderationStrikes?: Prisma.ModerationStrikeUncheckedCreateNestedManyWithoutUserInput
+  moderationAppeals?: Prisma.ModerationAppealUncheckedCreateNestedManyWithoutSubmittedByInput
+  creatorTerminations?: Prisma.CreatorTerminationUncheckedCreateNestedManyWithoutUserInput
+  storageConnections?: Prisma.StorageConnectionUncheckedCreateNestedManyWithoutOwnerInput
+  promotionAccessRequests?: Prisma.PromotionAccessRequestUncheckedCreateNestedManyWithoutApplicantInput
+  reviewedPromotionRequests?: Prisma.PromotionAccessRequestUncheckedCreateNestedManyWithoutReviewerInput
+  promotionCampaigns?: Prisma.PromotionCampaignUncheckedCreateNestedManyWithoutOwnerInput
+  promotionReviews?: Prisma.PromotionReviewUncheckedCreateNestedManyWithoutReviewerInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUncheckedCreateNestedManyWithoutUserInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUncheckedCreateNestedManyWithoutUserInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUncheckedCreateNestedManyWithoutUserInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUncheckedCreateNestedManyWithoutUserInput
+  aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutOwnerInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUncheckedCreateNestedManyWithoutOwnerInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedCreateNestedManyWithoutOwnerInput
+  bookmarks?: Prisma.BookmarkUncheckedCreateNestedManyWithoutUserInput
+  watchHistory?: Prisma.WatchHistoryUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutAcceptedByInput
+  playbackEvents?: Prisma.VideoPlaybackEventUncheckedCreateNestedManyWithoutUserInput
+  playlists?: Prisma.PlaylistUncheckedCreateNestedManyWithoutOwnerInput
+  studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedCreateNestedManyWithoutOwnerInput
+}
+
+export type UserCreateOrConnectWithoutTwitchConnectionInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutTwitchConnectionInput, Prisma.UserUncheckedCreateWithoutTwitchConnectionInput>
+}
+
+export type UserUpsertWithoutTwitchConnectionInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutTwitchConnectionInput, Prisma.UserUncheckedUpdateWithoutTwitchConnectionInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutTwitchConnectionInput, Prisma.UserUncheckedCreateWithoutTwitchConnectionInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutTwitchConnectionInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutTwitchConnectionInput, Prisma.UserUncheckedUpdateWithoutTwitchConnectionInput>
+}
+
+export type UserUpdateWithoutTwitchConnectionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  signupType?: Prisma.EnumAccountTypeFieldUpdateOperationsInput | $Enums.AccountType
+  creatorAgreementVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorAgreementAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationStatus?: Prisma.EnumCreatorApplicationStatusFieldUpdateOperationsInput | $Enums.CreatorApplicationStatus
+  creatorApplicationSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationReviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorApplicationReviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorSuspendedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorTerminatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorEmailVerifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorStorageVerifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  watchHistoryPaused?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  creatorDefaultVisibility?: Prisma.StringFieldUpdateOperationsInput | string
+  creatorDefaultLanguage?: Prisma.StringFieldUpdateOperationsInput | string
+  creatorCommentsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyUploadStatus?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyLiveEvents?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  channel?: Prisma.ChannelUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUpdateOneWithoutOwnerNestedInput
+  oneStreamConnection?: Prisma.OneStreamConnectionUpdateOneWithoutOwnerNestedInput
+  streamingAgents?: Prisma.StreamingAgentUpdateManyWithoutOwnerNestedInput
+  streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUpdateManyWithoutOwnerNestedInput
+  likes?: Prisma.VideoLikeUpdateManyWithoutUserNestedInput
+  videoReports?: Prisma.VideoReportUpdateManyWithoutUserNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutUserNestedInput
+  subscriptions?: Prisma.SubscriptionUpdateManyWithoutSubscriberNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  moderationStrikes?: Prisma.ModerationStrikeUpdateManyWithoutUserNestedInput
+  moderationAppeals?: Prisma.ModerationAppealUpdateManyWithoutSubmittedByNestedInput
+  creatorTerminations?: Prisma.CreatorTerminationUpdateManyWithoutUserNestedInput
+  storageConnections?: Prisma.StorageConnectionUpdateManyWithoutOwnerNestedInput
+  promotionAccessRequests?: Prisma.PromotionAccessRequestUpdateManyWithoutApplicantNestedInput
+  reviewedPromotionRequests?: Prisma.PromotionAccessRequestUpdateManyWithoutReviewerNestedInput
+  promotionCampaigns?: Prisma.PromotionCampaignUpdateManyWithoutOwnerNestedInput
+  promotionReviews?: Prisma.PromotionReviewUpdateManyWithoutReviewerNestedInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUpdateManyWithoutUserNestedInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUpdateManyWithoutUserNestedInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUpdateManyWithoutUserNestedInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUpdateManyWithoutUserNestedInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUpdateManyWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUpdateManyWithoutOwnerNestedInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUpdateManyWithoutOwnerNestedInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUpdateManyWithoutOwnerNestedInput
+  bookmarks?: Prisma.BookmarkUpdateManyWithoutUserNestedInput
+  watchHistory?: Prisma.WatchHistoryUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutAcceptedByNestedInput
+  playbackEvents?: Prisma.VideoPlaybackEventUpdateManyWithoutUserNestedInput
+  playlists?: Prisma.PlaylistUpdateManyWithoutOwnerNestedInput
+  studioWorkspaceItems?: Prisma.StudioWorkspaceItemUpdateManyWithoutOwnerNestedInput
+}
+
+export type UserUncheckedUpdateWithoutTwitchConnectionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  signupType?: Prisma.EnumAccountTypeFieldUpdateOperationsInput | $Enums.AccountType
+  creatorAgreementVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorAgreementAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationStatus?: Prisma.EnumCreatorApplicationStatusFieldUpdateOperationsInput | $Enums.CreatorApplicationStatus
+  creatorApplicationSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationReviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorApplicationReviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorSuspendedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorTerminatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorEmailVerifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorStorageVerifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  watchHistoryPaused?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  creatorDefaultVisibility?: Prisma.StringFieldUpdateOperationsInput | string
+  creatorDefaultLanguage?: Prisma.StringFieldUpdateOperationsInput | string
+  creatorCommentsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyUploadStatus?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyLiveEvents?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  channel?: Prisma.ChannelUncheckedUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedUpdateOneWithoutOwnerNestedInput
+  oneStreamConnection?: Prisma.OneStreamConnectionUncheckedUpdateOneWithoutOwnerNestedInput
+  streamingAgents?: Prisma.StreamingAgentUncheckedUpdateManyWithoutOwnerNestedInput
+  streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedUpdateManyWithoutOwnerNestedInput
+  likes?: Prisma.VideoLikeUncheckedUpdateManyWithoutUserNestedInput
+  videoReports?: Prisma.VideoReportUncheckedUpdateManyWithoutUserNestedInput
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutUserNestedInput
+  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutSubscriberNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  moderationStrikes?: Prisma.ModerationStrikeUncheckedUpdateManyWithoutUserNestedInput
+  moderationAppeals?: Prisma.ModerationAppealUncheckedUpdateManyWithoutSubmittedByNestedInput
+  creatorTerminations?: Prisma.CreatorTerminationUncheckedUpdateManyWithoutUserNestedInput
+  storageConnections?: Prisma.StorageConnectionUncheckedUpdateManyWithoutOwnerNestedInput
+  promotionAccessRequests?: Prisma.PromotionAccessRequestUncheckedUpdateManyWithoutApplicantNestedInput
+  reviewedPromotionRequests?: Prisma.PromotionAccessRequestUncheckedUpdateManyWithoutReviewerNestedInput
+  promotionCampaigns?: Prisma.PromotionCampaignUncheckedUpdateManyWithoutOwnerNestedInput
+  promotionReviews?: Prisma.PromotionReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUncheckedUpdateManyWithoutUserNestedInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUncheckedUpdateManyWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUncheckedUpdateManyWithoutOwnerNestedInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedUpdateManyWithoutOwnerNestedInput
+  bookmarks?: Prisma.BookmarkUncheckedUpdateManyWithoutUserNestedInput
+  watchHistory?: Prisma.WatchHistoryUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
+  playbackEvents?: Prisma.VideoPlaybackEventUncheckedUpdateManyWithoutUserNestedInput
+  playlists?: Prisma.PlaylistUncheckedUpdateManyWithoutOwnerNestedInput
+  studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedUpdateManyWithoutOwnerNestedInput
+}
+
+export type UserCreateWithoutTwitchManualStreamKeyInput = {
   id?: string
   email: string
   username: string
@@ -9925,11 +10934,14 @@ export type UserCreateWithoutStudioWorkspaceItemsInput = {
   bookmarks?: Prisma.BookmarkCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistCreateNestedManyWithoutOwnerInput
+  studioWorkspaceItems?: Prisma.StudioWorkspaceItemCreateNestedManyWithoutOwnerInput
 }
 
-export type UserUncheckedCreateWithoutStudioWorkspaceItemsInput = {
+export type UserUncheckedCreateWithoutTwitchManualStreamKeyInput = {
   id?: string
   email: string
   username: string
@@ -9994,27 +11006,30 @@ export type UserUncheckedCreateWithoutStudioWorkspaceItemsInput = {
   bookmarks?: Prisma.BookmarkUncheckedCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistUncheckedCreateNestedManyWithoutOwnerInput
+  studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedCreateNestedManyWithoutOwnerInput
 }
 
-export type UserCreateOrConnectWithoutStudioWorkspaceItemsInput = {
+export type UserCreateOrConnectWithoutTwitchManualStreamKeyInput = {
   where: Prisma.UserWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserCreateWithoutStudioWorkspaceItemsInput, Prisma.UserUncheckedCreateWithoutStudioWorkspaceItemsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutTwitchManualStreamKeyInput, Prisma.UserUncheckedCreateWithoutTwitchManualStreamKeyInput>
 }
 
-export type UserUpsertWithoutStudioWorkspaceItemsInput = {
-  update: Prisma.XOR<Prisma.UserUpdateWithoutStudioWorkspaceItemsInput, Prisma.UserUncheckedUpdateWithoutStudioWorkspaceItemsInput>
-  create: Prisma.XOR<Prisma.UserCreateWithoutStudioWorkspaceItemsInput, Prisma.UserUncheckedCreateWithoutStudioWorkspaceItemsInput>
+export type UserUpsertWithoutTwitchManualStreamKeyInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutTwitchManualStreamKeyInput, Prisma.UserUncheckedUpdateWithoutTwitchManualStreamKeyInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutTwitchManualStreamKeyInput, Prisma.UserUncheckedCreateWithoutTwitchManualStreamKeyInput>
   where?: Prisma.UserWhereInput
 }
 
-export type UserUpdateToOneWithWhereWithoutStudioWorkspaceItemsInput = {
+export type UserUpdateToOneWithWhereWithoutTwitchManualStreamKeyInput = {
   where?: Prisma.UserWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutStudioWorkspaceItemsInput, Prisma.UserUncheckedUpdateWithoutStudioWorkspaceItemsInput>
+  data: Prisma.XOR<Prisma.UserUpdateWithoutTwitchManualStreamKeyInput, Prisma.UserUncheckedUpdateWithoutTwitchManualStreamKeyInput>
 }
 
-export type UserUpdateWithoutStudioWorkspaceItemsInput = {
+export type UserUpdateWithoutTwitchManualStreamKeyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
@@ -10079,11 +11094,14 @@ export type UserUpdateWithoutStudioWorkspaceItemsInput = {
   bookmarks?: Prisma.BookmarkUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUpdateManyWithoutOwnerNestedInput
+  studioWorkspaceItems?: Prisma.StudioWorkspaceItemUpdateManyWithoutOwnerNestedInput
 }
 
-export type UserUncheckedUpdateWithoutStudioWorkspaceItemsInput = {
+export type UserUncheckedUpdateWithoutTwitchManualStreamKeyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
@@ -10148,297 +11166,8 @@ export type UserUncheckedUpdateWithoutStudioWorkspaceItemsInput = {
   bookmarks?: Prisma.BookmarkUncheckedUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  playbackEvents?: Prisma.VideoPlaybackEventUncheckedUpdateManyWithoutUserNestedInput
-  playlists?: Prisma.PlaylistUncheckedUpdateManyWithoutOwnerNestedInput
-}
-
-export type UserCreateWithoutTwitchConnectionInput = {
-  id?: string
-  email: string
-  username: string
-  passwordHash?: string | null
-  displayName: string
-  firstName?: string | null
-  lastName?: string | null
-  dateOfBirth?: string | null
-  gender?: string | null
-  country?: string | null
-  emailVerified?: boolean
-  image?: string | null
-  role?: $Enums.UserRole
-  signupType?: $Enums.AccountType
-  creatorAgreementVersion?: string | null
-  creatorAgreementAcceptedAt?: Date | string | null
-  creatorApplicationStatus?: $Enums.CreatorApplicationStatus
-  creatorApplicationSubmittedAt?: Date | string | null
-  creatorApplicationReviewedAt?: Date | string | null
-  creatorApplicationReviewedById?: string | null
-  creatorApplicationReviewNote?: string | null
-  creatorSuspendedUntil?: Date | string | null
-  creatorTerminatedAt?: Date | string | null
-  creatorEmailVerifiedNotifiedAt?: Date | string | null
-  creatorStorageVerifiedNotifiedAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  watchHistoryPaused?: boolean
-  creatorDefaultVisibility?: string
-  creatorDefaultLanguage?: string
-  creatorCommentsEnabled?: boolean
-  notifyUploadStatus?: boolean
-  notifyLiveEvents?: boolean
-  notifyPublishing?: boolean
-  channel?: Prisma.ChannelCreateNestedOneWithoutOwnerInput
-  oneStreamConnection?: Prisma.OneStreamConnectionCreateNestedOneWithoutOwnerInput
-  streamingAgents?: Prisma.StreamingAgentCreateNestedManyWithoutOwnerInput
-  streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeCreateNestedManyWithoutOwnerInput
-  likes?: Prisma.VideoLikeCreateNestedManyWithoutUserInput
-  videoReports?: Prisma.VideoReportCreateNestedManyWithoutUserInput
-  comments?: Prisma.CommentCreateNestedManyWithoutUserInput
-  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutSubscriberInput
-  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
-  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
-  moderationStrikes?: Prisma.ModerationStrikeCreateNestedManyWithoutUserInput
-  moderationAppeals?: Prisma.ModerationAppealCreateNestedManyWithoutSubmittedByInput
-  creatorTerminations?: Prisma.CreatorTerminationCreateNestedManyWithoutUserInput
-  storageConnections?: Prisma.StorageConnectionCreateNestedManyWithoutOwnerInput
-  promotionAccessRequests?: Prisma.PromotionAccessRequestCreateNestedManyWithoutApplicantInput
-  reviewedPromotionRequests?: Prisma.PromotionAccessRequestCreateNestedManyWithoutReviewerInput
-  promotionCampaigns?: Prisma.PromotionCampaignCreateNestedManyWithoutOwnerInput
-  promotionReviews?: Prisma.PromotionReviewCreateNestedManyWithoutReviewerInput
-  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeCreateNestedManyWithoutUserInput
-  identityRecoverySessions?: Prisma.IdentityRecoverySessionCreateNestedManyWithoutUserInput
-  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeCreateNestedManyWithoutUserInput
-  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeCreateNestedManyWithoutUserInput
-  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditCreateNestedManyWithoutUserInput
-  aiConversations?: Prisma.AIConversationCreateNestedManyWithoutOwnerInput
-  aiProviderProfiles?: Prisma.AIProviderProfileCreateNestedManyWithoutOwnerInput
-  aiChatAttachments?: Prisma.AIChatAttachmentCreateNestedManyWithoutOwnerInput
-  bookmarks?: Prisma.BookmarkCreateNestedManyWithoutUserInput
-  watchHistory?: Prisma.WatchHistoryCreateNestedManyWithoutUserInput
-  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
-  playbackEvents?: Prisma.VideoPlaybackEventCreateNestedManyWithoutUserInput
-  playlists?: Prisma.PlaylistCreateNestedManyWithoutOwnerInput
-  studioWorkspaceItems?: Prisma.StudioWorkspaceItemCreateNestedManyWithoutOwnerInput
-}
-
-export type UserUncheckedCreateWithoutTwitchConnectionInput = {
-  id?: string
-  email: string
-  username: string
-  passwordHash?: string | null
-  displayName: string
-  firstName?: string | null
-  lastName?: string | null
-  dateOfBirth?: string | null
-  gender?: string | null
-  country?: string | null
-  emailVerified?: boolean
-  image?: string | null
-  role?: $Enums.UserRole
-  signupType?: $Enums.AccountType
-  creatorAgreementVersion?: string | null
-  creatorAgreementAcceptedAt?: Date | string | null
-  creatorApplicationStatus?: $Enums.CreatorApplicationStatus
-  creatorApplicationSubmittedAt?: Date | string | null
-  creatorApplicationReviewedAt?: Date | string | null
-  creatorApplicationReviewedById?: string | null
-  creatorApplicationReviewNote?: string | null
-  creatorSuspendedUntil?: Date | string | null
-  creatorTerminatedAt?: Date | string | null
-  creatorEmailVerifiedNotifiedAt?: Date | string | null
-  creatorStorageVerifiedNotifiedAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  watchHistoryPaused?: boolean
-  creatorDefaultVisibility?: string
-  creatorDefaultLanguage?: string
-  creatorCommentsEnabled?: boolean
-  notifyUploadStatus?: boolean
-  notifyLiveEvents?: boolean
-  notifyPublishing?: boolean
-  channel?: Prisma.ChannelUncheckedCreateNestedOneWithoutOwnerInput
-  oneStreamConnection?: Prisma.OneStreamConnectionUncheckedCreateNestedOneWithoutOwnerInput
-  streamingAgents?: Prisma.StreamingAgentUncheckedCreateNestedManyWithoutOwnerInput
-  streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedCreateNestedManyWithoutOwnerInput
-  likes?: Prisma.VideoLikeUncheckedCreateNestedManyWithoutUserInput
-  videoReports?: Prisma.VideoReportUncheckedCreateNestedManyWithoutUserInput
-  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutUserInput
-  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutSubscriberInput
-  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
-  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
-  moderationStrikes?: Prisma.ModerationStrikeUncheckedCreateNestedManyWithoutUserInput
-  moderationAppeals?: Prisma.ModerationAppealUncheckedCreateNestedManyWithoutSubmittedByInput
-  creatorTerminations?: Prisma.CreatorTerminationUncheckedCreateNestedManyWithoutUserInput
-  storageConnections?: Prisma.StorageConnectionUncheckedCreateNestedManyWithoutOwnerInput
-  promotionAccessRequests?: Prisma.PromotionAccessRequestUncheckedCreateNestedManyWithoutApplicantInput
-  reviewedPromotionRequests?: Prisma.PromotionAccessRequestUncheckedCreateNestedManyWithoutReviewerInput
-  promotionCampaigns?: Prisma.PromotionCampaignUncheckedCreateNestedManyWithoutOwnerInput
-  promotionReviews?: Prisma.PromotionReviewUncheckedCreateNestedManyWithoutReviewerInput
-  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
-  identityRecoverySessions?: Prisma.IdentityRecoverySessionUncheckedCreateNestedManyWithoutUserInput
-  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUncheckedCreateNestedManyWithoutUserInput
-  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUncheckedCreateNestedManyWithoutUserInput
-  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUncheckedCreateNestedManyWithoutUserInput
-  aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutOwnerInput
-  aiProviderProfiles?: Prisma.AIProviderProfileUncheckedCreateNestedManyWithoutOwnerInput
-  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedCreateNestedManyWithoutOwnerInput
-  bookmarks?: Prisma.BookmarkUncheckedCreateNestedManyWithoutUserInput
-  watchHistory?: Prisma.WatchHistoryUncheckedCreateNestedManyWithoutUserInput
-  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-  playbackEvents?: Prisma.VideoPlaybackEventUncheckedCreateNestedManyWithoutUserInput
-  playlists?: Prisma.PlaylistUncheckedCreateNestedManyWithoutOwnerInput
-  studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedCreateNestedManyWithoutOwnerInput
-}
-
-export type UserCreateOrConnectWithoutTwitchConnectionInput = {
-  where: Prisma.UserWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserCreateWithoutTwitchConnectionInput, Prisma.UserUncheckedCreateWithoutTwitchConnectionInput>
-}
-
-export type UserUpsertWithoutTwitchConnectionInput = {
-  update: Prisma.XOR<Prisma.UserUpdateWithoutTwitchConnectionInput, Prisma.UserUncheckedUpdateWithoutTwitchConnectionInput>
-  create: Prisma.XOR<Prisma.UserCreateWithoutTwitchConnectionInput, Prisma.UserUncheckedCreateWithoutTwitchConnectionInput>
-  where?: Prisma.UserWhereInput
-}
-
-export type UserUpdateToOneWithWhereWithoutTwitchConnectionInput = {
-  where?: Prisma.UserWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutTwitchConnectionInput, Prisma.UserUncheckedUpdateWithoutTwitchConnectionInput>
-}
-
-export type UserUpdateWithoutTwitchConnectionInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  username?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  displayName?: Prisma.StringFieldUpdateOperationsInput | string
-  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
-  signupType?: Prisma.EnumAccountTypeFieldUpdateOperationsInput | $Enums.AccountType
-  creatorAgreementVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  creatorAgreementAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  creatorApplicationStatus?: Prisma.EnumCreatorApplicationStatusFieldUpdateOperationsInput | $Enums.CreatorApplicationStatus
-  creatorApplicationSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  creatorApplicationReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  creatorApplicationReviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  creatorApplicationReviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  creatorSuspendedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  creatorTerminatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  creatorEmailVerifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  creatorStorageVerifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  watchHistoryPaused?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  creatorDefaultVisibility?: Prisma.StringFieldUpdateOperationsInput | string
-  creatorDefaultLanguage?: Prisma.StringFieldUpdateOperationsInput | string
-  creatorCommentsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  notifyUploadStatus?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  notifyLiveEvents?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  channel?: Prisma.ChannelUpdateOneWithoutOwnerNestedInput
-  oneStreamConnection?: Prisma.OneStreamConnectionUpdateOneWithoutOwnerNestedInput
-  streamingAgents?: Prisma.StreamingAgentUpdateManyWithoutOwnerNestedInput
-  streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUpdateManyWithoutOwnerNestedInput
-  likes?: Prisma.VideoLikeUpdateManyWithoutUserNestedInput
-  videoReports?: Prisma.VideoReportUpdateManyWithoutUserNestedInput
-  comments?: Prisma.CommentUpdateManyWithoutUserNestedInput
-  subscriptions?: Prisma.SubscriptionUpdateManyWithoutSubscriberNestedInput
-  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
-  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
-  moderationStrikes?: Prisma.ModerationStrikeUpdateManyWithoutUserNestedInput
-  moderationAppeals?: Prisma.ModerationAppealUpdateManyWithoutSubmittedByNestedInput
-  creatorTerminations?: Prisma.CreatorTerminationUpdateManyWithoutUserNestedInput
-  storageConnections?: Prisma.StorageConnectionUpdateManyWithoutOwnerNestedInput
-  promotionAccessRequests?: Prisma.PromotionAccessRequestUpdateManyWithoutApplicantNestedInput
-  reviewedPromotionRequests?: Prisma.PromotionAccessRequestUpdateManyWithoutReviewerNestedInput
-  promotionCampaigns?: Prisma.PromotionCampaignUpdateManyWithoutOwnerNestedInput
-  promotionReviews?: Prisma.PromotionReviewUpdateManyWithoutReviewerNestedInput
-  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUpdateManyWithoutUserNestedInput
-  identityRecoverySessions?: Prisma.IdentityRecoverySessionUpdateManyWithoutUserNestedInput
-  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUpdateManyWithoutUserNestedInput
-  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUpdateManyWithoutUserNestedInput
-  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUpdateManyWithoutUserNestedInput
-  aiConversations?: Prisma.AIConversationUpdateManyWithoutOwnerNestedInput
-  aiProviderProfiles?: Prisma.AIProviderProfileUpdateManyWithoutOwnerNestedInput
-  aiChatAttachments?: Prisma.AIChatAttachmentUpdateManyWithoutOwnerNestedInput
-  bookmarks?: Prisma.BookmarkUpdateManyWithoutUserNestedInput
-  watchHistory?: Prisma.WatchHistoryUpdateManyWithoutUserNestedInput
-  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  playbackEvents?: Prisma.VideoPlaybackEventUpdateManyWithoutUserNestedInput
-  playlists?: Prisma.PlaylistUpdateManyWithoutOwnerNestedInput
-  studioWorkspaceItems?: Prisma.StudioWorkspaceItemUpdateManyWithoutOwnerNestedInput
-}
-
-export type UserUncheckedUpdateWithoutTwitchConnectionInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  username?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  displayName?: Prisma.StringFieldUpdateOperationsInput | string
-  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
-  signupType?: Prisma.EnumAccountTypeFieldUpdateOperationsInput | $Enums.AccountType
-  creatorAgreementVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  creatorAgreementAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  creatorApplicationStatus?: Prisma.EnumCreatorApplicationStatusFieldUpdateOperationsInput | $Enums.CreatorApplicationStatus
-  creatorApplicationSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  creatorApplicationReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  creatorApplicationReviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  creatorApplicationReviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  creatorSuspendedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  creatorTerminatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  creatorEmailVerifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  creatorStorageVerifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  watchHistoryPaused?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  creatorDefaultVisibility?: Prisma.StringFieldUpdateOperationsInput | string
-  creatorDefaultLanguage?: Prisma.StringFieldUpdateOperationsInput | string
-  creatorCommentsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  notifyUploadStatus?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  notifyLiveEvents?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  channel?: Prisma.ChannelUncheckedUpdateOneWithoutOwnerNestedInput
-  oneStreamConnection?: Prisma.OneStreamConnectionUncheckedUpdateOneWithoutOwnerNestedInput
-  streamingAgents?: Prisma.StreamingAgentUncheckedUpdateManyWithoutOwnerNestedInput
-  streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedUpdateManyWithoutOwnerNestedInput
-  likes?: Prisma.VideoLikeUncheckedUpdateManyWithoutUserNestedInput
-  videoReports?: Prisma.VideoReportUncheckedUpdateManyWithoutUserNestedInput
-  comments?: Prisma.CommentUncheckedUpdateManyWithoutUserNestedInput
-  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutSubscriberNestedInput
-  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
-  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
-  moderationStrikes?: Prisma.ModerationStrikeUncheckedUpdateManyWithoutUserNestedInput
-  moderationAppeals?: Prisma.ModerationAppealUncheckedUpdateManyWithoutSubmittedByNestedInput
-  creatorTerminations?: Prisma.CreatorTerminationUncheckedUpdateManyWithoutUserNestedInput
-  storageConnections?: Prisma.StorageConnectionUncheckedUpdateManyWithoutOwnerNestedInput
-  promotionAccessRequests?: Prisma.PromotionAccessRequestUncheckedUpdateManyWithoutApplicantNestedInput
-  reviewedPromotionRequests?: Prisma.PromotionAccessRequestUncheckedUpdateManyWithoutReviewerNestedInput
-  promotionCampaigns?: Prisma.PromotionCampaignUncheckedUpdateManyWithoutOwnerNestedInput
-  promotionReviews?: Prisma.PromotionReviewUncheckedUpdateManyWithoutReviewerNestedInput
-  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
-  identityRecoverySessions?: Prisma.IdentityRecoverySessionUncheckedUpdateManyWithoutUserNestedInput
-  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUncheckedUpdateManyWithoutUserNestedInput
-  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUncheckedUpdateManyWithoutUserNestedInput
-  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUncheckedUpdateManyWithoutUserNestedInput
-  aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutOwnerNestedInput
-  aiProviderProfiles?: Prisma.AIProviderProfileUncheckedUpdateManyWithoutOwnerNestedInput
-  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedUpdateManyWithoutOwnerNestedInput
-  bookmarks?: Prisma.BookmarkUncheckedUpdateManyWithoutUserNestedInput
-  watchHistory?: Prisma.WatchHistoryUncheckedUpdateManyWithoutUserNestedInput
-  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUncheckedUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedUpdateManyWithoutOwnerNestedInput
@@ -10481,6 +11210,7 @@ export type UserCreateWithoutOneStreamConnectionInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeCreateNestedManyWithoutOwnerInput
   likes?: Prisma.VideoLikeCreateNestedManyWithoutUserInput
@@ -10508,6 +11238,8 @@ export type UserCreateWithoutOneStreamConnectionInput = {
   bookmarks?: Prisma.BookmarkCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemCreateNestedManyWithoutOwnerInput
@@ -10550,6 +11282,7 @@ export type UserUncheckedCreateWithoutOneStreamConnectionInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelUncheckedCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentUncheckedCreateNestedManyWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedCreateNestedManyWithoutOwnerInput
   likes?: Prisma.VideoLikeUncheckedCreateNestedManyWithoutUserInput
@@ -10577,6 +11310,8 @@ export type UserUncheckedCreateWithoutOneStreamConnectionInput = {
   bookmarks?: Prisma.BookmarkUncheckedCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistUncheckedCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedCreateNestedManyWithoutOwnerInput
@@ -10635,6 +11370,7 @@ export type UserUpdateWithoutOneStreamConnectionInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUpdateManyWithoutOwnerNestedInput
   likes?: Prisma.VideoLikeUpdateManyWithoutUserNestedInput
@@ -10662,6 +11398,8 @@ export type UserUpdateWithoutOneStreamConnectionInput = {
   bookmarks?: Prisma.BookmarkUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUpdateManyWithoutOwnerNestedInput
@@ -10704,6 +11442,7 @@ export type UserUncheckedUpdateWithoutOneStreamConnectionInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUncheckedUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUncheckedUpdateManyWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedUpdateManyWithoutOwnerNestedInput
   likes?: Prisma.VideoLikeUncheckedUpdateManyWithoutUserNestedInput
@@ -10731,6 +11470,8 @@ export type UserUncheckedUpdateWithoutOneStreamConnectionInput = {
   bookmarks?: Prisma.BookmarkUncheckedUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUncheckedUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedUpdateManyWithoutOwnerNestedInput
@@ -10773,6 +11514,7 @@ export type UserCreateWithoutStreamingAgentsInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionCreateNestedOneWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeCreateNestedManyWithoutOwnerInput
   likes?: Prisma.VideoLikeCreateNestedManyWithoutUserInput
@@ -10800,6 +11542,8 @@ export type UserCreateWithoutStreamingAgentsInput = {
   bookmarks?: Prisma.BookmarkCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemCreateNestedManyWithoutOwnerInput
@@ -10842,6 +11586,7 @@ export type UserUncheckedCreateWithoutStreamingAgentsInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelUncheckedCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedCreateNestedOneWithoutOwnerInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedCreateNestedManyWithoutOwnerInput
   likes?: Prisma.VideoLikeUncheckedCreateNestedManyWithoutUserInput
@@ -10869,6 +11614,8 @@ export type UserUncheckedCreateWithoutStreamingAgentsInput = {
   bookmarks?: Prisma.BookmarkUncheckedCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistUncheckedCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedCreateNestedManyWithoutOwnerInput
@@ -10927,6 +11674,7 @@ export type UserUpdateWithoutStreamingAgentsInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUpdateOneWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUpdateManyWithoutOwnerNestedInput
   likes?: Prisma.VideoLikeUpdateManyWithoutUserNestedInput
@@ -10954,6 +11702,8 @@ export type UserUpdateWithoutStreamingAgentsInput = {
   bookmarks?: Prisma.BookmarkUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUpdateManyWithoutOwnerNestedInput
@@ -10996,6 +11746,7 @@ export type UserUncheckedUpdateWithoutStreamingAgentsInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUncheckedUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedUpdateOneWithoutOwnerNestedInput
   streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedUpdateManyWithoutOwnerNestedInput
   likes?: Prisma.VideoLikeUncheckedUpdateManyWithoutUserNestedInput
@@ -11023,6 +11774,8 @@ export type UserUncheckedUpdateWithoutStreamingAgentsInput = {
   bookmarks?: Prisma.BookmarkUncheckedUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUncheckedUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedUpdateManyWithoutOwnerNestedInput
@@ -11065,6 +11818,7 @@ export type UserCreateWithoutStreamingAgentPairingCodesInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentCreateNestedManyWithoutOwnerInput
   likes?: Prisma.VideoLikeCreateNestedManyWithoutUserInput
@@ -11092,6 +11846,8 @@ export type UserCreateWithoutStreamingAgentPairingCodesInput = {
   bookmarks?: Prisma.BookmarkCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemCreateNestedManyWithoutOwnerInput
@@ -11134,6 +11890,7 @@ export type UserUncheckedCreateWithoutStreamingAgentPairingCodesInput = {
   notifyPublishing?: boolean
   channel?: Prisma.ChannelUncheckedCreateNestedOneWithoutOwnerInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedCreateNestedOneWithoutOwnerInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedCreateNestedOneWithoutOwnerInput
   streamingAgents?: Prisma.StreamingAgentUncheckedCreateNestedManyWithoutOwnerInput
   likes?: Prisma.VideoLikeUncheckedCreateNestedManyWithoutUserInput
@@ -11161,6 +11918,8 @@ export type UserUncheckedCreateWithoutStreamingAgentPairingCodesInput = {
   bookmarks?: Prisma.BookmarkUncheckedCreateNestedManyWithoutUserInput
   watchHistory?: Prisma.WatchHistoryUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutAcceptedByInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedCreateNestedManyWithoutUserInput
   playlists?: Prisma.PlaylistUncheckedCreateNestedManyWithoutOwnerInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedCreateNestedManyWithoutOwnerInput
@@ -11219,6 +11978,7 @@ export type UserUpdateWithoutStreamingAgentPairingCodesInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUpdateManyWithoutOwnerNestedInput
   likes?: Prisma.VideoLikeUpdateManyWithoutUserNestedInput
@@ -11246,6 +12006,8 @@ export type UserUpdateWithoutStreamingAgentPairingCodesInput = {
   bookmarks?: Prisma.BookmarkUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutAcceptedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUpdateManyWithoutOwnerNestedInput
@@ -11288,6 +12050,7 @@ export type UserUncheckedUpdateWithoutStreamingAgentPairingCodesInput = {
   notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   channel?: Prisma.ChannelUncheckedUpdateOneWithoutOwnerNestedInput
   twitchConnection?: Prisma.TwitchConnectionUncheckedUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedUpdateOneWithoutOwnerNestedInput
   oneStreamConnection?: Prisma.OneStreamConnectionUncheckedUpdateOneWithoutOwnerNestedInput
   streamingAgents?: Prisma.StreamingAgentUncheckedUpdateManyWithoutOwnerNestedInput
   likes?: Prisma.VideoLikeUncheckedUpdateManyWithoutUserNestedInput
@@ -11315,6 +12078,616 @@ export type UserUncheckedUpdateWithoutStreamingAgentPairingCodesInput = {
   bookmarks?: Prisma.BookmarkUncheckedUpdateManyWithoutUserNestedInput
   watchHistory?: Prisma.WatchHistoryUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
+  playbackEvents?: Prisma.VideoPlaybackEventUncheckedUpdateManyWithoutUserNestedInput
+  playlists?: Prisma.PlaylistUncheckedUpdateManyWithoutOwnerNestedInput
+  studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedUpdateManyWithoutOwnerNestedInput
+}
+
+export type UserCreateWithoutSentLiveInvitesInput = {
+  id?: string
+  email: string
+  username: string
+  passwordHash?: string | null
+  displayName: string
+  firstName?: string | null
+  lastName?: string | null
+  dateOfBirth?: string | null
+  gender?: string | null
+  country?: string | null
+  emailVerified?: boolean
+  image?: string | null
+  role?: $Enums.UserRole
+  signupType?: $Enums.AccountType
+  creatorAgreementVersion?: string | null
+  creatorAgreementAcceptedAt?: Date | string | null
+  creatorApplicationStatus?: $Enums.CreatorApplicationStatus
+  creatorApplicationSubmittedAt?: Date | string | null
+  creatorApplicationReviewedAt?: Date | string | null
+  creatorApplicationReviewedById?: string | null
+  creatorApplicationReviewNote?: string | null
+  creatorSuspendedUntil?: Date | string | null
+  creatorTerminatedAt?: Date | string | null
+  creatorEmailVerifiedNotifiedAt?: Date | string | null
+  creatorStorageVerifiedNotifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  watchHistoryPaused?: boolean
+  creatorDefaultVisibility?: string
+  creatorDefaultLanguage?: string
+  creatorCommentsEnabled?: boolean
+  notifyUploadStatus?: boolean
+  notifyLiveEvents?: boolean
+  notifyPublishing?: boolean
+  channel?: Prisma.ChannelCreateNestedOneWithoutOwnerInput
+  twitchConnection?: Prisma.TwitchConnectionCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyCreateNestedOneWithoutOwnerInput
+  oneStreamConnection?: Prisma.OneStreamConnectionCreateNestedOneWithoutOwnerInput
+  streamingAgents?: Prisma.StreamingAgentCreateNestedManyWithoutOwnerInput
+  streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeCreateNestedManyWithoutOwnerInput
+  likes?: Prisma.VideoLikeCreateNestedManyWithoutUserInput
+  videoReports?: Prisma.VideoReportCreateNestedManyWithoutUserInput
+  comments?: Prisma.CommentCreateNestedManyWithoutUserInput
+  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutSubscriberInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  moderationStrikes?: Prisma.ModerationStrikeCreateNestedManyWithoutUserInput
+  moderationAppeals?: Prisma.ModerationAppealCreateNestedManyWithoutSubmittedByInput
+  creatorTerminations?: Prisma.CreatorTerminationCreateNestedManyWithoutUserInput
+  storageConnections?: Prisma.StorageConnectionCreateNestedManyWithoutOwnerInput
+  promotionAccessRequests?: Prisma.PromotionAccessRequestCreateNestedManyWithoutApplicantInput
+  reviewedPromotionRequests?: Prisma.PromotionAccessRequestCreateNestedManyWithoutReviewerInput
+  promotionCampaigns?: Prisma.PromotionCampaignCreateNestedManyWithoutOwnerInput
+  promotionReviews?: Prisma.PromotionReviewCreateNestedManyWithoutReviewerInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeCreateNestedManyWithoutUserInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionCreateNestedManyWithoutUserInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeCreateNestedManyWithoutUserInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeCreateNestedManyWithoutUserInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditCreateNestedManyWithoutUserInput
+  aiConversations?: Prisma.AIConversationCreateNestedManyWithoutOwnerInput
+  aiProviderProfiles?: Prisma.AIProviderProfileCreateNestedManyWithoutOwnerInput
+  aiChatAttachments?: Prisma.AIChatAttachmentCreateNestedManyWithoutOwnerInput
+  bookmarks?: Prisma.BookmarkCreateNestedManyWithoutUserInput
+  watchHistory?: Prisma.WatchHistoryCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutAcceptedByInput
+  playbackEvents?: Prisma.VideoPlaybackEventCreateNestedManyWithoutUserInput
+  playlists?: Prisma.PlaylistCreateNestedManyWithoutOwnerInput
+  studioWorkspaceItems?: Prisma.StudioWorkspaceItemCreateNestedManyWithoutOwnerInput
+}
+
+export type UserUncheckedCreateWithoutSentLiveInvitesInput = {
+  id?: string
+  email: string
+  username: string
+  passwordHash?: string | null
+  displayName: string
+  firstName?: string | null
+  lastName?: string | null
+  dateOfBirth?: string | null
+  gender?: string | null
+  country?: string | null
+  emailVerified?: boolean
+  image?: string | null
+  role?: $Enums.UserRole
+  signupType?: $Enums.AccountType
+  creatorAgreementVersion?: string | null
+  creatorAgreementAcceptedAt?: Date | string | null
+  creatorApplicationStatus?: $Enums.CreatorApplicationStatus
+  creatorApplicationSubmittedAt?: Date | string | null
+  creatorApplicationReviewedAt?: Date | string | null
+  creatorApplicationReviewedById?: string | null
+  creatorApplicationReviewNote?: string | null
+  creatorSuspendedUntil?: Date | string | null
+  creatorTerminatedAt?: Date | string | null
+  creatorEmailVerifiedNotifiedAt?: Date | string | null
+  creatorStorageVerifiedNotifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  watchHistoryPaused?: boolean
+  creatorDefaultVisibility?: string
+  creatorDefaultLanguage?: string
+  creatorCommentsEnabled?: boolean
+  notifyUploadStatus?: boolean
+  notifyLiveEvents?: boolean
+  notifyPublishing?: boolean
+  channel?: Prisma.ChannelUncheckedCreateNestedOneWithoutOwnerInput
+  twitchConnection?: Prisma.TwitchConnectionUncheckedCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedCreateNestedOneWithoutOwnerInput
+  oneStreamConnection?: Prisma.OneStreamConnectionUncheckedCreateNestedOneWithoutOwnerInput
+  streamingAgents?: Prisma.StreamingAgentUncheckedCreateNestedManyWithoutOwnerInput
+  streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedCreateNestedManyWithoutOwnerInput
+  likes?: Prisma.VideoLikeUncheckedCreateNestedManyWithoutUserInput
+  videoReports?: Prisma.VideoReportUncheckedCreateNestedManyWithoutUserInput
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutUserInput
+  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutSubscriberInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  moderationStrikes?: Prisma.ModerationStrikeUncheckedCreateNestedManyWithoutUserInput
+  moderationAppeals?: Prisma.ModerationAppealUncheckedCreateNestedManyWithoutSubmittedByInput
+  creatorTerminations?: Prisma.CreatorTerminationUncheckedCreateNestedManyWithoutUserInput
+  storageConnections?: Prisma.StorageConnectionUncheckedCreateNestedManyWithoutOwnerInput
+  promotionAccessRequests?: Prisma.PromotionAccessRequestUncheckedCreateNestedManyWithoutApplicantInput
+  reviewedPromotionRequests?: Prisma.PromotionAccessRequestUncheckedCreateNestedManyWithoutReviewerInput
+  promotionCampaigns?: Prisma.PromotionCampaignUncheckedCreateNestedManyWithoutOwnerInput
+  promotionReviews?: Prisma.PromotionReviewUncheckedCreateNestedManyWithoutReviewerInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUncheckedCreateNestedManyWithoutUserInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUncheckedCreateNestedManyWithoutUserInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUncheckedCreateNestedManyWithoutUserInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUncheckedCreateNestedManyWithoutUserInput
+  aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutOwnerInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUncheckedCreateNestedManyWithoutOwnerInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedCreateNestedManyWithoutOwnerInput
+  bookmarks?: Prisma.BookmarkUncheckedCreateNestedManyWithoutUserInput
+  watchHistory?: Prisma.WatchHistoryUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutAcceptedByInput
+  playbackEvents?: Prisma.VideoPlaybackEventUncheckedCreateNestedManyWithoutUserInput
+  playlists?: Prisma.PlaylistUncheckedCreateNestedManyWithoutOwnerInput
+  studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedCreateNestedManyWithoutOwnerInput
+}
+
+export type UserCreateOrConnectWithoutSentLiveInvitesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutSentLiveInvitesInput, Prisma.UserUncheckedCreateWithoutSentLiveInvitesInput>
+}
+
+export type UserCreateWithoutAcceptedLiveInvitesInput = {
+  id?: string
+  email: string
+  username: string
+  passwordHash?: string | null
+  displayName: string
+  firstName?: string | null
+  lastName?: string | null
+  dateOfBirth?: string | null
+  gender?: string | null
+  country?: string | null
+  emailVerified?: boolean
+  image?: string | null
+  role?: $Enums.UserRole
+  signupType?: $Enums.AccountType
+  creatorAgreementVersion?: string | null
+  creatorAgreementAcceptedAt?: Date | string | null
+  creatorApplicationStatus?: $Enums.CreatorApplicationStatus
+  creatorApplicationSubmittedAt?: Date | string | null
+  creatorApplicationReviewedAt?: Date | string | null
+  creatorApplicationReviewedById?: string | null
+  creatorApplicationReviewNote?: string | null
+  creatorSuspendedUntil?: Date | string | null
+  creatorTerminatedAt?: Date | string | null
+  creatorEmailVerifiedNotifiedAt?: Date | string | null
+  creatorStorageVerifiedNotifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  watchHistoryPaused?: boolean
+  creatorDefaultVisibility?: string
+  creatorDefaultLanguage?: string
+  creatorCommentsEnabled?: boolean
+  notifyUploadStatus?: boolean
+  notifyLiveEvents?: boolean
+  notifyPublishing?: boolean
+  channel?: Prisma.ChannelCreateNestedOneWithoutOwnerInput
+  twitchConnection?: Prisma.TwitchConnectionCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyCreateNestedOneWithoutOwnerInput
+  oneStreamConnection?: Prisma.OneStreamConnectionCreateNestedOneWithoutOwnerInput
+  streamingAgents?: Prisma.StreamingAgentCreateNestedManyWithoutOwnerInput
+  streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeCreateNestedManyWithoutOwnerInput
+  likes?: Prisma.VideoLikeCreateNestedManyWithoutUserInput
+  videoReports?: Prisma.VideoReportCreateNestedManyWithoutUserInput
+  comments?: Prisma.CommentCreateNestedManyWithoutUserInput
+  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutSubscriberInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  moderationStrikes?: Prisma.ModerationStrikeCreateNestedManyWithoutUserInput
+  moderationAppeals?: Prisma.ModerationAppealCreateNestedManyWithoutSubmittedByInput
+  creatorTerminations?: Prisma.CreatorTerminationCreateNestedManyWithoutUserInput
+  storageConnections?: Prisma.StorageConnectionCreateNestedManyWithoutOwnerInput
+  promotionAccessRequests?: Prisma.PromotionAccessRequestCreateNestedManyWithoutApplicantInput
+  reviewedPromotionRequests?: Prisma.PromotionAccessRequestCreateNestedManyWithoutReviewerInput
+  promotionCampaigns?: Prisma.PromotionCampaignCreateNestedManyWithoutOwnerInput
+  promotionReviews?: Prisma.PromotionReviewCreateNestedManyWithoutReviewerInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeCreateNestedManyWithoutUserInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionCreateNestedManyWithoutUserInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeCreateNestedManyWithoutUserInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeCreateNestedManyWithoutUserInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditCreateNestedManyWithoutUserInput
+  aiConversations?: Prisma.AIConversationCreateNestedManyWithoutOwnerInput
+  aiProviderProfiles?: Prisma.AIProviderProfileCreateNestedManyWithoutOwnerInput
+  aiChatAttachments?: Prisma.AIChatAttachmentCreateNestedManyWithoutOwnerInput
+  bookmarks?: Prisma.BookmarkCreateNestedManyWithoutUserInput
+  watchHistory?: Prisma.WatchHistoryCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteCreateNestedManyWithoutInvitedByInput
+  playbackEvents?: Prisma.VideoPlaybackEventCreateNestedManyWithoutUserInput
+  playlists?: Prisma.PlaylistCreateNestedManyWithoutOwnerInput
+  studioWorkspaceItems?: Prisma.StudioWorkspaceItemCreateNestedManyWithoutOwnerInput
+}
+
+export type UserUncheckedCreateWithoutAcceptedLiveInvitesInput = {
+  id?: string
+  email: string
+  username: string
+  passwordHash?: string | null
+  displayName: string
+  firstName?: string | null
+  lastName?: string | null
+  dateOfBirth?: string | null
+  gender?: string | null
+  country?: string | null
+  emailVerified?: boolean
+  image?: string | null
+  role?: $Enums.UserRole
+  signupType?: $Enums.AccountType
+  creatorAgreementVersion?: string | null
+  creatorAgreementAcceptedAt?: Date | string | null
+  creatorApplicationStatus?: $Enums.CreatorApplicationStatus
+  creatorApplicationSubmittedAt?: Date | string | null
+  creatorApplicationReviewedAt?: Date | string | null
+  creatorApplicationReviewedById?: string | null
+  creatorApplicationReviewNote?: string | null
+  creatorSuspendedUntil?: Date | string | null
+  creatorTerminatedAt?: Date | string | null
+  creatorEmailVerifiedNotifiedAt?: Date | string | null
+  creatorStorageVerifiedNotifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  watchHistoryPaused?: boolean
+  creatorDefaultVisibility?: string
+  creatorDefaultLanguage?: string
+  creatorCommentsEnabled?: boolean
+  notifyUploadStatus?: boolean
+  notifyLiveEvents?: boolean
+  notifyPublishing?: boolean
+  channel?: Prisma.ChannelUncheckedCreateNestedOneWithoutOwnerInput
+  twitchConnection?: Prisma.TwitchConnectionUncheckedCreateNestedOneWithoutOwnerInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedCreateNestedOneWithoutOwnerInput
+  oneStreamConnection?: Prisma.OneStreamConnectionUncheckedCreateNestedOneWithoutOwnerInput
+  streamingAgents?: Prisma.StreamingAgentUncheckedCreateNestedManyWithoutOwnerInput
+  streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedCreateNestedManyWithoutOwnerInput
+  likes?: Prisma.VideoLikeUncheckedCreateNestedManyWithoutUserInput
+  videoReports?: Prisma.VideoReportUncheckedCreateNestedManyWithoutUserInput
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutUserInput
+  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutSubscriberInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  moderationStrikes?: Prisma.ModerationStrikeUncheckedCreateNestedManyWithoutUserInput
+  moderationAppeals?: Prisma.ModerationAppealUncheckedCreateNestedManyWithoutSubmittedByInput
+  creatorTerminations?: Prisma.CreatorTerminationUncheckedCreateNestedManyWithoutUserInput
+  storageConnections?: Prisma.StorageConnectionUncheckedCreateNestedManyWithoutOwnerInput
+  promotionAccessRequests?: Prisma.PromotionAccessRequestUncheckedCreateNestedManyWithoutApplicantInput
+  reviewedPromotionRequests?: Prisma.PromotionAccessRequestUncheckedCreateNestedManyWithoutReviewerInput
+  promotionCampaigns?: Prisma.PromotionCampaignUncheckedCreateNestedManyWithoutOwnerInput
+  promotionReviews?: Prisma.PromotionReviewUncheckedCreateNestedManyWithoutReviewerInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUncheckedCreateNestedManyWithoutUserInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUncheckedCreateNestedManyWithoutUserInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUncheckedCreateNestedManyWithoutUserInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUncheckedCreateNestedManyWithoutUserInput
+  aiConversations?: Prisma.AIConversationUncheckedCreateNestedManyWithoutOwnerInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUncheckedCreateNestedManyWithoutOwnerInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedCreateNestedManyWithoutOwnerInput
+  bookmarks?: Prisma.BookmarkUncheckedCreateNestedManyWithoutUserInput
+  watchHistory?: Prisma.WatchHistoryUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  playbackEvents?: Prisma.VideoPlaybackEventUncheckedCreateNestedManyWithoutUserInput
+  playlists?: Prisma.PlaylistUncheckedCreateNestedManyWithoutOwnerInput
+  studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedCreateNestedManyWithoutOwnerInput
+}
+
+export type UserCreateOrConnectWithoutAcceptedLiveInvitesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAcceptedLiveInvitesInput, Prisma.UserUncheckedCreateWithoutAcceptedLiveInvitesInput>
+}
+
+export type UserUpsertWithoutSentLiveInvitesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutSentLiveInvitesInput, Prisma.UserUncheckedUpdateWithoutSentLiveInvitesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutSentLiveInvitesInput, Prisma.UserUncheckedCreateWithoutSentLiveInvitesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutSentLiveInvitesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutSentLiveInvitesInput, Prisma.UserUncheckedUpdateWithoutSentLiveInvitesInput>
+}
+
+export type UserUpdateWithoutSentLiveInvitesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  signupType?: Prisma.EnumAccountTypeFieldUpdateOperationsInput | $Enums.AccountType
+  creatorAgreementVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorAgreementAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationStatus?: Prisma.EnumCreatorApplicationStatusFieldUpdateOperationsInput | $Enums.CreatorApplicationStatus
+  creatorApplicationSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationReviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorApplicationReviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorSuspendedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorTerminatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorEmailVerifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorStorageVerifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  watchHistoryPaused?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  creatorDefaultVisibility?: Prisma.StringFieldUpdateOperationsInput | string
+  creatorDefaultLanguage?: Prisma.StringFieldUpdateOperationsInput | string
+  creatorCommentsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyUploadStatus?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyLiveEvents?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  channel?: Prisma.ChannelUpdateOneWithoutOwnerNestedInput
+  twitchConnection?: Prisma.TwitchConnectionUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUpdateOneWithoutOwnerNestedInput
+  oneStreamConnection?: Prisma.OneStreamConnectionUpdateOneWithoutOwnerNestedInput
+  streamingAgents?: Prisma.StreamingAgentUpdateManyWithoutOwnerNestedInput
+  streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUpdateManyWithoutOwnerNestedInput
+  likes?: Prisma.VideoLikeUpdateManyWithoutUserNestedInput
+  videoReports?: Prisma.VideoReportUpdateManyWithoutUserNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutUserNestedInput
+  subscriptions?: Prisma.SubscriptionUpdateManyWithoutSubscriberNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  moderationStrikes?: Prisma.ModerationStrikeUpdateManyWithoutUserNestedInput
+  moderationAppeals?: Prisma.ModerationAppealUpdateManyWithoutSubmittedByNestedInput
+  creatorTerminations?: Prisma.CreatorTerminationUpdateManyWithoutUserNestedInput
+  storageConnections?: Prisma.StorageConnectionUpdateManyWithoutOwnerNestedInput
+  promotionAccessRequests?: Prisma.PromotionAccessRequestUpdateManyWithoutApplicantNestedInput
+  reviewedPromotionRequests?: Prisma.PromotionAccessRequestUpdateManyWithoutReviewerNestedInput
+  promotionCampaigns?: Prisma.PromotionCampaignUpdateManyWithoutOwnerNestedInput
+  promotionReviews?: Prisma.PromotionReviewUpdateManyWithoutReviewerNestedInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUpdateManyWithoutUserNestedInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUpdateManyWithoutUserNestedInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUpdateManyWithoutUserNestedInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUpdateManyWithoutUserNestedInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUpdateManyWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUpdateManyWithoutOwnerNestedInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUpdateManyWithoutOwnerNestedInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUpdateManyWithoutOwnerNestedInput
+  bookmarks?: Prisma.BookmarkUpdateManyWithoutUserNestedInput
+  watchHistory?: Prisma.WatchHistoryUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutAcceptedByNestedInput
+  playbackEvents?: Prisma.VideoPlaybackEventUpdateManyWithoutUserNestedInput
+  playlists?: Prisma.PlaylistUpdateManyWithoutOwnerNestedInput
+  studioWorkspaceItems?: Prisma.StudioWorkspaceItemUpdateManyWithoutOwnerNestedInput
+}
+
+export type UserUncheckedUpdateWithoutSentLiveInvitesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  signupType?: Prisma.EnumAccountTypeFieldUpdateOperationsInput | $Enums.AccountType
+  creatorAgreementVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorAgreementAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationStatus?: Prisma.EnumCreatorApplicationStatusFieldUpdateOperationsInput | $Enums.CreatorApplicationStatus
+  creatorApplicationSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationReviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorApplicationReviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorSuspendedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorTerminatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorEmailVerifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorStorageVerifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  watchHistoryPaused?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  creatorDefaultVisibility?: Prisma.StringFieldUpdateOperationsInput | string
+  creatorDefaultLanguage?: Prisma.StringFieldUpdateOperationsInput | string
+  creatorCommentsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyUploadStatus?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyLiveEvents?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  channel?: Prisma.ChannelUncheckedUpdateOneWithoutOwnerNestedInput
+  twitchConnection?: Prisma.TwitchConnectionUncheckedUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedUpdateOneWithoutOwnerNestedInput
+  oneStreamConnection?: Prisma.OneStreamConnectionUncheckedUpdateOneWithoutOwnerNestedInput
+  streamingAgents?: Prisma.StreamingAgentUncheckedUpdateManyWithoutOwnerNestedInput
+  streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedUpdateManyWithoutOwnerNestedInput
+  likes?: Prisma.VideoLikeUncheckedUpdateManyWithoutUserNestedInput
+  videoReports?: Prisma.VideoReportUncheckedUpdateManyWithoutUserNestedInput
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutUserNestedInput
+  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutSubscriberNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  moderationStrikes?: Prisma.ModerationStrikeUncheckedUpdateManyWithoutUserNestedInput
+  moderationAppeals?: Prisma.ModerationAppealUncheckedUpdateManyWithoutSubmittedByNestedInput
+  creatorTerminations?: Prisma.CreatorTerminationUncheckedUpdateManyWithoutUserNestedInput
+  storageConnections?: Prisma.StorageConnectionUncheckedUpdateManyWithoutOwnerNestedInput
+  promotionAccessRequests?: Prisma.PromotionAccessRequestUncheckedUpdateManyWithoutApplicantNestedInput
+  reviewedPromotionRequests?: Prisma.PromotionAccessRequestUncheckedUpdateManyWithoutReviewerNestedInput
+  promotionCampaigns?: Prisma.PromotionCampaignUncheckedUpdateManyWithoutOwnerNestedInput
+  promotionReviews?: Prisma.PromotionReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUncheckedUpdateManyWithoutUserNestedInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUncheckedUpdateManyWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUncheckedUpdateManyWithoutOwnerNestedInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedUpdateManyWithoutOwnerNestedInput
+  bookmarks?: Prisma.BookmarkUncheckedUpdateManyWithoutUserNestedInput
+  watchHistory?: Prisma.WatchHistoryUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  acceptedLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutAcceptedByNestedInput
+  playbackEvents?: Prisma.VideoPlaybackEventUncheckedUpdateManyWithoutUserNestedInput
+  playlists?: Prisma.PlaylistUncheckedUpdateManyWithoutOwnerNestedInput
+  studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedUpdateManyWithoutOwnerNestedInput
+}
+
+export type UserUpsertWithoutAcceptedLiveInvitesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAcceptedLiveInvitesInput, Prisma.UserUncheckedUpdateWithoutAcceptedLiveInvitesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAcceptedLiveInvitesInput, Prisma.UserUncheckedCreateWithoutAcceptedLiveInvitesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAcceptedLiveInvitesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAcceptedLiveInvitesInput, Prisma.UserUncheckedUpdateWithoutAcceptedLiveInvitesInput>
+}
+
+export type UserUpdateWithoutAcceptedLiveInvitesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  signupType?: Prisma.EnumAccountTypeFieldUpdateOperationsInput | $Enums.AccountType
+  creatorAgreementVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorAgreementAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationStatus?: Prisma.EnumCreatorApplicationStatusFieldUpdateOperationsInput | $Enums.CreatorApplicationStatus
+  creatorApplicationSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationReviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorApplicationReviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorSuspendedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorTerminatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorEmailVerifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorStorageVerifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  watchHistoryPaused?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  creatorDefaultVisibility?: Prisma.StringFieldUpdateOperationsInput | string
+  creatorDefaultLanguage?: Prisma.StringFieldUpdateOperationsInput | string
+  creatorCommentsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyUploadStatus?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyLiveEvents?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  channel?: Prisma.ChannelUpdateOneWithoutOwnerNestedInput
+  twitchConnection?: Prisma.TwitchConnectionUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUpdateOneWithoutOwnerNestedInput
+  oneStreamConnection?: Prisma.OneStreamConnectionUpdateOneWithoutOwnerNestedInput
+  streamingAgents?: Prisma.StreamingAgentUpdateManyWithoutOwnerNestedInput
+  streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUpdateManyWithoutOwnerNestedInput
+  likes?: Prisma.VideoLikeUpdateManyWithoutUserNestedInput
+  videoReports?: Prisma.VideoReportUpdateManyWithoutUserNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutUserNestedInput
+  subscriptions?: Prisma.SubscriptionUpdateManyWithoutSubscriberNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  moderationStrikes?: Prisma.ModerationStrikeUpdateManyWithoutUserNestedInput
+  moderationAppeals?: Prisma.ModerationAppealUpdateManyWithoutSubmittedByNestedInput
+  creatorTerminations?: Prisma.CreatorTerminationUpdateManyWithoutUserNestedInput
+  storageConnections?: Prisma.StorageConnectionUpdateManyWithoutOwnerNestedInput
+  promotionAccessRequests?: Prisma.PromotionAccessRequestUpdateManyWithoutApplicantNestedInput
+  reviewedPromotionRequests?: Prisma.PromotionAccessRequestUpdateManyWithoutReviewerNestedInput
+  promotionCampaigns?: Prisma.PromotionCampaignUpdateManyWithoutOwnerNestedInput
+  promotionReviews?: Prisma.PromotionReviewUpdateManyWithoutReviewerNestedInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUpdateManyWithoutUserNestedInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUpdateManyWithoutUserNestedInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUpdateManyWithoutUserNestedInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUpdateManyWithoutUserNestedInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUpdateManyWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUpdateManyWithoutOwnerNestedInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUpdateManyWithoutOwnerNestedInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUpdateManyWithoutOwnerNestedInput
+  bookmarks?: Prisma.BookmarkUpdateManyWithoutUserNestedInput
+  watchHistory?: Prisma.WatchHistoryUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUpdateManyWithoutInvitedByNestedInput
+  playbackEvents?: Prisma.VideoPlaybackEventUpdateManyWithoutUserNestedInput
+  playlists?: Prisma.PlaylistUpdateManyWithoutOwnerNestedInput
+  studioWorkspaceItems?: Prisma.StudioWorkspaceItemUpdateManyWithoutOwnerNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAcceptedLiveInvitesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  signupType?: Prisma.EnumAccountTypeFieldUpdateOperationsInput | $Enums.AccountType
+  creatorAgreementVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorAgreementAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationStatus?: Prisma.EnumCreatorApplicationStatusFieldUpdateOperationsInput | $Enums.CreatorApplicationStatus
+  creatorApplicationSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorApplicationReviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorApplicationReviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  creatorSuspendedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorTerminatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorEmailVerifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorStorageVerifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  watchHistoryPaused?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  creatorDefaultVisibility?: Prisma.StringFieldUpdateOperationsInput | string
+  creatorDefaultLanguage?: Prisma.StringFieldUpdateOperationsInput | string
+  creatorCommentsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyUploadStatus?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyLiveEvents?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyPublishing?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  channel?: Prisma.ChannelUncheckedUpdateOneWithoutOwnerNestedInput
+  twitchConnection?: Prisma.TwitchConnectionUncheckedUpdateOneWithoutOwnerNestedInput
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyUncheckedUpdateOneWithoutOwnerNestedInput
+  oneStreamConnection?: Prisma.OneStreamConnectionUncheckedUpdateOneWithoutOwnerNestedInput
+  streamingAgents?: Prisma.StreamingAgentUncheckedUpdateManyWithoutOwnerNestedInput
+  streamingAgentPairingCodes?: Prisma.StreamingAgentPairingCodeUncheckedUpdateManyWithoutOwnerNestedInput
+  likes?: Prisma.VideoLikeUncheckedUpdateManyWithoutUserNestedInput
+  videoReports?: Prisma.VideoReportUncheckedUpdateManyWithoutUserNestedInput
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutUserNestedInput
+  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutSubscriberNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  moderationStrikes?: Prisma.ModerationStrikeUncheckedUpdateManyWithoutUserNestedInput
+  moderationAppeals?: Prisma.ModerationAppealUncheckedUpdateManyWithoutSubmittedByNestedInput
+  creatorTerminations?: Prisma.CreatorTerminationUncheckedUpdateManyWithoutUserNestedInput
+  storageConnections?: Prisma.StorageConnectionUncheckedUpdateManyWithoutOwnerNestedInput
+  promotionAccessRequests?: Prisma.PromotionAccessRequestUncheckedUpdateManyWithoutApplicantNestedInput
+  reviewedPromotionRequests?: Prisma.PromotionAccessRequestUncheckedUpdateManyWithoutReviewerNestedInput
+  promotionCampaigns?: Prisma.PromotionCampaignUncheckedUpdateManyWithoutOwnerNestedInput
+  promotionReviews?: Prisma.PromotionReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  identityRecoveryCodes?: Prisma.IdentityRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoverySessions?: Prisma.IdentityRecoverySessionUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoveryChallenges?: Prisma.IdentityRecoveryChallengeUncheckedUpdateManyWithoutUserNestedInput
+  identityUpdateChallenges?: Prisma.IdentityUpdateChallengeUncheckedUpdateManyWithoutUserNestedInput
+  identityRecoveryAudits?: Prisma.IdentityRecoveryAuditUncheckedUpdateManyWithoutUserNestedInput
+  aiConversations?: Prisma.AIConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  aiProviderProfiles?: Prisma.AIProviderProfileUncheckedUpdateManyWithoutOwnerNestedInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedUpdateManyWithoutOwnerNestedInput
+  bookmarks?: Prisma.BookmarkUncheckedUpdateManyWithoutUserNestedInput
+  watchHistory?: Prisma.WatchHistoryUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  sentLiveInvites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutInvitedByNestedInput
   playbackEvents?: Prisma.VideoPlaybackEventUncheckedUpdateManyWithoutUserNestedInput
   playlists?: Prisma.PlaylistUncheckedUpdateManyWithoutOwnerNestedInput
   studioWorkspaceItems?: Prisma.StudioWorkspaceItemUncheckedUpdateManyWithoutOwnerNestedInput
@@ -11353,6 +12726,8 @@ export type UserCountOutputType = {
   bookmarks: number
   watchHistory: number
   notifications: number
+  sentLiveInvites: number
+  acceptedLiveInvites: number
   playbackEvents: number
   playlists: number
   studioWorkspaceItems: number
@@ -11386,6 +12761,8 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   bookmarks?: boolean | UserCountOutputTypeCountBookmarksArgs
   watchHistory?: boolean | UserCountOutputTypeCountWatchHistoryArgs
   notifications?: boolean | UserCountOutputTypeCountNotificationsArgs
+  sentLiveInvites?: boolean | UserCountOutputTypeCountSentLiveInvitesArgs
+  acceptedLiveInvites?: boolean | UserCountOutputTypeCountAcceptedLiveInvitesArgs
   playbackEvents?: boolean | UserCountOutputTypeCountPlaybackEventsArgs
   playlists?: boolean | UserCountOutputTypeCountPlaylistsArgs
   studioWorkspaceItems?: boolean | UserCountOutputTypeCountStudioWorkspaceItemsArgs
@@ -11593,6 +12970,20 @@ export type UserCountOutputTypeCountNotificationsArgs<ExtArgs extends runtime.Ty
 /**
  * UserCountOutputType without action
  */
+export type UserCountOutputTypeCountSentLiveInvitesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.LiveStreamInviteWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAcceptedLiveInvitesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.LiveStreamInviteWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
 export type UserCountOutputTypeCountPlaybackEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.VideoPlaybackEventWhereInput
 }
@@ -11649,6 +13040,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   notifyPublishing?: boolean
   channel?: boolean | Prisma.User$channelArgs<ExtArgs>
   twitchConnection?: boolean | Prisma.User$twitchConnectionArgs<ExtArgs>
+  twitchManualStreamKey?: boolean | Prisma.User$twitchManualStreamKeyArgs<ExtArgs>
   oneStreamConnection?: boolean | Prisma.User$oneStreamConnectionArgs<ExtArgs>
   streamingAgents?: boolean | Prisma.User$streamingAgentsArgs<ExtArgs>
   streamingAgentPairingCodes?: boolean | Prisma.User$streamingAgentPairingCodesArgs<ExtArgs>
@@ -11677,6 +13069,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   bookmarks?: boolean | Prisma.User$bookmarksArgs<ExtArgs>
   watchHistory?: boolean | Prisma.User$watchHistoryArgs<ExtArgs>
   notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
+  sentLiveInvites?: boolean | Prisma.User$sentLiveInvitesArgs<ExtArgs>
+  acceptedLiveInvites?: boolean | Prisma.User$acceptedLiveInvitesArgs<ExtArgs>
   playbackEvents?: boolean | Prisma.User$playbackEventsArgs<ExtArgs>
   playlists?: boolean | Prisma.User$playlistsArgs<ExtArgs>
   studioWorkspaceItems?: boolean | Prisma.User$studioWorkspaceItemsArgs<ExtArgs>
@@ -11798,6 +13192,7 @@ export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = run
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   channel?: boolean | Prisma.User$channelArgs<ExtArgs>
   twitchConnection?: boolean | Prisma.User$twitchConnectionArgs<ExtArgs>
+  twitchManualStreamKey?: boolean | Prisma.User$twitchManualStreamKeyArgs<ExtArgs>
   oneStreamConnection?: boolean | Prisma.User$oneStreamConnectionArgs<ExtArgs>
   streamingAgents?: boolean | Prisma.User$streamingAgentsArgs<ExtArgs>
   streamingAgentPairingCodes?: boolean | Prisma.User$streamingAgentPairingCodesArgs<ExtArgs>
@@ -11826,6 +13221,8 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   bookmarks?: boolean | Prisma.User$bookmarksArgs<ExtArgs>
   watchHistory?: boolean | Prisma.User$watchHistoryArgs<ExtArgs>
   notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
+  sentLiveInvites?: boolean | Prisma.User$sentLiveInvitesArgs<ExtArgs>
+  acceptedLiveInvites?: boolean | Prisma.User$acceptedLiveInvitesArgs<ExtArgs>
   playbackEvents?: boolean | Prisma.User$playbackEventsArgs<ExtArgs>
   playlists?: boolean | Prisma.User$playlistsArgs<ExtArgs>
   studioWorkspaceItems?: boolean | Prisma.User$studioWorkspaceItemsArgs<ExtArgs>
@@ -11839,6 +13236,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   objects: {
     channel: Prisma.$ChannelPayload<ExtArgs> | null
     twitchConnection: Prisma.$TwitchConnectionPayload<ExtArgs> | null
+    twitchManualStreamKey: Prisma.$TwitchManualStreamKeyPayload<ExtArgs> | null
     oneStreamConnection: Prisma.$OneStreamConnectionPayload<ExtArgs> | null
     streamingAgents: Prisma.$StreamingAgentPayload<ExtArgs>[]
     streamingAgentPairingCodes: Prisma.$StreamingAgentPairingCodePayload<ExtArgs>[]
@@ -11867,6 +13265,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     bookmarks: Prisma.$BookmarkPayload<ExtArgs>[]
     watchHistory: Prisma.$WatchHistoryPayload<ExtArgs>[]
     notifications: Prisma.$NotificationPayload<ExtArgs>[]
+    sentLiveInvites: Prisma.$LiveStreamInvitePayload<ExtArgs>[]
+    acceptedLiveInvites: Prisma.$LiveStreamInvitePayload<ExtArgs>[]
     playbackEvents: Prisma.$VideoPlaybackEventPayload<ExtArgs>[]
     playlists: Prisma.$PlaylistPayload<ExtArgs>[]
     studioWorkspaceItems: Prisma.$StudioWorkspaceItemPayload<ExtArgs>[]
@@ -12302,6 +13702,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   readonly [Symbol.toStringTag]: "PrismaPromise"
   channel<T extends Prisma.User$channelArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$channelArgs<ExtArgs>>): Prisma.Prisma__ChannelClient<runtime.Types.Result.GetResult<Prisma.$ChannelPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   twitchConnection<T extends Prisma.User$twitchConnectionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$twitchConnectionArgs<ExtArgs>>): Prisma.Prisma__TwitchConnectionClient<runtime.Types.Result.GetResult<Prisma.$TwitchConnectionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  twitchManualStreamKey<T extends Prisma.User$twitchManualStreamKeyArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$twitchManualStreamKeyArgs<ExtArgs>>): Prisma.Prisma__TwitchManualStreamKeyClient<runtime.Types.Result.GetResult<Prisma.$TwitchManualStreamKeyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   oneStreamConnection<T extends Prisma.User$oneStreamConnectionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$oneStreamConnectionArgs<ExtArgs>>): Prisma.Prisma__OneStreamConnectionClient<runtime.Types.Result.GetResult<Prisma.$OneStreamConnectionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   streamingAgents<T extends Prisma.User$streamingAgentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$streamingAgentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StreamingAgentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   streamingAgentPairingCodes<T extends Prisma.User$streamingAgentPairingCodesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$streamingAgentPairingCodesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StreamingAgentPairingCodePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -12330,6 +13731,8 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   bookmarks<T extends Prisma.User$bookmarksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$bookmarksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookmarkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   watchHistory<T extends Prisma.User$watchHistoryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$watchHistoryArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WatchHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   notifications<T extends Prisma.User$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  sentLiveInvites<T extends Prisma.User$sentLiveInvitesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sentLiveInvitesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LiveStreamInvitePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  acceptedLiveInvites<T extends Prisma.User$acceptedLiveInvitesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$acceptedLiveInvitesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LiveStreamInvitePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   playbackEvents<T extends Prisma.User$playbackEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$playbackEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VideoPlaybackEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   playlists<T extends Prisma.User$playlistsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$playlistsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlaylistPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   studioWorkspaceItems<T extends Prisma.User$studioWorkspaceItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$studioWorkspaceItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StudioWorkspaceItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -12819,6 +14222,25 @@ export type User$twitchConnectionArgs<ExtArgs extends runtime.Types.Extensions.I
    */
   include?: Prisma.TwitchConnectionInclude<ExtArgs> | null
   where?: Prisma.TwitchConnectionWhereInput
+}
+
+/**
+ * User.twitchManualStreamKey
+ */
+export type User$twitchManualStreamKeyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TwitchManualStreamKey
+   */
+  select?: Prisma.TwitchManualStreamKeySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TwitchManualStreamKey
+   */
+  omit?: Prisma.TwitchManualStreamKeyOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TwitchManualStreamKeyInclude<ExtArgs> | null
+  where?: Prisma.TwitchManualStreamKeyWhereInput
 }
 
 /**
@@ -13486,6 +14908,54 @@ export type User$notificationsArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.NotificationScalarFieldEnum | Prisma.NotificationScalarFieldEnum[]
+}
+
+/**
+ * User.sentLiveInvites
+ */
+export type User$sentLiveInvitesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LiveStreamInvite
+   */
+  select?: Prisma.LiveStreamInviteSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the LiveStreamInvite
+   */
+  omit?: Prisma.LiveStreamInviteOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LiveStreamInviteInclude<ExtArgs> | null
+  where?: Prisma.LiveStreamInviteWhereInput
+  orderBy?: Prisma.LiveStreamInviteOrderByWithRelationInput | Prisma.LiveStreamInviteOrderByWithRelationInput[]
+  cursor?: Prisma.LiveStreamInviteWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.LiveStreamInviteScalarFieldEnum | Prisma.LiveStreamInviteScalarFieldEnum[]
+}
+
+/**
+ * User.acceptedLiveInvites
+ */
+export type User$acceptedLiveInvitesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LiveStreamInvite
+   */
+  select?: Prisma.LiveStreamInviteSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the LiveStreamInvite
+   */
+  omit?: Prisma.LiveStreamInviteOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LiveStreamInviteInclude<ExtArgs> | null
+  where?: Prisma.LiveStreamInviteWhereInput
+  orderBy?: Prisma.LiveStreamInviteOrderByWithRelationInput | Prisma.LiveStreamInviteOrderByWithRelationInput[]
+  cursor?: Prisma.LiveStreamInviteWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.LiveStreamInviteScalarFieldEnum | Prisma.LiveStreamInviteScalarFieldEnum[]
 }
 
 /**

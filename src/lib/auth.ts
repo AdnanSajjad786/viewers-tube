@@ -12,7 +12,7 @@ const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET;
 
 export const auth = betterAuth({
   logger: {
-    level: "debug",
+    level: "error",
     log: (level, message) => {
       console.error("[BETTER_AUTH_DIAG]", level, String(message).slice(0, 1200));
     },

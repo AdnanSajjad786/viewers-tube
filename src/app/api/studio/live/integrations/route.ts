@@ -6,10 +6,14 @@ export async function GET() {
   const user = await getStudioLiveUser();
   if (!user) return NextResponse.json({ error: "Creator or admin sign-in required." }, { status: 401 });
 
-  const [twitch, oneStream] = await Promise.all([
+  const [twitch, manualTwitchKey, oneStream] = await Promise.all([
     prisma.twitchConnection.findUnique({
       where: { userId: user.id },
       select: { twitchLogin: true, displayName: true, connectedAt: true, scopes: true },
+    }),
+    prisma.twitchManualStreamKey.findUnique({
+      where: { userId: user.id },
+      select: { userId: true },
     }),
     prisma.oneStreamConnection.findUnique({
       where: { userId: user.id },
@@ -20,6 +24,7 @@ export async function GET() {
   return NextResponse.json({
     twitch: {
       connected: !!twitch,
+      streamKeyConfigured: !!manualTwitchKey,
       login: twitch?.twitchLogin ?? null,
       displayName: twitch?.displayName ?? null,
       connectedAt: twitch?.connectedAt ?? null,

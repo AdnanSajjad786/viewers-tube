@@ -118,6 +118,7 @@ model User {
   updatedAt                        DateTime                    @updatedAt
   channel                          Channel?
   twitchConnection                 TwitchConnection?
+  twitchManualStreamKey            TwitchManualStreamKey?
   oneStreamConnection              OneStreamConnection?
   streamingAgents                  StreamingAgent[]
   streamingAgentPairingCodes       StreamingAgentPairingCode[]
@@ -147,6 +148,8 @@ model User {
   watchHistoryPaused               Boolean                     @default(false)
   watchHistory                     WatchHistory[]
   notifications                    Notification[]
+  sentLiveInvites                  LiveStreamInvite[]          @relation("LiveInviteSender")
+  acceptedLiveInvites              LiveStreamInvite[]          @relation("LiveInviteAccepter")
   playbackEvents                   VideoPlaybackEvent[]
   creatorDefaultVisibility         String                      @default("PUBLIC")
   creatorDefaultLanguage           String                      @default("en")
@@ -370,15 +373,15 @@ model Video {
   chapters             VideoChapter[]
   elements             VideoElement[]
   publishingEvents     VideoPublishingEvent[]
+  multipartUploadId    String?
+  multipartPartSize    Int?
+  multipartExpiresAt   DateTime?
 
   @@index([category, createdAt])
   @@index([isShort, createdAt])
   @@index([status, visibility])
   @@index([storageConnectionId])
   @@index([remixOfId])
-  multipartUploadId String?
-  multipartPartSize Int?
-  multipartExpiresAt DateTime?
 }
 
 model VideoSubtitle {
@@ -615,6 +618,7 @@ model LiveStream {
   updatedAt            DateTime             @updatedAt
   channel              Channel              @relation(fields: [channelId], references: [id], onDelete: Cascade)
   relays               LiveRelay[]
+  invites              LiveStreamInvite[]
 
   @@index([channelId, enabled, createdAt])
   @@index([visibility, enabled])
@@ -1211,6 +1215,15 @@ model TwitchConnection {
   @@index([accessTokenExpiresAt])
 }
 
+model TwitchManualStreamKey {
+  userId             String   @id
+  encryptedStreamKey String   @db.Text
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  owner User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
 model OneStreamConnection {
   id                 String   @id @default(cuid())
   userId             String   @unique
@@ -1283,11 +1296,31 @@ model StreamingAgentPairingCode {
   @@index([expiresAt])
 }
 
-
 // Shared daily budget for YouTube search.list requests.
 // The day key follows Google's Pacific Time quota reset.
 model YouTubeSearchQuota {
   dayKey    String   @id
   count     Int      @default(0)
   updatedAt DateTime @updatedAt
+}
+
+model LiveStreamInvite {
+  id           String     @id @default(cuid())
+  streamId     String
+  invitedById  String
+  invitedEmail String?
+  tokenHash    String     @unique
+  canPublish   Boolean    @default(false)
+  expiresAt    DateTime
+  acceptedAt   DateTime?
+  acceptedById String?
+  revokedAt    DateTime?
+  createdAt    DateTime   @default(now())
+  stream       LiveStream @relation(fields: [streamId], references: [id], onDelete: Cascade)
+  invitedBy    User       @relation("LiveInviteSender", fields: [invitedById], references: [id], onDelete: Cascade)
+  acceptedBy   User?      @relation("LiveInviteAccepter", fields: [acceptedById], references: [id], onDelete: SetNull)
+
+  @@index([streamId, expiresAt])
+  @@index([invitedById])
+  @@index([acceptedById])
 }

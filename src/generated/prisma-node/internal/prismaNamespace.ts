@@ -444,11 +444,13 @@ export const ModelName = {
   VideoElement: 'VideoElement',
   VideoPublishingEvent: 'VideoPublishingEvent',
   TwitchConnection: 'TwitchConnection',
+  TwitchManualStreamKey: 'TwitchManualStreamKey',
   OneStreamConnection: 'OneStreamConnection',
   LiveRelay: 'LiveRelay',
   StreamingAgent: 'StreamingAgent',
   StreamingAgentPairingCode: 'StreamingAgentPairingCode',
-  YouTubeSearchQuota: 'YouTubeSearchQuota'
+  YouTubeSearchQuota: 'YouTubeSearchQuota',
+  LiveStreamInvite: 'LiveStreamInvite'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -464,7 +466,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "session" | "account" | "verification" | "channel" | "storageConnection" | "aIProviderProfile" | "aIConversation" | "aIMessage" | "aIChatAttachment" | "video" | "videoSubtitle" | "videoChapter" | "externalVideo" | "bookmark" | "videoLike" | "videoReport" | "subscription" | "comment" | "moderationStrike" | "moderationAppeal" | "creatorTermination" | "transcodeJob" | "videoRendition" | "liveStream" | "podcast" | "podcastEpisode" | "promotionAccessRequest" | "promotionCampaign" | "promotionAd" | "promotionPlacement" | "promotionReview" | "promotionCreativeUpload" | "repairAuditEvent" | "workerHeartbeat" | "platformIncident" | "identityRecoveryCode" | "identityRecoverySession" | "identityRecoveryChallenge" | "identityUpdateChallenge" | "identityRecoveryAudit" | "identityRecoveryAttempt" | "engineeringRelease" | "engineeringReleaseGate" | "engineeringGateAttempt" | "watchHistory" | "notification" | "videoPlaybackEvent" | "playlist" | "playlistItem" | "studioWorkspaceItem" | "videoElement" | "videoPublishingEvent" | "twitchConnection" | "oneStreamConnection" | "liveRelay" | "streamingAgent" | "streamingAgentPairingCode" | "youTubeSearchQuota"
+    modelProps: "user" | "session" | "account" | "verification" | "channel" | "storageConnection" | "aIProviderProfile" | "aIConversation" | "aIMessage" | "aIChatAttachment" | "video" | "videoSubtitle" | "videoChapter" | "externalVideo" | "bookmark" | "videoLike" | "videoReport" | "subscription" | "comment" | "moderationStrike" | "moderationAppeal" | "creatorTermination" | "transcodeJob" | "videoRendition" | "liveStream" | "podcast" | "podcastEpisode" | "promotionAccessRequest" | "promotionCampaign" | "promotionAd" | "promotionPlacement" | "promotionReview" | "promotionCreativeUpload" | "repairAuditEvent" | "workerHeartbeat" | "platformIncident" | "identityRecoveryCode" | "identityRecoverySession" | "identityRecoveryChallenge" | "identityUpdateChallenge" | "identityRecoveryAudit" | "identityRecoveryAttempt" | "engineeringRelease" | "engineeringReleaseGate" | "engineeringGateAttempt" | "watchHistory" | "notification" | "videoPlaybackEvent" | "playlist" | "playlistItem" | "studioWorkspaceItem" | "videoElement" | "videoPublishingEvent" | "twitchConnection" | "twitchManualStreamKey" | "oneStreamConnection" | "liveRelay" | "streamingAgent" | "streamingAgentPairingCode" | "youTubeSearchQuota" | "liveStreamInvite"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -4464,6 +4466,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    TwitchManualStreamKey: {
+      payload: Prisma.$TwitchManualStreamKeyPayload<ExtArgs>
+      fields: Prisma.TwitchManualStreamKeyFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TwitchManualStreamKeyFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TwitchManualStreamKeyPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TwitchManualStreamKeyFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TwitchManualStreamKeyPayload>
+        }
+        findFirst: {
+          args: Prisma.TwitchManualStreamKeyFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TwitchManualStreamKeyPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TwitchManualStreamKeyFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TwitchManualStreamKeyPayload>
+        }
+        findMany: {
+          args: Prisma.TwitchManualStreamKeyFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TwitchManualStreamKeyPayload>[]
+        }
+        create: {
+          args: Prisma.TwitchManualStreamKeyCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TwitchManualStreamKeyPayload>
+        }
+        createMany: {
+          args: Prisma.TwitchManualStreamKeyCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TwitchManualStreamKeyCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TwitchManualStreamKeyPayload>[]
+        }
+        delete: {
+          args: Prisma.TwitchManualStreamKeyDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TwitchManualStreamKeyPayload>
+        }
+        update: {
+          args: Prisma.TwitchManualStreamKeyUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TwitchManualStreamKeyPayload>
+        }
+        deleteMany: {
+          args: Prisma.TwitchManualStreamKeyDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TwitchManualStreamKeyUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TwitchManualStreamKeyUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TwitchManualStreamKeyPayload>[]
+        }
+        upsert: {
+          args: Prisma.TwitchManualStreamKeyUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TwitchManualStreamKeyPayload>
+        }
+        aggregate: {
+          args: Prisma.TwitchManualStreamKeyAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTwitchManualStreamKey>
+        }
+        groupBy: {
+          args: Prisma.TwitchManualStreamKeyGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TwitchManualStreamKeyGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TwitchManualStreamKeyCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TwitchManualStreamKeyCountAggregateOutputType> | number
+        }
+      }
+    }
     OneStreamConnection: {
       payload: Prisma.$OneStreamConnectionPayload<ExtArgs>
       fields: Prisma.OneStreamConnectionFieldRefs
@@ -4831,6 +4907,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.YouTubeSearchQuotaCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.YouTubeSearchQuotaCountAggregateOutputType> | number
+        }
+      }
+    }
+    LiveStreamInvite: {
+      payload: Prisma.$LiveStreamInvitePayload<ExtArgs>
+      fields: Prisma.LiveStreamInviteFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LiveStreamInviteFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LiveStreamInvitePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LiveStreamInviteFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LiveStreamInvitePayload>
+        }
+        findFirst: {
+          args: Prisma.LiveStreamInviteFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LiveStreamInvitePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LiveStreamInviteFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LiveStreamInvitePayload>
+        }
+        findMany: {
+          args: Prisma.LiveStreamInviteFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LiveStreamInvitePayload>[]
+        }
+        create: {
+          args: Prisma.LiveStreamInviteCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LiveStreamInvitePayload>
+        }
+        createMany: {
+          args: Prisma.LiveStreamInviteCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LiveStreamInviteCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LiveStreamInvitePayload>[]
+        }
+        delete: {
+          args: Prisma.LiveStreamInviteDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LiveStreamInvitePayload>
+        }
+        update: {
+          args: Prisma.LiveStreamInviteUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LiveStreamInvitePayload>
+        }
+        deleteMany: {
+          args: Prisma.LiveStreamInviteDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LiveStreamInviteUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LiveStreamInviteUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LiveStreamInvitePayload>[]
+        }
+        upsert: {
+          args: Prisma.LiveStreamInviteUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LiveStreamInvitePayload>
+        }
+        aggregate: {
+          args: Prisma.LiveStreamInviteAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLiveStreamInvite>
+        }
+        groupBy: {
+          args: Prisma.LiveStreamInviteGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LiveStreamInviteGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LiveStreamInviteCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LiveStreamInviteCountAggregateOutputType> | number
         }
       }
     }
@@ -5769,6 +5919,16 @@ export const TwitchConnectionScalarFieldEnum = {
 export type TwitchConnectionScalarFieldEnum = (typeof TwitchConnectionScalarFieldEnum)[keyof typeof TwitchConnectionScalarFieldEnum]
 
 
+export const TwitchManualStreamKeyScalarFieldEnum = {
+  userId: 'userId',
+  encryptedStreamKey: 'encryptedStreamKey',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TwitchManualStreamKeyScalarFieldEnum = (typeof TwitchManualStreamKeyScalarFieldEnum)[keyof typeof TwitchManualStreamKeyScalarFieldEnum]
+
+
 export const OneStreamConnectionScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
@@ -5837,6 +5997,23 @@ export const YouTubeSearchQuotaScalarFieldEnum = {
 } as const
 
 export type YouTubeSearchQuotaScalarFieldEnum = (typeof YouTubeSearchQuotaScalarFieldEnum)[keyof typeof YouTubeSearchQuotaScalarFieldEnum]
+
+
+export const LiveStreamInviteScalarFieldEnum = {
+  id: 'id',
+  streamId: 'streamId',
+  invitedById: 'invitedById',
+  invitedEmail: 'invitedEmail',
+  tokenHash: 'tokenHash',
+  canPublish: 'canPublish',
+  expiresAt: 'expiresAt',
+  acceptedAt: 'acceptedAt',
+  acceptedById: 'acceptedById',
+  revokedAt: 'revokedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type LiveStreamInviteScalarFieldEnum = (typeof LiveStreamInviteScalarFieldEnum)[keyof typeof LiveStreamInviteScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -6439,11 +6616,13 @@ export type GlobalOmitConfig = {
   videoElement?: Prisma.VideoElementOmit
   videoPublishingEvent?: Prisma.VideoPublishingEventOmit
   twitchConnection?: Prisma.TwitchConnectionOmit
+  twitchManualStreamKey?: Prisma.TwitchManualStreamKeyOmit
   oneStreamConnection?: Prisma.OneStreamConnectionOmit
   liveRelay?: Prisma.LiveRelayOmit
   streamingAgent?: Prisma.StreamingAgentOmit
   streamingAgentPairingCode?: Prisma.StreamingAgentPairingCodeOmit
   youTubeSearchQuota?: Prisma.YouTubeSearchQuotaOmit
+  liveStreamInvite?: Prisma.LiveStreamInviteOmit
 }
 
 /* Types for Logging */

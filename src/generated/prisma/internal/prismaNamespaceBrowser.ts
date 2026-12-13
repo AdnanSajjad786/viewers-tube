@@ -103,11 +103,13 @@ export const ModelName = {
   VideoElement: 'VideoElement',
   VideoPublishingEvent: 'VideoPublishingEvent',
   TwitchConnection: 'TwitchConnection',
+  TwitchManualStreamKey: 'TwitchManualStreamKey',
   OneStreamConnection: 'OneStreamConnection',
   LiveRelay: 'LiveRelay',
   StreamingAgent: 'StreamingAgent',
   StreamingAgentPairingCode: 'StreamingAgentPairingCode',
-  YouTubeSearchQuota: 'YouTubeSearchQuota'
+  YouTubeSearchQuota: 'YouTubeSearchQuota',
+  LiveStreamInvite: 'LiveStreamInvite'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1022,6 +1024,16 @@ export const TwitchConnectionScalarFieldEnum = {
 export type TwitchConnectionScalarFieldEnum = (typeof TwitchConnectionScalarFieldEnum)[keyof typeof TwitchConnectionScalarFieldEnum]
 
 
+export const TwitchManualStreamKeyScalarFieldEnum = {
+  userId: 'userId',
+  encryptedStreamKey: 'encryptedStreamKey',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TwitchManualStreamKeyScalarFieldEnum = (typeof TwitchManualStreamKeyScalarFieldEnum)[keyof typeof TwitchManualStreamKeyScalarFieldEnum]
+
+
 export const OneStreamConnectionScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
@@ -1090,6 +1102,23 @@ export const YouTubeSearchQuotaScalarFieldEnum = {
 } as const
 
 export type YouTubeSearchQuotaScalarFieldEnum = (typeof YouTubeSearchQuotaScalarFieldEnum)[keyof typeof YouTubeSearchQuotaScalarFieldEnum]
+
+
+export const LiveStreamInviteScalarFieldEnum = {
+  id: 'id',
+  streamId: 'streamId',
+  invitedById: 'invitedById',
+  invitedEmail: 'invitedEmail',
+  tokenHash: 'tokenHash',
+  canPublish: 'canPublish',
+  expiresAt: 'expiresAt',
+  acceptedAt: 'acceptedAt',
+  acceptedById: 'acceptedById',
+  revokedAt: 'revokedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type LiveStreamInviteScalarFieldEnum = (typeof LiveStreamInviteScalarFieldEnum)[keyof typeof LiveStreamInviteScalarFieldEnum]
 
 
 export const SortOrder = {

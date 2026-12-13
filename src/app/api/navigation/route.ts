@@ -15,6 +15,8 @@ export async function GET() {
         authenticated: false,
         canViewStudio: false,
         canViewAdmin: false,
+      }, {
+        headers: { "Cache-Control": "private, no-store" },
       });
     }
 
@@ -34,6 +36,8 @@ export async function GET() {
         authenticated: false,
         canViewStudio: false,
         canViewAdmin: false,
+      }, {
+        headers: { "Cache-Control": "private, no-store" },
       });
     }
 
@@ -57,6 +61,8 @@ export async function GET() {
       authenticated: true,
       canViewStudio: canViewAdmin || approvedCreator,
       canViewAdmin,
+    }, {
+      headers: { "Cache-Control": "private, no-store" },
     });
   } catch (error) {
     console.error("Navigation permissions error:", error);
@@ -67,7 +73,10 @@ export async function GET() {
         canViewStudio: false,
         canViewAdmin: false,
       },
-      { status: 500 }
+      {
+        status: 500,
+        headers: { "Cache-Control": "private, no-store" },
+      }
     );
   }
 }

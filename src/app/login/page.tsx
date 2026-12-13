@@ -5,6 +5,7 @@ import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
+import { PwaInstallButton } from "@/components/pwa-install-button";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -19,18 +20,23 @@ export default function LoginPage() {
     event.preventDefault();
     setError("");
     setBusy(true);
+    const requestedCallback = new URLSearchParams(window.location.search).get("callbackURL");
+    const callbackURL = requestedCallback?.startsWith("/") && !requestedCallback.startsWith("//")
+      ? requestedCallback
+      : "/account";
+
 
     try {
       const result = await authClient.signIn.email({
         email: email.trim(),
         password,
-        callbackURL: "/account",
+        callbackURL,
       });
 
       if (result.error) {
         setError(result.error.message || "Invalid email or password.");
       } else {
-        router.push("/account");
+        router.push(callbackURL);
         router.refresh();
       }
     } catch {
@@ -86,6 +92,7 @@ export default function LoginPage() {
             Continue to your Viewers Tube account.
           </p>
 
+          <div className="mb-5"><PwaInstallButton /></div>
           <form onSubmit={submit} className="mt-7 space-y-4">
             <label className="block text-sm">
               Email address

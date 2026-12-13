@@ -165,8 +165,6 @@ async function main() {
         continue;
       }
 
-      const client = createB2Client(connection);
-
       try {
         const segments = item.key.split("/");
         if (
@@ -183,50 +181,93 @@ async function main() {
 
         await mkdir(dirname(output), { recursive: true, mode: 0o700 });
 
-        const response = await client.send(new GetObjectCommand({
-          Bucket: item.bucket,
-          Key: item.key,
-        }));
-
-        if (!response.Body) throw new Error("Empty B2 download response.");
-
         const temporary = `${output}.partial-${process.pid}`;
-        const hash = createHash("sha256");
+        let lastError: unknown;
+        let downloaded = false;
 
-        try {
-          const meter = new Transform({
-            transform(chunk, _encoding, callback) {
-              hash.update(chunk);
-              callback(null, chunk);
-            },
-          });
+        for (let attempt = 1; attempt <= 4; attempt++) {
+          const client = createB2Client(connection);
 
-          await pipeline(
-            response.Body as Readable,
-            meter,
-            createWriteStream(temporary, { flags: "wx", mode: 0o600 })
-          );
+          try {
+            await rm(temporary, { force: true });
 
-          const file = await stat(temporary);
+            // A fresh client and GetObject request are used for every attempt.
+            const response = await client.send(new GetObjectCommand({
+              Bucket: item.bucket,
+              Key: item.key,
+            }));
 
-          if (file.size !== item.size ||
-              (response.ContentLength != null &&
-               file.size !== response.ContentLength)) {
-            throw new Error("Downloaded object size verification failed.");
+            if (!response.Body) throw new Error("Empty B2 download response.");
+
+            const hash = createHash("sha256");
+            const meter = new Transform({
+              transform(chunk, _encoding, callback) {
+                hash.update(chunk);
+                callback(null, chunk);
+              },
+            });
+
+            await pipeline(
+              response.Body as Readable,
+              meter,
+              createWriteStream(temporary, { flags: "wx", mode: 0o600 })
+            );
+
+            const file = await stat(temporary);
+
+            if (file.size !== item.size ||
+                (response.ContentLength != null &&
+                 file.size !== response.ContentLength)) {
+              throw new Error("Downloaded object size verification failed.");
+            }
+
+            await rename(temporary, output);
+            item.sha256 = hash.digest("hex");
+            item.status = "VERIFIED";
+            delete item.error;
+            downloaded = true;
+            break;
+          } catch (error) {
+            lastError = error;
+            await rm(temporary, { force: true }).catch(() => {});
+
+            const e = error as {
+              name?: string;
+              code?: string;
+              Code?: string;
+              message?: string;
+              $metadata?: { httpStatusCode?: number };
+            };
+            const httpStatus = e.$metadata?.httpStatusCode;
+            const errorText = `${e.name ?? ""} ${e.code ?? ""} ${e.Code ?? ""} ${e.message ?? ""}`;
+
+            const retryable =
+              httpStatus === 408 ||
+              httpStatus === 429 ||
+              (httpStatus !== undefined && httpStatus >= 500) ||
+              /abort|timeout|ECONNRESET|ETIMEDOUT|EPIPE|socket|network|connection reset|streaming request/i.test(errorText);
+
+            if (!retryable || attempt === 4) break;
+
+            console.warn(
+              `Transient B2 download error; retry ${attempt + 1}/4 after backoff.`
+            );
+            await new Promise(resolve =>
+              setTimeout(resolve, 1000 * (2 ** (attempt - 1)))
+            );
+          } finally {
+            client.destroy();
           }
+        }
 
-          await rename(temporary, output);
-          item.sha256 = hash.digest("hex");
-          item.status = "VERIFIED";
-        } catch (error) {
-          await rm(temporary, { force: true }).catch(() => {});
-          throw error;
+        if (!downloaded) {
+          throw lastError instanceof Error
+            ? lastError
+            : new Error("B2 download failed after retry attempts.");
         }
       } catch (error) {
         item.status = "FAILED";
         item.error = error instanceof Error ? error.message : "Unknown download error";
-      } finally {
-        client.destroy();
       }
 
       await saveManifest("IN_PROGRESS");

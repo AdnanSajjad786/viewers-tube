@@ -135,7 +135,10 @@ export async function POST(request: Request) {
 
     const title = typeof body.title === "string" ? body.title.trim() : "";
     const description = typeof body.description === "string" ? body.description.trim() : "";
-    const visibility = "PUBLIC" as const;
+    if (body.visibility !== undefined && body.visibility !== "PUBLIC" && body.visibility !== "PRIVATE") {
+      return NextResponse.json({ error: "Visibility must be PUBLIC or PRIVATE." }, { status: 400 });
+    }
+    const visibility = body.visibility === "PRIVATE" ? "PRIVATE" : "PUBLIC";
     if (!title || title.length > 120 || description.length > 2000) {
       return NextResponse.json({ error: "Enter a title up to 120 characters and a description up to 2,000 characters." }, { status: 400 });
     }

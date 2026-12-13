@@ -7,6 +7,7 @@ import { headers } from "next/headers";
 import { auth } from "@/lib/auth";
 import { NativeVideoPlayer } from "./native-video-player";
 import { NativeLivePlayer } from "./native-live-player";
+import { FamilyLiveInvite } from "./family-live-invite";
 import { EmptyWatchPlayer } from "./empty-watch-player";
 import type { Metadata } from "next";
 
@@ -110,6 +111,8 @@ type SearchParams = {
   title?: string;
   creator?: string;
   embed?: string;
+  familyInvite?: string;
+  stream?: string;
 };
 
 function getPlayer(providerInput: string, idInput: string) {
@@ -205,7 +208,7 @@ export default async function WatchPage({
       })
     : null;
 
-  const viewerSession = nativeVideo ? await auth.api.getSession({ headers: await headers() }) : null;
+  const viewerSession = (nativeVideo || (provider === "viewers_tube_live" && params.id)) ? await auth.api.getSession({ headers: await headers() }) : null;
   const viewerAccount = viewerSession?.user?.id
     ? await prisma.user.findUnique({
         where: { id: viewerSession.user.id },
@@ -238,10 +241,32 @@ export default async function WatchPage({
           title: true,
           visibility: true,
           enabled: true,
-          channel: { select: { name: true } },
+          channel: { select: { name: true, userId: true } },
         },
       })
     : null;
+
+  const nativeLiveOwner = Boolean(
+    nativeLive && viewerSession?.user?.id &&
+    nativeLive.channel.userId === viewerSession.user.id
+  );
+  const nativeLiveAdmin = viewerSession?.user?.role === "ADMIN";
+
+  const acceptedLiveInvite = nativeLive &&
+    nativeLive.visibility === "PRIVATE" &&
+    viewerSession?.user?.id &&
+    !nativeLiveOwner && !nativeLiveAdmin
+      ? await prisma.liveStreamInvite.findFirst({
+          where: {
+            streamId: nativeLive.id,
+            acceptedById: viewerSession.user.id,
+            acceptedAt: { not: null },
+            revokedAt: null,
+            expiresAt: { gt: new Date() },
+          },
+          select: { id: true },
+        })
+      : null;
 
   const nativeReady = nativeVideo?.status === "READY" &&
     nativeVideo.visibility !== "PRIVATE" &&
@@ -250,7 +275,8 @@ export default async function WatchPage({
     nativeVideo.channel.owner.creatorTerminatedAt === null;
   const nativeLiveReady = !!nativeLive &&
     nativeLive.enabled &&
-    nativeLive.visibility === "PUBLIC";
+    (nativeLive.visibility === "PUBLIC" ||
+      nativeLiveOwner || nativeLiveAdmin || !!acceptedLiveInvite);
 
   const player = getPlayer(provider, params.id || "");
   const title = (nativeReady ? nativeVideo.title
@@ -266,7 +292,9 @@ export default async function WatchPage({
     <main className="watch-page" style={{ minHeight: "100vh", background: "#080b12", color: "#f5f7fb", padding: "32px 5%", fontFamily: "Arial, sans-serif" }}>
       <Link href="/" style={{ color: "#9ba9ff", textDecoration: "none" }}>← Back to Viewers Tube</Link>
       <div className="watch-content" style={{ maxWidth: 1100, margin: "28px auto" }}>
-        {(!params.id && (!provider || provider === "viewers_tube")) ? (
+        {params.familyInvite && params.stream ? (
+          <FamilyLiveInvite token={params.familyInvite} streamId={params.stream} />
+        ) : (!params.id && (!provider || provider === "viewers_tube")) ? (
           <EmptyWatchPlayer />
         ) : provider === "viewers_tube_live" ? (
           nativeLiveReady && nativeLive ? (
@@ -300,7 +328,7 @@ export default async function WatchPage({
           )
         ) : player ? (
           <>
-            {player.name === "TeraBox" || player.name === "Dailymotion" ? (
+            {player.name === "TeraBox" ? (
               <div style={{ padding: 28, background: "#151c2b", borderRadius: 14 }}>
                 <h2>TeraBox video</h2>
                 <p style={{ color: "#aab2c5", margin: "12px 0 20px" }}>

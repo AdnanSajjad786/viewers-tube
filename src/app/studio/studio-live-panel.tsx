@@ -30,6 +30,7 @@ type IntegrationState = {
     login: string | null;
     displayName: string | null;
     streamKeyPermission: boolean;
+    streamKeyConfigured: boolean;
     oauthConfigured: boolean;
   };
   oneStream: {
@@ -47,6 +48,15 @@ type RelayInfo = {
   lastError: string | null;
 };
 
+type LiveInvite = {
+  id: string;
+  invitedEmail: string | null;
+  canPublish: boolean;
+  expiresAt: string;
+  acceptedAt: string | null;
+  revokedAt: string | null;
+};
+
 export function StudioLivePanel() {
   const [streams, setStreams] = useState<LiveStream[]>([]);
   const [loading, setLoading] = useState(true);
@@ -56,6 +66,7 @@ export function StudioLivePanel() {
   const [error, setError] = useState("");
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
+  const [visibility, setVisibility] = useState<"PUBLIC" | "PRIVATE">("PUBLIC");
   const [created, setCreated] = useState<CreatedStream | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -71,13 +82,21 @@ export function StudioLivePanel() {
       login: null,
       displayName: null,
       streamKeyPermission: false,
+      streamKeyConfigured: false,
       oauthConfigured: false,
     },
     oneStream: { connected: false, enabled: false, label: null },
   });
   const [relayStates, setRelayStates] = useState<Record<string, RelayInfo>>({});
   const [oneStreamTarget, setOneStreamTarget] = useState("");
+  const [manualTwitchKey, setManualTwitchKey] = useState("");
   const [oneStreamLabel, setOneStreamLabel] = useState("OneStream Live");
+  const [inviteStreamId, setInviteStreamId] = useState("");
+  const [inviteEmail, setInviteEmail] = useState("");
+  const [inviteCanPublish, setInviteCanPublish] = useState(false);
+  const [inviteUrl, setInviteUrl] = useState("");
+  const [invites, setInvites] = useState<LiveInvite[]>([]);
+  const [inviteBusy, setInviteBusy] = useState(false);
 
   const previewRef = useRef<HTMLVideoElement | null>(null);
   const mediaRef = useRef<MediaStream | null>(null);
@@ -154,6 +173,30 @@ export function StudioLivePanel() {
   }
 
 
+
+  async function saveManualTwitchKey() {
+    if (!manualTwitchKey.trim()) {
+      setError("Enter your Twitch stream key.");
+      return;
+    }
+    setBusy(true);
+    setError("");
+    try {
+      const response = await fetch("/api/studio/live/integrations/twitch", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ streamKey: manualTwitchKey.trim() }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Could not save Twitch stream key.");
+      setManualTwitchKey("");
+      await Promise.all([loadIntegrations(), load()]);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not save Twitch stream key.");
+    } finally {
+      setBusy(false);
+    }
+  }
 
   async function saveOneStream() {
     if (!oneStreamTarget.trim()) {
@@ -498,7 +541,7 @@ export function StudioLivePanel() {
       const response = await fetch("/api/studio/live", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ title, description }),
+        body: JSON.stringify({ title, description, visibility }),
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Could not create stream.");
@@ -511,6 +554,7 @@ export function StudioLivePanel() {
       });
       setTitle("");
       setDescription("");
+      setVisibility("PUBLIC");
       await load();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not create stream.");
@@ -573,6 +617,65 @@ export function StudioLivePanel() {
     }
   }
 
+  async function loadInvites(streamId: string) {
+    if (!streamId) { setInvites([]); return; }
+    try {
+      const response = await fetch(`/api/studio/live/${encodeURIComponent(streamId)}/invites`, { cache: "no-store" });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Could not load invitations.");
+      setInvites(Array.isArray(result.invites) ? result.invites : []);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Could not load invitations.");
+    }
+  }
+
+  async function createFamilyInvite() {
+    if (!inviteStreamId || inviteBusy) return;
+    setInviteBusy(true);
+    setError("");
+    setInviteUrl("");
+    try {
+      const response = await fetch(`/api/studio/live/${encodeURIComponent(inviteStreamId)}/invites`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...(inviteEmail.trim() ? { email: inviteEmail.trim() } : {}),
+          canPublish: inviteCanPublish,
+          expiresInHours: 24,
+        }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Could not create invitation.");
+      setInviteUrl(typeof result.inviteUrl === "string" ? result.inviteUrl : "");
+      setInviteEmail("");
+      await loadInvites(inviteStreamId);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Could not create invitation.");
+    } finally {
+      setInviteBusy(false);
+    }
+  }
+
+  async function revokeFamilyInvite(inviteId: string) {
+    if (!inviteStreamId || inviteBusy || !window.confirm("Revoke this family invitation?")) return;
+    setInviteBusy(true);
+    setError("");
+    try {
+      const response = await fetch(`/api/studio/live/${encodeURIComponent(inviteStreamId)}/invites`, {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ inviteId }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Could not revoke invitation.");
+      await loadInvites(inviteStreamId);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Could not revoke invitation.");
+    } finally {
+      setInviteBusy(false);
+    }
+  }
+
   async function copy(value: string) {
     try {
       await navigator.clipboard.writeText(value);
@@ -594,6 +697,117 @@ export function StudioLivePanel() {
           Refresh status
         </button>
       </div>
+
+
+      {/* VIEWERS_TUBE_PERMANENT_LIVE_GUIDE */}
+      <section className="mt-6 rounded-xl border border-white/10 bg-black/10 p-4 space-y-5">
+        <div>
+          <h3 className="text-lg font-semibold">Live streaming guides</h3>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Broadcast from a computer or phone, invite family into a private two-way video room, or watch a stream from another device.
+          </p>
+        </div>
+
+        <div className="space-y-2">
+          <h4 className="font-semibold">1. OBS Studio (optional desktop broadcaster)</h4>
+          <p className="text-sm">
+            OBS is optional. You do not need a laptop or OBS for the in-browser LiveKit family video feature.
+          </p>
+          <a className="inline-flex text-sm underline" href="https://obsproject.com/download" target="_blank" rel="noreferrer">
+            Download OBS Studio from the official website
+          </a>
+          <ol className="list-decimal space-y-1 pl-5 text-sm">
+            <li>Download the installer for Windows, macOS, or Linux from the official OBS website and install it.</li>
+            <li>Open OBS and complete its initial setup. Add a source such as Display Capture, Window Capture, or Video Capture Device.</li>
+            <li>In Viewers Tube Studio, create or select a stream and open its publishing details.</li>
+            <li>In OBS, open Settings → Stream and choose Custom if a compatible RTMP(S) destination has been provided.</li>
+            <li>Enter the server and stream key exactly as supplied by Viewers Tube. If the app supplies one complete publishing URL, follow the displayed instructions for that URL format instead.</li>
+            <li>Keep publishing URLs and stream keys private. Start streaming in OBS and check the status in Viewers Tube.</li>
+          </ol>
+          <p className="text-xs text-muted-foreground">
+            OBS publishing requires a reachable, correctly configured public RTMP(S) ingest endpoint. A local RTMP address is only reachable from the computer running that service; it is not a worldwide endpoint.
+          </p>
+        </div>
+
+        <div className="space-y-2">
+          <h4 className="font-semibold">2. Broadcast from a phone or browser</h4>
+          <ol className="list-decimal space-y-1 pl-5 text-sm">
+            <li>Open the Viewers Tube website over HTTPS in an up-to-date browser on your phone or computer and sign in.</li>
+            <li>Open Studio, create or select your live stream, and choose the in-browser LiveKit broadcast option when available.</li>
+            <li>Allow camera and microphone permissions. Select the preferred camera and microphone if the browser offers device choices.</li>
+            <li>Check the camera preview and audio, then start the broadcast. Keep the browser tab open and the device connected to the internet.</li>
+            <li>When finished, stop the broadcast and leave the room.</li>
+          </ol>
+          <p className="text-xs text-muted-foreground">
+            The in-app LiveKit path is separate from MediaMTX WHIP publishing. WHIP is an additional browser-ingest route and requires its own public HTTPS endpoint; it is not required for a LiveKit family video room.
+          </p>
+        </div>
+
+        <div className="space-y-2">
+          <h4 className="font-semibold">3. Mobile-to-mobile live video — two phones in two different cars</h4>
+          <p className="text-sm">
+            This is the intended laptop-free family scenario. Both phones connect over the internet to the same LiveKit room; neither phone needs to connect to the other phone&apos;s Wi-Fi or to your home laptop.
+          </p>
+          <ol className="list-decimal space-y-1 pl-5 text-sm">
+            <li>On the first phone, open Viewers Tube Studio, sign in, create a stream, and set it to Private if the session is intended only for invited family.</li>
+            <li>In the Studio family invitation controls, invite the other family member using the email address associated with their Viewers Tube account. Give them the participant camera/microphone publishing permission if you want both sides to speak and send video.</li>
+            <li>On the second phone, open the invitation link. Sign in with the invited account/email if prompted, accept the invitation, and open the family live session.</li>
+            <li>Both participants should allow camera and microphone access and join the same live room. Each can then use the in-call camera, microphone, and chat controls permitted by the room.</li>
+            <li>Use a reliable mobile data or Wi-Fi connection. If a participant cannot join, check that the invitation is still valid, the correct account is signed in, and the room is still active.</li>
+            <li>When the call is over, stop publishing or leave the room. The host can revoke an invitation or remove an accepted participant from the session.</li>
+          </ol>
+          <p className="text-xs text-muted-foreground">
+            LiveKit provides real-time audio, video, and data transport. The app&apos;s invitation and access controls decide who may enter and who may publish. Actual phone-to-phone operation still needs a production deployment with the LiveKit secrets configured in the Cloudflare Worker and a test from separate mobile networks.
+          </p>
+        </div>
+
+        <div className="space-y-2">
+          <h4 className="font-semibold">4. LiveKit information and setup</h4>
+          <p className="text-sm">
+            Viewers Tube uses LiveKit for real-time room connections. LiveKit Cloud hosts the media service independently of your laptop; the application server must still be configured with the matching LiveKit URL, API key, and API secret.
+          </p>
+          <ul className="list-disc space-y-1 pl-5 text-sm">
+            <li><a className="underline" href="https://cloud.livekit.io/" target="_blank" rel="noreferrer">LiveKit Cloud dashboard</a> — manage your project and obtain its connection details.</li>
+            <li><a className="underline" href="https://docs.livekit.io/intro/cloud/" target="_blank" rel="noreferrer">Official LiveKit Cloud guide</a> — cloud project and service overview.</li>
+            <li><a className="underline" href="https://docs.livekit.io/intro/basics/connect/" target="_blank" rel="noreferrer">Official connection guide</a> — how clients connect to a LiveKit room.</li>
+            <li><a className="underline" href="https://docs.livekit.io/transport/self-hosting/deployment/" target="_blank" rel="noreferrer">Self-hosting deployment guide</a> — for operators choosing to host their own LiveKit server.</li>
+          </ul>
+          <p className="text-xs text-muted-foreground">
+            Never paste API secrets into chat, invitation messages, or public code. Store them as server-side Cloudflare Worker secrets. A LiveKit URL in a local .env file alone does not configure the deployed website.
+          </p>
+        </div>
+
+        <div className="space-y-2">
+          <h4 className="font-semibold">5. Private family invitations and chat</h4>
+          <ol className="list-decimal space-y-1 pl-5 text-sm">
+            <li>Choose Private visibility when creating the family stream.</li>
+            <li>Use the Studio invitation controls to invite the intended family member by their account email and assign only the permissions they need.</li>
+            <li>Share the invitation link privately. The invitee should open it and sign in using the invited account.</li>
+            <li>Use the in-room chat for messages during the live session. Chat availability depends on joining the authorized LiveKit room.</li>
+            <li>Use the Studio invitation list to revoke access when it is no longer needed. Do not forward private invitation links to other people.</li>
+          </ol>
+          <p className="text-xs text-muted-foreground">
+            Keep the stream private and invite only trusted accounts. A copied Watch link should not be treated as proof of authorization.
+          </p>
+        </div>
+
+        <div className="space-y-2">
+          <h4 className="font-semibold">6. Watching on another phone or car display</h4>
+          <ul className="list-disc space-y-1 pl-5 text-sm">
+            <li>Open the Watch link in a supported, up-to-date browser. Private streams require the appropriate account authorization or accepted invitation.</li>
+            <li>Keep the device online and the browser open while watching. Playback support can vary by phone, browser, and vehicle display.</li>
+            <li>If playback or joining fails, check the connection, reload the page, verify the invitation/account, and try a supported browser.</li>
+            <li>Only a passenger should operate the phone or car display. The driver must never watch, read chat, accept invitations, or control the stream while driving. Pull over and park safely before the driver interacts with the device.</li>
+          </ul>
+        </div>
+
+        <div className="space-y-2">
+          <h4 className="font-semibold">7. Service availability and limitations</h4>
+          <p className="text-xs text-muted-foreground">
+            The local configuration currently identifies a LiveKit Cloud project, but this does not by itself prove that the production Worker has its LiveKit secrets or that two remote phones have passed an end-to-end test. Public HLS playback and MediaMTX WHIP/RTMP publishing are separate delivery paths and must be tested/configured independently. Do not rely on a family call or public broadcast for an important event until it has been tested from separate networks.
+          </p>
+        </div>
+      </section>
 
       {error && (
         <p role="alert" className="rounded-md border border-amber-400/30 bg-amber-400/5 px-3 py-2 text-xs text-amber-200">
@@ -621,21 +835,46 @@ export function StudioLivePanel() {
           <div className="space-y-2 rounded-md border border-white/10 bg-black/20 p-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <strong className="text-sm">Twitch</strong>
-              <span className={integrations.twitch.connected ? "text-xs text-emerald-300" : "text-xs text-amber-200"}>
+              <span className={integrations.twitch.connected || integrations.twitch.streamKeyConfigured ? "text-xs text-emerald-300" : "text-xs text-amber-200"}>
                 {integrations.twitch.connected
-                  ? `Connected${integrations.twitch.login ? ` · @${integrations.twitch.login}` : ""}`
-                  : "Not connected"}
+                  ? `OAuth connected${integrations.twitch.login ? ` · @${integrations.twitch.login}` : ""}`
+                  : integrations.twitch.streamKeyConfigured
+                    ? "Manual key configured"
+                    : "Not connected"}
               </span>
             </div>
             <p className="text-xs text-slate-400">
-              {integrations.twitch.connected
-                ? integrations.twitch.streamKeyPermission
-                  ? "Stream-key permission granted."
-                  : "Reconnect Twitch and grant stream-key permission."
-                : integrations.twitch.oauthConfigured
-                  ? "Authorize your Twitch creator account."
-                  : "Twitch OAuth needs administrator configuration."}
+              {integrations.twitch.streamKeyConfigured
+                ? "Manual stream key securely saved."
+                : integrations.twitch.connected
+                  ? integrations.twitch.streamKeyPermission
+                    ? "Stream-key permission granted."
+                    : "Reconnect Twitch and grant stream-key permission, or save a manual key."
+                  : integrations.twitch.oauthConfigured
+                    ? "Authorize Twitch or save a manual stream key."
+                    : "Save a manual stream key, or ask an administrator to configure Twitch OAuth."}
             </p>
+            <div className="space-y-2">
+              <label className="block text-xs text-slate-300" htmlFor="manual-twitch-stream-key">
+                Manual Twitch stream key
+              </label>
+              <input
+                id="manual-twitch-stream-key"
+                type="password"
+                autoComplete="new-password"
+                value={manualTwitchKey}
+                onChange={(event) => setManualTwitchKey(event.target.value)}
+                placeholder="Paste your Twitch stream key"
+                className="w-full rounded border border-white/15 bg-black/30 px-3 py-2 text-xs text-white"
+              />
+              <button
+                disabled={busy || !manualTwitchKey.trim()}
+                onClick={() => void saveManualTwitchKey()}
+                className="rounded bg-cyan-300 px-3 py-2 text-xs font-semibold text-slate-950 disabled:opacity-40"
+              >
+                {integrations.twitch.streamKeyConfigured ? "Update manual key" : "Save manual key"}
+              </button>
+            </div>
             <div className="flex flex-wrap gap-2">
               <button
                 disabled={busy || !integrations.twitch.oauthConfigured}
@@ -645,7 +884,11 @@ export function StudioLivePanel() {
                 }}
                 className="rounded bg-purple-500 px-3 py-2 text-xs font-semibold text-white disabled:opacity-40"
               >
-                {integrations.twitch.connected ? "Reconnect Twitch" : "Connect Twitch"}
+                {integrations.twitch.connected
+                  ? "Reconnect Twitch (OAuth)"
+                  : integrations.twitch.oauthConfigured
+                    ? "Connect Twitch (OAuth)"
+                    : "OAuth unavailable"}
               </button>
               {integrations.twitch.connected && (
                 <button
@@ -765,11 +1008,15 @@ export function StudioLivePanel() {
         </div>
       </section>
 
-      <form onSubmit={createStream} className="grid gap-2 rounded-lg border border-white/10 bg-black/10 p-3 md:grid-cols-4">
+      <form onSubmit={createStream} className="grid gap-2 rounded-lg border border-white/10 bg-black/10 p-3 md:grid-cols-5">
         <input required maxLength={120} value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Broadcast title" className="rounded-md border border-white/10 bg-slate-950 px-3 py-2 text-sm md:col-span-2" />
         <input maxLength={2000} value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Description (optional)" className="rounded-md border border-white/10 bg-slate-950 px-3 py-2 text-sm" />
+        <select value={visibility} onChange={(e) => setVisibility(e.target.value as "PUBLIC" | "PRIVATE")} className="rounded-md border border-white/10 bg-slate-950 px-3 py-2 text-sm">
+          <option value="PUBLIC">Public — everyone can watch</option>
+          <option value="PRIVATE">Private — restricted</option>
+        </select>
         <button disabled={busy} className="rounded-md bg-cyan-300 px-3 py-2 text-xs font-semibold text-slate-950 disabled:opacity-50">
-          Create public stream
+          {visibility === "PRIVATE" ? "Create private stream" : "Create public stream"}
         </button>
       </form>
 
@@ -799,6 +1046,66 @@ export function StudioLivePanel() {
           <p className="text-[11px] text-amber-200">{created.warning}</p>
         </div>
       )}
+
+      <section className="space-y-3 rounded-lg border border-white/10 bg-black/10 p-4">
+        <div>
+          <h3 className="text-sm font-semibold">Private family access</h3>
+          <p className="mt-1 text-xs text-slate-400">Create a private invitation link. Links expire after 24 hours.</p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <select
+            value={inviteStreamId}
+            onChange={(event) => {
+              const id = event.target.value;
+              setInviteStreamId(id);
+              setInviteUrl("");
+              void loadInvites(id);
+            }}
+            className="min-w-48 rounded-md border border-white/15 bg-slate-950 px-3 py-2 text-xs"
+          >
+            <option value="">Choose private stream</option>
+            {streams.filter((stream) => stream.visibility === "PRIVATE").map((stream) => (
+              <option key={stream.id} value={stream.id}>{stream.title}</option>
+            ))}
+          </select>
+          <input
+            type="email"
+            maxLength={254}
+            value={inviteEmail}
+            onChange={(event) => setInviteEmail(event.target.value)}
+            placeholder="Invitee email (optional)"
+            className="min-w-48 rounded-md border border-white/15 bg-slate-950 px-3 py-2 text-xs"
+          />
+          <label className="flex items-center gap-2 text-xs text-slate-300">
+            <input type="checkbox" checked={inviteCanPublish} onChange={(event) => setInviteCanPublish(event.target.checked)} />
+            Allow camera and microphone
+          </label>
+          <button type="button" disabled={!inviteStreamId || inviteBusy} onClick={() => void createFamilyInvite()} className="rounded-md bg-cyan-300 px-3 py-2 text-xs font-semibold text-slate-950 disabled:opacity-50">
+            {inviteBusy ? "Working…" : "Create invitation"}
+          </button>
+        </div>
+        {inviteUrl ? (
+          <div className="space-y-2 rounded border border-cyan-300/20 p-3">
+            <p className="break-all text-xs text-cyan-100">{inviteUrl}</p>
+            <button type="button" onClick={() => void copy(inviteUrl)} className="rounded border border-white/20 px-3 py-1.5 text-xs">Copy invitation link</button>
+            <p className="text-[11px] text-amber-200">Copy this secret link now. The invitation token is shown only once.</p>
+          </div>
+        ) : null}
+        {inviteStreamId ? (
+          <div className="space-y-2">
+            {invites.length ? invites.map((invite) => (
+              <div key={invite.id} className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-2 text-xs">
+                <span className="text-slate-300">
+                  {invite.invitedEmail || "Link invitation"} · {invite.canPublish ? "Can publish" : "Watch only"} · {invite.revokedAt ? "Revoked" : invite.acceptedAt ? "Accepted" : new Date(invite.expiresAt).getTime() < Date.now() ? "Expired" : "Pending"}
+                </span>
+                {!invite.revokedAt ? (
+                  <button type="button" disabled={inviteBusy} onClick={() => void revokeFamilyInvite(invite.id)} className="text-rose-200 underline disabled:opacity-50">Revoke</button>
+                ) : null}
+              </div>
+            )) : <p className="text-xs text-slate-500">No invitations found for this stream.</p>}
+          </div>
+        ) : null}
+      </section>
 
       <div className="overflow-x-auto rounded-lg border border-white/10">
         <table className="w-full min-w-[700px] text-left text-xs">
@@ -830,7 +1137,7 @@ export function StudioLivePanel() {
                     Open VIEWERS TUBE player
                   </a>
                 </td>
-                <td className="px-3 py-2 text-slate-300">Public</td>
+                <td className="px-3 py-2 text-slate-300">{stream.visibility === "PRIVATE" ? "Private" : "Public"}</td>
                 <td className="px-3 py-2">
                   {stream.isLive ? (
                     <span className="font-semibold text-rose-300">LIVE</span>
@@ -874,9 +1181,10 @@ export function StudioLivePanel() {
                       {(["TWITCH", "ONESTREAM"] as const).map((destination) => {
                         const relay = relayStates[`${stream.id}:${destination}`];
                         const connected = destination === "TWITCH"
-                          ? integrations.twitch.connected &&
-                            integrations.twitch.streamKeyPermission &&
-                            integrations.twitch.oauthConfigured
+                          ? integrations.twitch.streamKeyConfigured ||
+                            (integrations.twitch.connected &&
+                              integrations.twitch.streamKeyPermission &&
+                              integrations.twitch.oauthConfigured)
                           : integrations.oneStream.connected && integrations.oneStream.enabled;
                         return (
                           <div key={destination} className="flex flex-wrap items-center gap-2">

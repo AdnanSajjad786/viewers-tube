@@ -312,6 +312,11 @@ export type VideoPublishingEvent = Prisma.VideoPublishingEventModel
  */
 export type TwitchConnection = Prisma.TwitchConnectionModel
 /**
+ * Model TwitchManualStreamKey
+ * 
+ */
+export type TwitchManualStreamKey = Prisma.TwitchManualStreamKeyModel
+/**
  * Model OneStreamConnection
  * 
  */
@@ -336,3 +341,8 @@ export type StreamingAgentPairingCode = Prisma.StreamingAgentPairingCodeModel
  * 
  */
 export type YouTubeSearchQuota = Prisma.YouTubeSearchQuotaModel
+/**
+ * Model LiveStreamInvite
+ * 
+ */
+export type LiveStreamInvite = Prisma.LiveStreamInviteModel

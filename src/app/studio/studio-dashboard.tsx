@@ -11,6 +11,7 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
 import { VideoUploadForm } from "../account/video-upload-form";
+import { StudioUploadRecovery } from "@/components/studio-upload-recovery";
 import { StudioLivePanel } from "./studio-live-panel";
 import { StudioPodcastsPanel } from "./studio-podcasts-panel";
 import { StudioPromotionsPanel } from "./studio-promotions-panel";
@@ -55,6 +56,7 @@ type VideoItem = {
   commentCount: number;
   likeCount: number;
   transcodeJob: { status: string } | null;
+  canResumeUpload: boolean;
 };
 
 const tabs = ["Videos", "Shorts", "Live", "Posts", "Playlists", "Podcasts", "Promotions", "Collaborations", "Ideas", "Analytics", "Comments", "Settings"];
@@ -544,6 +546,12 @@ export function StudioDashboard({ role, displayName, image }: { role: string; di
                         <td className="px-3 py-4">
                           <span className={`rounded-full px-2 py-1 text-[11px] ${video.status === "READY" ? "bg-emerald-400/10 text-emerald-300" : video.status === "FAILED" ? "bg-red-400/10 text-red-300" : "bg-amber-300/10 text-amber-200"}`}>{video.status}</span>
                           <p className="mt-2 text-[11px] text-slate-500">{video.transcodeJob?.status || "No job"} · {video.renditionCount} qualities</p>
+                          {video.canResumeUpload && (
+                            <StudioUploadRecovery
+                              videoId={video.id}
+                              onComplete={() => void load(true)}
+                            />
+                          )}
                         </td>
                         <td className="px-3 py-4 text-xs text-slate-300">
                           {video.scheduledAt ? (

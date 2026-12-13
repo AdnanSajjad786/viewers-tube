@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { PwaInstallButton } from "@/components/pwa-install-button";
+import { SiteAudioExperience } from "@/components/site-audio-experience";
 
 type NavItem = {
   label: string;
@@ -438,6 +440,12 @@ export function SiteNavigation() {
                   );
                 })}
               </div>
+              {section.title === "ACCOUNT & SUPPORT" && (
+                <div className="space-y-2 border-t border-white/10 pt-4">
+                  <PwaInstallButton compact={isCollapsed} />
+                  <SiteAudioExperience compact={isCollapsed} />
+                </div>
+              )}
             </section>
           ))}
         </div>

@@ -71,8 +71,12 @@ export async function PATCH(
         }
       }
 
-      await tx.user.update({
-        where: { id: user.id },
+      const updated = await tx.user.updateMany({
+        where: {
+          id: user.id,
+          role: "VIEWER",
+          creatorApplicationStatus: "PENDING",
+        },
         data: {
           role: decision === "APPROVED" ? "CREATOR" : "VIEWER",
           creatorApplicationStatus: decision,
@@ -81,6 +85,10 @@ export async function PATCH(
           creatorApplicationReviewNote: note || null,
         },
       });
+
+      if (updated.count !== 1) {
+        throw new Error("APPLICATION_NOT_PENDING");
+      }
       return user;
     });
 

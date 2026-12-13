@@ -248,6 +248,7 @@ export type LiveStreamWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"LiveStream"> | Date | string
   channel?: Prisma.XOR<Prisma.ChannelScalarRelationFilter, Prisma.ChannelWhereInput>
   relays?: Prisma.LiveRelayListRelationFilter
+  invites?: Prisma.LiveStreamInviteListRelationFilter
 }
 
 export type LiveStreamOrderByWithRelationInput = {
@@ -266,6 +267,7 @@ export type LiveStreamOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   channel?: Prisma.ChannelOrderByWithRelationInput
   relays?: Prisma.LiveRelayOrderByRelationAggregateInput
+  invites?: Prisma.LiveStreamInviteOrderByRelationAggregateInput
 }
 
 export type LiveStreamWhereUniqueInput = Prisma.AtLeast<{
@@ -287,6 +289,7 @@ export type LiveStreamWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"LiveStream"> | Date | string
   channel?: Prisma.XOR<Prisma.ChannelScalarRelationFilter, Prisma.ChannelWhereInput>
   relays?: Prisma.LiveRelayListRelationFilter
+  invites?: Prisma.LiveStreamInviteListRelationFilter
 }, "id" | "streamPath">
 
 export type LiveStreamOrderByWithAggregationInput = {
@@ -342,6 +345,7 @@ export type LiveStreamCreateInput = {
   updatedAt?: Date | string
   channel: Prisma.ChannelCreateNestedOneWithoutLiveStreamsInput
   relays?: Prisma.LiveRelayCreateNestedManyWithoutLiveStreamInput
+  invites?: Prisma.LiveStreamInviteCreateNestedManyWithoutStreamInput
 }
 
 export type LiveStreamUncheckedCreateInput = {
@@ -359,6 +363,7 @@ export type LiveStreamUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   relays?: Prisma.LiveRelayUncheckedCreateNestedManyWithoutLiveStreamInput
+  invites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutStreamInput
 }
 
 export type LiveStreamUpdateInput = {
@@ -376,6 +381,7 @@ export type LiveStreamUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   channel?: Prisma.ChannelUpdateOneRequiredWithoutLiveStreamsNestedInput
   relays?: Prisma.LiveRelayUpdateManyWithoutLiveStreamNestedInput
+  invites?: Prisma.LiveStreamInviteUpdateManyWithoutStreamNestedInput
 }
 
 export type LiveStreamUncheckedUpdateInput = {
@@ -393,6 +399,7 @@ export type LiveStreamUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   relays?: Prisma.LiveRelayUncheckedUpdateManyWithoutLiveStreamNestedInput
+  invites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutStreamNestedInput
 }
 
 export type LiveStreamCreateManyInput = {
@@ -565,6 +572,20 @@ export type LiveStreamUpdateOneRequiredWithoutRelaysNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.LiveStreamUpdateToOneWithWhereWithoutRelaysInput, Prisma.LiveStreamUpdateWithoutRelaysInput>, Prisma.LiveStreamUncheckedUpdateWithoutRelaysInput>
 }
 
+export type LiveStreamCreateNestedOneWithoutInvitesInput = {
+  create?: Prisma.XOR<Prisma.LiveStreamCreateWithoutInvitesInput, Prisma.LiveStreamUncheckedCreateWithoutInvitesInput>
+  connectOrCreate?: Prisma.LiveStreamCreateOrConnectWithoutInvitesInput
+  connect?: Prisma.LiveStreamWhereUniqueInput
+}
+
+export type LiveStreamUpdateOneRequiredWithoutInvitesNestedInput = {
+  create?: Prisma.XOR<Prisma.LiveStreamCreateWithoutInvitesInput, Prisma.LiveStreamUncheckedCreateWithoutInvitesInput>
+  connectOrCreate?: Prisma.LiveStreamCreateOrConnectWithoutInvitesInput
+  upsert?: Prisma.LiveStreamUpsertWithoutInvitesInput
+  connect?: Prisma.LiveStreamWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LiveStreamUpdateToOneWithWhereWithoutInvitesInput, Prisma.LiveStreamUpdateWithoutInvitesInput>, Prisma.LiveStreamUncheckedUpdateWithoutInvitesInput>
+}
+
 export type LiveStreamCreateWithoutChannelInput = {
   id?: string
   title: string
@@ -579,6 +600,7 @@ export type LiveStreamCreateWithoutChannelInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   relays?: Prisma.LiveRelayCreateNestedManyWithoutLiveStreamInput
+  invites?: Prisma.LiveStreamInviteCreateNestedManyWithoutStreamInput
 }
 
 export type LiveStreamUncheckedCreateWithoutChannelInput = {
@@ -595,6 +617,7 @@ export type LiveStreamUncheckedCreateWithoutChannelInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   relays?: Prisma.LiveRelayUncheckedCreateNestedManyWithoutLiveStreamInput
+  invites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutStreamInput
 }
 
 export type LiveStreamCreateOrConnectWithoutChannelInput = {
@@ -656,6 +679,7 @@ export type LiveStreamCreateWithoutRelaysInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   channel: Prisma.ChannelCreateNestedOneWithoutLiveStreamsInput
+  invites?: Prisma.LiveStreamInviteCreateNestedManyWithoutStreamInput
 }
 
 export type LiveStreamUncheckedCreateWithoutRelaysInput = {
@@ -672,6 +696,7 @@ export type LiveStreamUncheckedCreateWithoutRelaysInput = {
   endedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  invites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutStreamInput
 }
 
 export type LiveStreamCreateOrConnectWithoutRelaysInput = {
@@ -704,6 +729,7 @@ export type LiveStreamUpdateWithoutRelaysInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   channel?: Prisma.ChannelUpdateOneRequiredWithoutLiveStreamsNestedInput
+  invites?: Prisma.LiveStreamInviteUpdateManyWithoutStreamNestedInput
 }
 
 export type LiveStreamUncheckedUpdateWithoutRelaysInput = {
@@ -720,6 +746,91 @@ export type LiveStreamUncheckedUpdateWithoutRelaysInput = {
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  invites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutStreamNestedInput
+}
+
+export type LiveStreamCreateWithoutInvitesInput = {
+  id?: string
+  title: string
+  description?: string | null
+  streamPath: string
+  streamKeyHash: string
+  browserStreamKeyHash?: string | null
+  visibility?: $Enums.LiveStreamVisibility
+  enabled?: boolean
+  startedAt?: Date | string | null
+  endedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  channel: Prisma.ChannelCreateNestedOneWithoutLiveStreamsInput
+  relays?: Prisma.LiveRelayCreateNestedManyWithoutLiveStreamInput
+}
+
+export type LiveStreamUncheckedCreateWithoutInvitesInput = {
+  id?: string
+  channelId: string
+  title: string
+  description?: string | null
+  streamPath: string
+  streamKeyHash: string
+  browserStreamKeyHash?: string | null
+  visibility?: $Enums.LiveStreamVisibility
+  enabled?: boolean
+  startedAt?: Date | string | null
+  endedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  relays?: Prisma.LiveRelayUncheckedCreateNestedManyWithoutLiveStreamInput
+}
+
+export type LiveStreamCreateOrConnectWithoutInvitesInput = {
+  where: Prisma.LiveStreamWhereUniqueInput
+  create: Prisma.XOR<Prisma.LiveStreamCreateWithoutInvitesInput, Prisma.LiveStreamUncheckedCreateWithoutInvitesInput>
+}
+
+export type LiveStreamUpsertWithoutInvitesInput = {
+  update: Prisma.XOR<Prisma.LiveStreamUpdateWithoutInvitesInput, Prisma.LiveStreamUncheckedUpdateWithoutInvitesInput>
+  create: Prisma.XOR<Prisma.LiveStreamCreateWithoutInvitesInput, Prisma.LiveStreamUncheckedCreateWithoutInvitesInput>
+  where?: Prisma.LiveStreamWhereInput
+}
+
+export type LiveStreamUpdateToOneWithWhereWithoutInvitesInput = {
+  where?: Prisma.LiveStreamWhereInput
+  data: Prisma.XOR<Prisma.LiveStreamUpdateWithoutInvitesInput, Prisma.LiveStreamUncheckedUpdateWithoutInvitesInput>
+}
+
+export type LiveStreamUpdateWithoutInvitesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  streamPath?: Prisma.StringFieldUpdateOperationsInput | string
+  streamKeyHash?: Prisma.StringFieldUpdateOperationsInput | string
+  browserStreamKeyHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  visibility?: Prisma.EnumLiveStreamVisibilityFieldUpdateOperationsInput | $Enums.LiveStreamVisibility
+  enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  channel?: Prisma.ChannelUpdateOneRequiredWithoutLiveStreamsNestedInput
+  relays?: Prisma.LiveRelayUpdateManyWithoutLiveStreamNestedInput
+}
+
+export type LiveStreamUncheckedUpdateWithoutInvitesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  channelId?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  streamPath?: Prisma.StringFieldUpdateOperationsInput | string
+  streamKeyHash?: Prisma.StringFieldUpdateOperationsInput | string
+  browserStreamKeyHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  visibility?: Prisma.EnumLiveStreamVisibilityFieldUpdateOperationsInput | $Enums.LiveStreamVisibility
+  enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  relays?: Prisma.LiveRelayUncheckedUpdateManyWithoutLiveStreamNestedInput
 }
 
 export type LiveStreamCreateManyChannelInput = {
@@ -751,6 +862,7 @@ export type LiveStreamUpdateWithoutChannelInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   relays?: Prisma.LiveRelayUpdateManyWithoutLiveStreamNestedInput
+  invites?: Prisma.LiveStreamInviteUpdateManyWithoutStreamNestedInput
 }
 
 export type LiveStreamUncheckedUpdateWithoutChannelInput = {
@@ -767,6 +879,7 @@ export type LiveStreamUncheckedUpdateWithoutChannelInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   relays?: Prisma.LiveRelayUncheckedUpdateManyWithoutLiveStreamNestedInput
+  invites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutStreamNestedInput
 }
 
 export type LiveStreamUncheckedUpdateManyWithoutChannelInput = {
@@ -791,10 +904,12 @@ export type LiveStreamUncheckedUpdateManyWithoutChannelInput = {
 
 export type LiveStreamCountOutputType = {
   relays: number
+  invites: number
 }
 
 export type LiveStreamCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   relays?: boolean | LiveStreamCountOutputTypeCountRelaysArgs
+  invites?: boolean | LiveStreamCountOutputTypeCountInvitesArgs
 }
 
 /**
@@ -814,6 +929,13 @@ export type LiveStreamCountOutputTypeCountRelaysArgs<ExtArgs extends runtime.Typ
   where?: Prisma.LiveRelayWhereInput
 }
 
+/**
+ * LiveStreamCountOutputType without action
+ */
+export type LiveStreamCountOutputTypeCountInvitesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.LiveStreamInviteWhereInput
+}
+
 
 export type LiveStreamSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -831,6 +953,7 @@ export type LiveStreamSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   updatedAt?: boolean
   channel?: boolean | Prisma.ChannelDefaultArgs<ExtArgs>
   relays?: boolean | Prisma.LiveStream$relaysArgs<ExtArgs>
+  invites?: boolean | Prisma.LiveStream$invitesArgs<ExtArgs>
   _count?: boolean | Prisma.LiveStreamCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["liveStream"]>
 
@@ -888,6 +1011,7 @@ export type LiveStreamOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs
 export type LiveStreamInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   channel?: boolean | Prisma.ChannelDefaultArgs<ExtArgs>
   relays?: boolean | Prisma.LiveStream$relaysArgs<ExtArgs>
+  invites?: boolean | Prisma.LiveStream$invitesArgs<ExtArgs>
   _count?: boolean | Prisma.LiveStreamCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type LiveStreamIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -902,6 +1026,7 @@ export type $LiveStreamPayload<ExtArgs extends runtime.Types.Extensions.Internal
   objects: {
     channel: Prisma.$ChannelPayload<ExtArgs>
     relays: Prisma.$LiveRelayPayload<ExtArgs>[]
+    invites: Prisma.$LiveStreamInvitePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1313,6 +1438,7 @@ export interface Prisma__LiveStreamClient<T, Null = never, ExtArgs extends runti
   readonly [Symbol.toStringTag]: "PrismaPromise"
   channel<T extends Prisma.ChannelDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ChannelDefaultArgs<ExtArgs>>): Prisma.Prisma__ChannelClient<runtime.Types.Result.GetResult<Prisma.$ChannelPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   relays<T extends Prisma.LiveStream$relaysArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.LiveStream$relaysArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LiveRelayPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  invites<T extends Prisma.LiveStream$invitesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.LiveStream$invitesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LiveStreamInvitePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1772,6 +1898,30 @@ export type LiveStream$relaysArgs<ExtArgs extends runtime.Types.Extensions.Inter
   take?: number
   skip?: number
   distinct?: Prisma.LiveRelayScalarFieldEnum | Prisma.LiveRelayScalarFieldEnum[]
+}
+
+/**
+ * LiveStream.invites
+ */
+export type LiveStream$invitesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LiveStreamInvite
+   */
+  select?: Prisma.LiveStreamInviteSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the LiveStreamInvite
+   */
+  omit?: Prisma.LiveStreamInviteOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LiveStreamInviteInclude<ExtArgs> | null
+  where?: Prisma.LiveStreamInviteWhereInput
+  orderBy?: Prisma.LiveStreamInviteOrderByWithRelationInput | Prisma.LiveStreamInviteOrderByWithRelationInput[]
+  cursor?: Prisma.LiveStreamInviteWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.LiveStreamInviteScalarFieldEnum | Prisma.LiveStreamInviteScalarFieldEnum[]
 }
 
 /**

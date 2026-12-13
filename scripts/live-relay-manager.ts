@@ -69,6 +69,18 @@ async function validateDestination(value: string): Promise<string> {
 }
 
 async function getTwitchTarget(userId: string): Promise<string> {
+  const manualKey = await prisma.twitchManualStreamKey.findUnique({
+    where: { userId },
+    select: { encryptedStreamKey: true },
+  });
+  if (manualKey) {
+    const streamKey = await decryptLiveSecret(manualKey.encryptedStreamKey);
+    if (!/^[A-Za-z0-9:_-]{8,256}$/.test(streamKey)) {
+      throw new Error("TWITCH_MANUAL_STREAM_KEY_INVALID");
+    }
+    return `rtmp://live.twitch.tv/app/${streamKey}`;
+  }
+
   const connection = await prisma.twitchConnection.findUnique({
     where: { userId },
   });

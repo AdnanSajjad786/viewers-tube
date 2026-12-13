@@ -3,7 +3,6 @@ import { prisma } from "@/lib/prisma";
 import { getStudioLiveUser } from "@/lib/studio-live-auth";
 
 type Context = { params: Promise<{ id: string }> };
-type Destination = "TWITCH" | "ONESTREAM";
 
 async function getOwnedStream(id: string, userId: string, role: string) {
   const stream = await prisma.liveStream.findUnique({
@@ -55,13 +54,31 @@ export async function PUT(request: Request, context: Context) {
     }
 
     if (body.enabled) {
-      const connection = destination === "TWITCH"
-        ? await prisma.twitchConnection.findUnique({ where: { userId: stream.channel.owner.id }, select: { id: true, scopes: true } })
-        : await prisma.oneStreamConnection.findUnique({ where: { userId: stream.channel.owner.id }, select: { id: true, enabled: true } });
+      let authorized = false;
 
-      if (!connection || (destination === "TWITCH" &&
-          !("scopes" in connection && connection.scopes.includes("channel:read:stream_key"))) ||
-          (destination === "ONESTREAM" && !("enabled" in connection && connection.enabled))) {
+      if (destination === "TWITCH") {
+        const [manualKey, connection] = await Promise.all([
+          prisma.twitchManualStreamKey.findUnique({
+            where: { userId: stream.channel.owner.id },
+            select: { userId: true },
+          }),
+          prisma.twitchConnection.findUnique({
+            where: { userId: stream.channel.owner.id },
+            select: { id: true, scopes: true },
+          }),
+        ]);
+
+        authorized = Boolean(manualKey) ||
+          Boolean(connection?.scopes.includes("channel:read:stream_key"));
+      } else {
+        const connection = await prisma.oneStreamConnection.findUnique({
+          where: { userId: stream.channel.owner.id },
+          select: { id: true, enabled: true },
+        });
+        authorized = Boolean(connection?.enabled);
+      }
+
+      if (!authorized) {
         return NextResponse.json({ error: `${destination} is not connected or lacks required permissions.` }, { status: 409 });
       }
     }

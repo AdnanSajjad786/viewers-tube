@@ -10,6 +10,7 @@ import { WatchPageActions } from "@/app/watch/watch-page-actions";
 import { WatchInteractions } from "@/app/watch/watch-interactions";
 import PublicPodcastsSection from "@/app/components/public-podcasts-section";
 import PublicPostsSection from "@/app/components/public-posts-section";
+import { HomepageInstallLink } from "@/components/homepage-install-link";
 
 type Video = {
   id: string;
@@ -310,6 +311,8 @@ export default function Home() {
     description?: string | null; commentsEnabled: boolean; ownerType?: string; provider: string;
   }>>([]);
   const [nativeLoading, setNativeLoading] = useState(true);
+  const [nativeError, setNativeError] = useState("");
+  const [nativeRetry, setNativeRetry] = useState(0);
   const [selectedNativeVideoId, setSelectedNativeVideoId] = useState("");
   const [selectedExternalVideo, setSelectedExternalVideo] = useState<ExternalVideoSelection | null>(null);
 
@@ -330,45 +333,60 @@ export default function Home() {
 
   useEffect(() => {
     const controller = new AbortController();
+    let active = true;
+    let timedOut = false;
+    const timeout = setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+    }, 20000);
 
     async function loadNativeLibrary() {
+      setNativeLoading(true);
+      setNativeError("");
       try {
         const response = await fetch("/api/videos/library", {
           cache: "no-store",
           signal: controller.signal,
         });
-
         const data = await response.json().catch(() => null);
-
         if (!response.ok) {
           throw new Error(
             `Native library request failed: HTTP ${response.status}` +
             (typeof data?.error === "string" ? ` — ${data.error}` : "")
           );
         }
-
         if (!Array.isArray(data?.items)) {
           throw new Error("Native library response was successful but contained no valid items array.");
         }
-
-        setNativeVideos(data.items);
-        setSelectedNativeVideoId(current =>
-          data.items.some((video: { id: string }) => video.id === current)
-            ? current
-            : (data.items[0]?.id ?? "")
-        );
+        if (active) {
+          setNativeVideos(data.items);
+          setSelectedNativeVideoId(current =>
+            data.items.some((video: { id: string }) => video.id === current)
+              ? current
+              : (data.items[0]?.id ?? "")
+          );
+        }
       } catch (error) {
-        if (error instanceof Error && error.name !== "AbortError") {
-          console.error("Native library could not load:", error.message);
+        if (active) {
+          const message = timedOut
+            ? "Video library loading timed out. Please try again."
+            : error instanceof Error ? error.message : "Video library could not load.";
+          setNativeError(message);
+          console.error("Native library could not load:", message);
         }
       } finally {
-        if (!controller.signal.aborted) setNativeLoading(false);
+        clearTimeout(timeout);
+        if (active) setNativeLoading(false);
       }
     }
 
-    loadNativeLibrary();
-    return () => controller.abort();
-  }, []);
+    void loadNativeLibrary();
+    return () => {
+      active = false;
+      clearTimeout(timeout);
+      controller.abort();
+    };
+  }, [nativeRetry]);
 
 
   useEffect(() => {
@@ -477,29 +495,48 @@ export default function Home() {
   const [myVideos, setMyVideos] = useState<Video[]>([]);
   const [myChannelLoading, setMyChannelLoading] = useState(true);
   const [myChannelError, setMyChannelError] = useState("");
+  const [myChannelRetry, setMyChannelRetry] = useState(0);
 
   useEffect(() => {
     const controller = new AbortController();
+    let active = true;
+    let timedOut = false;
+    const timeout = setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+    }, 20000);
 
     async function loadMyChannel() {
+      setMyChannelLoading(true);
+      setMyChannelError("");
       try {
         const response = await fetch("/api/founder-channel", { signal: controller.signal });
         const data = await response.json();
         if (!response.ok) throw new Error(data.error || "Could not load your channel.");
-        setMyChannel(data.channel || null);
-        setMyVideos(data.items || []);
+        if (!Array.isArray(data.items)) throw new Error("The channel response was invalid.");
+        if (active) {
+          setMyChannel(data.channel || null);
+          setMyVideos(data.items);
+        }
       } catch (err) {
-        if (err instanceof Error && err.name !== "AbortError") {
-          setMyChannelError(err.message);
+        if (active) {
+          setMyChannelError(timedOut
+            ? "Channel loading timed out. Please try again."
+            : err instanceof Error ? err.message : "Could not load your channel.");
         }
       } finally {
-        if (!controller.signal.aborted) setMyChannelLoading(false);
+        clearTimeout(timeout);
+        if (active) setMyChannelLoading(false);
       }
     }
 
-    loadMyChannel();
-    return () => controller.abort();
-  }, []);
+    void loadMyChannel();
+    return () => {
+      active = false;
+      clearTimeout(timeout);
+      controller.abort();
+    };
+  }, [myChannelRetry]);
 
   useEffect(() => {
     if (!searchEnabled) return;
@@ -595,6 +632,7 @@ export default function Home() {
         <a className="brand" href="#"><span className="brand-symbol">V</span><span>VIEWERS<span className="brand-accent">TUBE</span><small>WATCH · CREATE · SHARE</small></span></a>
         <nav className="main-nav"><a className="active" href="#discover">Discover</a><a href="#trending">Trending</a><a href="#creators">Creators</a><a href="/creator-guidelines">Creator Guidelines</a><Link href="/studio">Studio</Link>{session && (currentAccountRole === "ADMIN" || currentAccountRole === "CREATOR") && <a href="/repair-centre">Repair Centre</a>}</nav>
         <div className="top-actions">
+          
           {sessionPending ? (
             <span className="signin" aria-live="polite">Checking...</span>
           ) : session ? (
@@ -642,7 +680,9 @@ export default function Home() {
         </a>
       </nav>
 
-
+      <div className="mx-auto w-full max-w-7xl px-4 pt-3 sm:px-6">
+        <HomepageInstallLink />
+      </div>
 
 
 
@@ -771,7 +811,9 @@ export default function Home() {
       <NativeVideoPlayer videoId={selectedNativeVideo.id} />
     ) : (
       <div className="home-inline-player-empty">
-        {nativeLoading ? "Loading Viewers Tube videos..." : "No public Viewers Tube videos are available yet."}
+        {nativeLoading ? "Loading Viewers Tube videos..." : nativeError ? (
+          <>{nativeError} <button type="button" onClick={() => setNativeRetry(value => value + 1)}>Retry</button></>
+        ) : "No public Viewers Tube videos are available yet."}
       </div>
     )}
   </div>
@@ -1231,7 +1273,7 @@ export default function Home() {
         )}
 
         {myChannelLoading && <div className="empty-state"><strong>Loading your channel...</strong><p>Fetching your latest YouTube videos.</p></div>}
-        {myChannelError && <div className="empty-state"><strong>Channel notice</strong><p>{myChannelError}</p></div>}
+        {myChannelError && <div className="empty-state"><strong>Channel notice</strong><p>{myChannelError}</p><button type="button" onClick={() => setMyChannelRetry(value => value + 1)}>Retry</button></div>}
 
         {!myChannelLoading && !myChannelError && myVideos.length > 0 && (
           <div className="video-grid">

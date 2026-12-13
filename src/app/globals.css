@@ -4796,3 +4796,53 @@ body > * { position: relative; }
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* VIEWERS TUBE SMART TV ACCESSIBILITY — FIX 07D */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid #70e5ed;
+  outline-offset: 4px;
+  scroll-margin-block: 24px;
+}
+
+.vt-sidebar-link {
+  min-height: 52px;
+}
+
+.native-controls button {
+  min-width: 52px;
+  min-height: 52px;
+  border: 1px solid #70e5ed66;
+  border-radius: 12px;
+}
+
+.native-stage:focus-visible {
+  outline: 3px solid #70e5ed;
+  outline-offset: 8px;
+}
+
+@media (min-width: 1200px) {
+  .vt-sidebar-link {
+    min-height: 56px;
+    padding-inline: 16px;
+  }
+
+  .native-controls {
+    gap: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

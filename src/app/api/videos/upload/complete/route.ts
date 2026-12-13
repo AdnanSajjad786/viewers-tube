@@ -95,10 +95,20 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Invalid video ID." }, { status: 400 });
     }
 
+    const actor = await prisma.user.findUnique({
+      where: { id: session.user.id },
+      select: { role: true },
+    });
+    if (!actor || !["ADMIN", "CREATOR"].includes(actor.role)) {
+      return NextResponse.json({ error: "Studio access required." }, { status: 403 });
+    }
+
     const video = await prisma.video.findFirst({
       where: {
         id: videoId,
-        channel: { owner: { id: session.user.id } },
+        ...(actor.role === "ADMIN" ? {} : {
+          channel: { owner: { id: session.user.id } },
+        }),
         status: "PROCESSING",
       },
       include: { storageConnection: true },

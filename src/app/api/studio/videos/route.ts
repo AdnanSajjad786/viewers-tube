@@ -76,6 +76,11 @@ export async function GET(request: Request) {
         createdAt: true,
         channel: { select: { name: true, owner: { select: { id: true, displayName: true } } } },
         storageConnection: { select: { label: true, bucketName: true } },
+        storageKey: true,
+        multipartUploadId: true,
+        multipartPartSize: true,
+        multipartExpiresAt: true,
+        sizeBytes: true,
         transcodeJob: { select: { status: true } },
         _count: { select: { renditions: true, comments: true, likes: { where: { reaction: "LIKE" } } } },
       },
@@ -94,20 +99,36 @@ export async function GET(request: Request) {
       videoCount,
       shortCount,
       nextCursor,
-      videos: pageVideos.map((video) => ({
-        ...video,
-        thumbnailUrl: video.thumbnailUrl || (video.status === "READY"
-          ? `/api/videos/${encodeURIComponent(video.id)}/thumbnail`
-          : null),
-        createdAt: video.createdAt.toISOString(),
-        recordingDate: video.recordingDate?.toISOString() ?? null,
-        ownerName: video.channel.owner.displayName,
-        channelName: video.channel.name,
-        storageLabel: video.storageConnection?.label || video.storageConnection?.bucketName || "No storage connection",
-        renditionCount: video._count.renditions,
-        commentCount: video._count.comments,
-        likeCount: video._count.likes,
-      })),
+      videos: pageVideos.map((video) => {
+        const {
+          storageKey, multipartUploadId, multipartPartSize,
+          multipartExpiresAt, sizeBytes, ...publicVideo
+        } = video;
+        const sessionValid = !multipartExpiresAt ||
+          multipartExpiresAt.getTime() > Date.now();
+        return {
+          ...publicVideo,
+          canResumeUpload: video.status === "PROCESSING" &&
+            !video.transcodeJob &&
+            !!video.storageConnection &&
+            !!storageKey &&
+            !!multipartUploadId &&
+            !!multipartPartSize &&
+            !!sizeBytes &&
+            sessionValid,
+          thumbnailUrl: video.thumbnailUrl || (video.status === "READY"
+            ? `/api/videos/${encodeURIComponent(video.id)}/thumbnail`
+            : null),
+          createdAt: video.createdAt.toISOString(),
+          recordingDate: video.recordingDate?.toISOString() ?? null,
+          ownerName: video.channel.owner.displayName,
+          channelName: video.channel.name,
+          storageLabel: video.storageConnection?.label || video.storageConnection?.bucketName || "No storage connection",
+          renditionCount: video._count.renditions,
+          commentCount: video._count.comments,
+          likeCount: video._count.likes,
+        };
+      }),
     }, { headers: { "Cache-Control": "private, no-store" } });
   } catch (error) {
     console.error("Studio video listing failed:", error);

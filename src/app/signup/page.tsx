@@ -5,6 +5,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
+import { PwaInstallButton } from "@/components/pwa-install-button";
 
 export default function SignupPage() {
   const router = useRouter();
@@ -121,6 +122,7 @@ export default function SignupPage() {
             Discover videos, build your channel and connect with creators.
           </p>
 
+          <div className="mb-5"><PwaInstallButton /></div>
           <form onSubmit={submit} className="mt-7 space-y-4">
             <label className="block text-sm">
               Profile picture (optional)

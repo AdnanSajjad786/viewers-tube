@@ -4,6 +4,7 @@ import handler from "./.open-next/worker.js";
 
 type WorkerEnv = {
   API_RATE_LIMITER: DurableObjectNamespace;
+  ASSETS: Fetcher;
   UPLOAD_CLEANUP_SECRET?: string;
   SCHEDULED_PUBLISH_SECRET?: string;
 };
@@ -135,13 +136,41 @@ function getRateLimitPolicy(path: string, method: string) {
 
 const worker = {
   async fetch(request: Request, env: WorkerEnv, ctx: ExecutionContext) {
+    const url = new URL(request.url);
+
+    // Serve Google's verification token directly to avoid Cloudflare HTML URL normalization.
+    if (
+      url.pathname === "/googleaa6befa634d91621.html" &&
+      (request.method === "GET" || request.method === "HEAD")
+    ) {
+      return new Response(
+        request.method === "HEAD"
+          ? null
+          : "google-site-verification: googleaa6befa634d91621.html",
+        {
+          headers: {
+            "Content-Type": "text/html; charset=utf-8",
+            "Content-Length": "54",
+            "Cache-Control": "public, max-age=3600",
+          },
+        }
+      );
+    }
+
+    // Serve Bing's verification file from Cloudflare assets.
+    if (
+      url.pathname === "/BingSiteAuth.xml" &&
+      (request.method === "GET" || request.method === "HEAD")
+    ) {
+      return env.ASSETS.fetch(request);
+    }
+
     const headers = new Headers(request.headers);
 
     // Never trust a client-supplied internal bypass header.
     headers.delete("x-viewers-tube-edge-rate-limited");
 
     const cleanRequest = new Request(request, { headers });
-    const url = new URL(request.url);
     const policy = getRateLimitPolicy(url.pathname, request.method);
 
     if (!policy) {

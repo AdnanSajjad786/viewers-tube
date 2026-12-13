@@ -14,7 +14,7 @@ const defaults: AudioSettings = {
   volume: 35,
 };
 
-export function SiteAudioExperience() {
+export function SiteAudioExperience({ compact = false }: { compact?: boolean }) {
   const [settings, setSettings] = useState(defaults);
   const [ready, setReady] = useState(false);
   const [open, setOpen] = useState(false);
@@ -174,10 +174,10 @@ export function SiteAudioExperience() {
   return (
     <div
       data-audio-ignore
-      className="fixed bottom-4 right-4 z-[120] font-sans"
+      className="relative w-full font-sans"
     >
       {open && (
-        <div className="mb-3 w-[min(310px,calc(100vw-2rem))] rounded-2xl border border-cyan-200/20 bg-[#091326]/95 p-4 text-white shadow-2xl backdrop-blur-xl">
+        <div className={`${compact ? "fixed left-[84px] bottom-4 z-[130] w-[min(310px,calc(100vw-6rem))]" : "mb-3 w-full max-w-full"} rounded-2xl border border-cyan-200/20 bg-[#091326]/95 p-4 text-white shadow-2xl backdrop-blur-xl`}>
           <div className="mb-3 flex items-center justify-between">
             <div>
               <p className="text-sm font-bold tracking-wide">VIEWERS TUBE AUDIO</p>
@@ -265,10 +265,10 @@ export function SiteAudioExperience() {
         aria-label="Open global audio settings"
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
-        className="flex items-center gap-2 rounded-full border border-cyan-200/25 bg-[#091326]/95 px-4 py-3 text-xs font-bold text-cyan-100 shadow-xl backdrop-blur-xl hover:border-cyan-200/50"
+        className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-cyan-200/25 bg-[#091326]/95 px-3 py-2 text-xs font-bold text-cyan-100 shadow-lg hover:border-cyan-200/50"
       >
         <span aria-hidden="true">♫</span>
-        AUDIO
+        {compact ? <span className="sr-only">AUDIO</span> : "AUDIO"}
       </button>
     </div>
   );

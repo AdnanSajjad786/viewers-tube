@@ -17,7 +17,8 @@
 	],
 	"assets": {
 		"directory": ".open-next/assets",
-		"binding": "ASSETS"
+		"binding": "ASSETS",
+		"html_handling": "none"
 	},
 	"services": [
 		{

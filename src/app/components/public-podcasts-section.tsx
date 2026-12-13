@@ -39,29 +39,41 @@ export default function PublicPodcastsSection() {
   const [player, setPlayer] = useState<Player | null>(null);
   const [playbackBusy, setPlaybackBusy] = useState<string | null>(null);
   const [error, setError] = useState("");
+  const [loadRetry, setLoadRetry] = useState(0);
 
   useEffect(() => {
+    const controller = new AbortController();
     let active = true;
+    let timedOut = false;
+    const timeout = setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+    }, 20000);
 
-    fetch("/api/podcasts")
+    fetch("/api/podcasts", { signal: controller.signal })
       .then(async (response) => {
         if (!response.ok) throw new Error("Could not load podcasts.");
         return response.json();
       })
       .then((data) => {
-        if (active) setPodcasts(data.podcasts ?? []);
+        if (active) setPodcasts(Array.isArray(data.podcasts) ? data.podcasts : []);
       })
       .catch(() => {
-        if (active) setError("Podcasts are temporarily unavailable.");
+        if (active) setError(timedOut
+          ? "Podcast loading timed out. Please try again."
+          : "Podcasts are temporarily unavailable.");
       })
       .finally(() => {
+        clearTimeout(timeout);
         if (active) setLoading(false);
       });
 
     return () => {
       active = false;
+      clearTimeout(timeout);
+      controller.abort();
     };
-  }, []);
+  }, [loadRetry]);
 
   async function playEpisode(episode: Episode) {
     if (player?.episodeId === episode.id) {
@@ -111,7 +123,18 @@ export default function PublicPodcastsSection() {
       </div>
 
       {error && (
-        <p className="mb-3 text-sm text-amber-400" role="status">{error}</p>
+        <div className="mb-3 text-sm text-amber-400" role="status">
+          <p>{error}</p>
+          {!loading && podcasts.length === 0 && (
+            <button type="button" onClick={() => {
+              setLoading(true);
+              setError("");
+              setLoadRetry(value => value + 1);
+            }} className="mt-2 rounded-md border border-amber-700 px-3 py-1.5">
+              Retry
+            </button>
+          )}
+        </div>
       )}
 
       <div className="space-y-4">

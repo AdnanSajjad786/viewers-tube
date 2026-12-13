@@ -138,6 +138,25 @@ export async function POST(request: Request) {
       });
     }
 
+    const manualKey = await prisma.twitchManualStreamKey.findUnique({
+      where: { userId },
+      select: { encryptedStreamKey: true },
+    });
+    if (manualKey) {
+      const streamKey = await decryptLiveSecret(manualKey.encryptedStreamKey);
+      if (!/^[A-Za-z0-9:_-]{8,256}$/.test(streamKey)) {
+        return response({ error: "Saved Twitch stream key is invalid. Save it again." }, 409);
+      }
+      return response({
+        success: true,
+        relayId: relay.id,
+        destination: "TWITCH",
+        sourcePath: relay.liveStream.streamPath,
+        target: `rtmp://live.twitch.tv/app/${streamKey}`,
+        leaseExpiresAt: now.getTime() + 45_000,
+      });
+    }
+
     const connection = await prisma.twitchConnection.findUnique({
       where: { userId },
     });
