@@ -44,15 +44,15 @@ test("uses the fallback identity for invalid client IP values", () => {
   assert.equal(checkRateLimit(second, bucket, 1).allowed, false);
 });
 
-test("honours the trusted edge rate-limit bypass marker", () => {
+test("does not allow a client-supplied edge header to bypass rate limits", () => {
   const headers = new Headers({
+    "cf-connecting-ip": "192.0.2.30",
     "x-viewers-tube-edge-rate-limited": "1"
   });
+  const bucket = "test-edge-header-spoof-" + Date.now();
 
-  const result = checkRateLimit(headers, "test-edge-bypass-" + Date.now(), 1);
-
-  assert.equal(result.allowed, true);
-  assert.equal(result.retryAfter, 0);
+  assert.equal(checkRateLimit(headers, bucket, 1).allowed, true);
+  assert.equal(checkRateLimit(headers, bucket, 1).allowed, false);
 });
 
 

@@ -73,7 +73,7 @@ type ExtendedWindow = Window & {
   webkitAudioContext?: typeof AudioContext;
 };
 
-export function NativeVideoPlayer({ videoId }: { videoId: string }) {
+export function NativeVideoPlayer({ videoId, autoplay = false }: { videoId: string; autoplay?: boolean }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const playerContainerRef = useRef<HTMLDivElement>(null);
   const controlsHideTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -111,6 +111,12 @@ export function NativeVideoPlayer({ videoId }: { videoId: string }) {
     videoId: string;
     message: string;
   } | null>(null);
+
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent("viewers-tube:native-player-active", {
+      detail: { videoId }
+    }));
+  }, [videoId]);
 
   const url = playback?.videoId === videoId ? playback.url : "";
   const hlsUrl = playback?.videoId === videoId ? playback.hlsUrl : "";
@@ -231,6 +237,115 @@ export function NativeVideoPlayer({ videoId }: { videoId: string }) {
       await player.requestFullscreen();
     }
   };
+
+
+  // Commands from the public AI assistant control this native player only.
+  useEffect(() => {
+    const handleAssistantPlayerCommand = (event: Event) => {
+      const detail = (event as CustomEvent<{
+        command?: string;
+        response?: string;
+        resolve?: (message: string) => void;
+      }>).detail;
+      const respond = (message: string) => {
+        if (detail) {
+          detail.response = message;
+          detail.resolve?.(message);
+        }
+      };
+      const video = videoRef.current;
+      if (!video || !url) {
+        respond("No active, loaded Viewers Tube native video player is available. Open a native video first.");
+        return;
+      }
+
+      switch (detail?.command) {
+        case "play":
+          void video.play()
+            .then(() => respond("Playback started on the current native video."))
+            .catch(() => respond("The browser blocked playback. Press the player’s Play button to start the video."));
+          break;
+        case "pause":
+          video.pause();
+          respond("Playback paused.");
+          break;
+        case "seek-forward":
+          video.currentTime = Math.min(
+            Number.isFinite(video.duration) ? video.duration : video.currentTime + 10,
+            video.currentTime + 10
+          );
+          setCurrentTime(video.currentTime);
+          respond("Skipped forward 10 seconds.");
+          break;
+        case "seek-back":
+          video.currentTime = Math.max(0, video.currentTime - 10);
+          setCurrentTime(video.currentTime);
+          respond("Rewound 10 seconds.");
+          break;
+        case "volume-up": {
+          const next = Math.min(1, video.volume + 0.1);
+          video.volume = next;
+          video.muted = false;
+          setVolume(next);
+          setMuted(false);
+          respond("Player volume increased.");
+          break;
+        }
+        case "volume-down": {
+          const next = Math.max(0, video.volume - 0.1);
+          video.volume = next;
+          video.muted = next === 0;
+          setVolume(next);
+          setMuted(next === 0);
+          respond("Player volume decreased.");
+          break;
+        }
+        case "mute":
+          video.muted = true;
+          setMuted(true);
+          respond("Player muted.");
+          break;
+        case "unmute":
+          video.muted = false;
+          setMuted(false);
+          respond("Player unmuted.");
+          break;
+        case "fullscreen":
+          if (document.fullscreenElement) {
+            void document.exitFullscreen()
+              .then(() => respond("Exited fullscreen."))
+              .catch(() => respond("Could not exit fullscreen."));
+          } else {
+            void playerContainerRef.current?.requestFullscreen()
+              .then(() => respond("Fullscreen enabled."))
+              .catch(() => respond("Fullscreen is unavailable in this browser."));
+          }
+          break;
+        case "speed-up": {
+          const next = Math.min(2, Math.round((video.playbackRate + 0.25) * 100) / 100);
+          video.playbackRate = next;
+          setPlaybackRate(next);
+          respond(`Playback speed set to ${next}x.`);
+          break;
+        }
+        case "speed-down": {
+          const next = Math.max(0.5, Math.round((video.playbackRate - 0.25) * 100) / 100);
+          video.playbackRate = next;
+          setPlaybackRate(next);
+          respond(`Playback speed set to ${next}x.`);
+          break;
+        }
+        default:
+          respond("That player command is not supported.");
+      }
+    };
+
+    window.addEventListener("viewers-tube:player-command", handleAssistantPlayerCommand);
+    return () => window.removeEventListener(
+      "viewers-tube:player-command",
+      handleAssistantPlayerCommand
+    );
+  }, [videoId, url]);
 
   useEffect(() => {
     return () => {
@@ -594,6 +709,7 @@ export function NativeVideoPlayer({ videoId }: { videoId: string }) {
     >
       <div
         ref={playerContainerRef}
+        data-viewers-tube-video-id={videoId}
         onMouseMove={showPlayerControls}
         onMouseEnter={showPlayerControls}
         onMouseLeave={() => scheduleControlsHide(700)}
@@ -619,6 +735,7 @@ export function NativeVideoPlayer({ videoId }: { videoId: string }) {
       >
       <video
         ref={videoRef}
+        autoPlay={autoplay}
         tabIndex={0}
         aria-label="Video player. Use left and right arrows to seek, up and down arrows for volume, and Enter or Space to play or pause."
         onKeyDown={(event) => {

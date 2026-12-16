@@ -30,6 +30,7 @@ export async function GET(_request: Request, context: Context) {
         title: true,
         description: true,
         streamPath: true,
+        hlsLivePlaylistKey: true,
         visibility: true,
         enabled: true,
         channel: { select: { name: true, slug: true } },
@@ -42,7 +43,10 @@ export async function GET(_request: Request, context: Context) {
     }
 
     const hlsBase = getPublicHlsBase();
-    if (!hlsBase) {
+    const playbackUrl = stream.hlsLivePlaylistKey
+      ? `/api/live/${encodeURIComponent(stream.id)}/hls/live.m3u8`
+      : hlsBase ? `${hlsBase}/${stream.streamPath}/index.m3u8` : "";
+    if (!playbackUrl) {
       return NextResponse.json(
         { error: "Live playback is not configured on this platform yet." },
         { status: 503, headers: { "Cache-Control": "no-store" } },
@@ -57,7 +61,7 @@ export async function GET(_request: Request, context: Context) {
         channelName: stream.channel.name,
         channelSlug: stream.channel.slug,
       },
-      playbackUrl: `${hlsBase}/${stream.streamPath}/index.m3u8`,
+      playbackUrl,
     }, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
     console.error("Public live stream lookup failed:", error);

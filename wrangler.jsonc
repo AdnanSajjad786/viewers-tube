@@ -2,6 +2,10 @@
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"main": "./custom-worker.ts",
 	"name": "web",
+	"ai": {
+		"binding": "AI",
+		"remote": true
+	},
 	"durable_objects": {
 		"bindings": [
 			{ "name": "API_RATE_LIMITER", "class_name": "ApiRateLimiter" }

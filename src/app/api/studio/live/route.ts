@@ -83,7 +83,7 @@ export async function GET() {
         where: user.role === "ADMIN" ? {} : { channelId: channel!.id },
         orderBy: { createdAt: "desc" },
         take: 50,
-        select: { id: true, title: true, description: true, streamPath: true, visibility: true, enabled: true, createdAt: true, endedAt: true },
+        select: { id: true, title: true, description: true, streamPath: true, visibility: true, enabled: true, createdAt: true, endedAt: true, hlsEgressId: true, hlsLivePlaylistKey: true },
       }),
       getLivePathNames(),
     ]);
@@ -94,10 +94,13 @@ export async function GET() {
         ...stream,
         createdAt: stream.createdAt.toISOString(),
         endedAt: stream.endedAt?.toISOString() || null,
-        isLive: stream.enabled && mediaServer.paths.has(stream.streamPath),
-        playbackUrl: publicBase("MEDIAMTX_HLS_PUBLIC_URL", ["https:"])
-          ? `${publicBase("MEDIAMTX_HLS_PUBLIC_URL", ["https:"])}/${stream.streamPath}/index.m3u8`
-          : "",
+        isLive: stream.enabled && (mediaServer.paths.has(stream.streamPath) || Boolean(stream.hlsEgressId)),
+        playbackUrl: stream.hlsLivePlaylistKey
+          ? `/api/live/${encodeURIComponent(stream.id)}/hls/live.m3u8`
+          : publicBase("MEDIAMTX_HLS_PUBLIC_URL", ["https:"])
+            ? `${publicBase("MEDIAMTX_HLS_PUBLIC_URL", ["https:"])}/${stream.streamPath}/index.m3u8`
+            : "",
+        hlsEnabled: Boolean(stream.hlsEgressId),
       })),
     }, { headers: { "Cache-Control": "private, no-store" } });
   } catch (error) {
@@ -116,7 +119,8 @@ export async function POST(request: Request) {
     if (!channel) return NextResponse.json({ error: "A creator channel is required to broadcast." }, { status: 403 });
     const rtmpBase = publicBase("MEDIAMTX_RTMP_PUBLIC_URL", ["rtmp:", "rtmps:"]);
     const whipBase = publicBase("MEDIAMTX_WHIP_PUBLIC_URL", ["https:"]);
-    if (!rtmpBase && !whipBase) {
+    const liveKitConfigured = Boolean(process.env.LIVEKIT_URL?.trim() && process.env.LIVEKIT_API_KEY?.trim() && process.env.LIVEKIT_API_SECRET?.trim());
+    if (!rtmpBase && !whipBase && !liveKitConfigured) {
       return NextResponse.json({
         error: "Live broadcasting is not configured. Set a public RTMP(S) endpoint for OBS, a public HTTPS WHIP endpoint for browser broadcasting, or both.",
       }, { status: 503 });
@@ -150,7 +154,9 @@ export async function POST(request: Request) {
       select: { id: true, title: true, streamPath: true, visibility: true, createdAt: true },
     });
 
-    const publishUrl = `${rtmpBase}/${streamPath}?user=${encodeURIComponent(streamPath)}&pass=${encodeURIComponent(secret)}`;
+    const publishUrl = liveKitConfigured || !rtmpBase
+      ? ""
+      : `${rtmpBase}/${streamPath}?user=${encodeURIComponent(streamPath)}&pass=${encodeURIComponent(secret)}`;
 
     // Notifications are best-effort: a delivery failure must not hide the
     // one-time publishing URL after the stream has already been created.

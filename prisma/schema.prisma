@@ -244,6 +244,7 @@ model StorageConnection {
   videos                  Video[]
   podcastEpisodes         PodcastEpisode[]
   aiChatAttachments       AIChatAttachment[]
+  liveHlsStreams          LiveStream[]            @relation("LiveHlsStorage")
 
   @@index([status])
   @@index([userId, status])
@@ -603,25 +604,31 @@ model VideoRendition {
 }
 
 model LiveStream {
-  id                   String               @id @default(cuid())
-  channelId            String
-  title                String
-  description          String?
-  streamPath           String               @unique
-  streamKeyHash        String
-  browserStreamKeyHash String?
-  visibility           LiveStreamVisibility @default(PUBLIC)
-  enabled              Boolean              @default(true)
-  startedAt            DateTime?
-  endedAt              DateTime?
-  createdAt            DateTime             @default(now())
-  updatedAt            DateTime             @updatedAt
-  channel              Channel              @relation(fields: [channelId], references: [id], onDelete: Cascade)
-  relays               LiveRelay[]
-  invites              LiveStreamInvite[]
+  id                     String               @id @default(cuid())
+  channelId              String
+  title                  String
+  description            String?
+  streamPath             String               @unique
+  streamKeyHash          String
+  browserStreamKeyHash   String?
+  hlsEgressId            String?              @unique
+  hlsStorageConnectionId String?
+  hlsObjectPrefix        String?
+  hlsLivePlaylistKey     String?
+  visibility             LiveStreamVisibility @default(PUBLIC)
+  enabled                Boolean              @default(true)
+  startedAt              DateTime?
+  endedAt                DateTime?
+  createdAt              DateTime             @default(now())
+  updatedAt              DateTime             @updatedAt
+  channel                Channel              @relation(fields: [channelId], references: [id], onDelete: Cascade)
+  hlsStorageConnection   StorageConnection?   @relation("LiveHlsStorage", fields: [hlsStorageConnectionId], references: [id], onDelete: SetNull)
+  relays                 LiveRelay[]
+  invites                LiveStreamInvite[]
 
   @@index([channelId, enabled, createdAt])
   @@index([visibility, enabled])
+  @@index([hlsStorageConnectionId])
 }
 
 enum PodcastStatus {

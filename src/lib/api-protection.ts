@@ -15,9 +15,8 @@ export function checkRateLimit(
   limit = 30,
   windowMs = 60_000,
 ) {
-  if (headers.get("x-viewers-tube-edge-rate-limited") === "1") {
-    return { allowed: true, retryAfter: 0 };
-  }
+  // A request header must never grant a rate-limit bypass.
+  // Public clients can supply arbitrary headers.
 
   // Cloudflare overwrites CF-Connecting-IP at its edge.
   // Do not trust arbitrary client-supplied X-Forwarded-For values.

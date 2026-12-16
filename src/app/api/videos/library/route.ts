@@ -6,6 +6,20 @@ import {
   withTransientRetry,
 } from "@/lib/platform-incidents";
 
+const PUBLIC_EMAIL_PATTERN =
+  /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi;
+
+const PUBLIC_PHONE_PATTERN =
+  /(?:\+\d{1,3}[\s.-]?)?(?:\(?\d{2,4}\)?[\s.-])\d{3,4}[\s.-]?\d{3,4}/g;
+
+function sanitizePublicDescription(description: string | null): string | null {
+  if (!description) return description;
+
+  return description
+    .replace(PUBLIC_EMAIL_PATTERN, "[contact details removed]")
+    .replace(PUBLIC_PHONE_PATTERN, "[contact details removed]");
+}
+
 export async function GET() {
   try {
     const videos = await withTransientRetry(() =>
@@ -54,7 +68,7 @@ export async function GET() {
     const items = videos.map((video) => ({
         id: video.id,
         title: video.title,
-        description: video.description,
+        description: sanitizePublicDescription(video.description),
         commentsEnabled:
           video.commentsEnabled &&
           video.audience !== "MADE_FOR_CHILDREN" &&

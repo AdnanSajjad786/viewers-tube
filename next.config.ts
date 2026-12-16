@@ -1,6 +1,15 @@
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  allowedDevOrigins: ["127.0.0.1", "192.168.100.72"],
+  outputFileTracingExcludes: {
+    '/*': [
+      './node_modules/wrangler/**',
+      './node_modules/workerd/**',
+      './node_modules/miniflare/**',
+    ],
+  },
   async headers() {
     return [
       {
@@ -26,5 +35,5 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
-
-import('@opennextjs/cloudflare').then(m => m.initOpenNextCloudflareForDev());
+// Initialize Cloudflare bindings for local Next.js development.
+initOpenNextCloudflareForDev();

@@ -15,6 +15,7 @@ type LiveStream = {
   createdAt: string;
   endedAt: string | null;
   playbackUrl: string;
+  hlsEnabled: boolean;
 };
 
 type CreatedStream = {
@@ -97,6 +98,7 @@ export function StudioLivePanel() {
   const [inviteUrl, setInviteUrl] = useState("");
   const [invites, setInvites] = useState<LiveInvite[]>([]);
   const [inviteBusy, setInviteBusy] = useState(false);
+  const [ingressDetails, setIngressDetails] = useState("");
 
   const previewRef = useRef<HTMLVideoElement | null>(null);
   const mediaRef = useRef<MediaStream | null>(null);
@@ -563,6 +565,43 @@ export function StudioLivePanel() {
     }
   }
 
+  async function provisionManagedIngress(stream: LiveStream) {
+    setBusy(true);
+    setError("");
+    setIngressDetails("");
+    try {
+      const response = await fetch(`/api/studio/live/${encodeURIComponent(stream.id)}/ingress`, {
+        method: "POST",
+        cache: "no-store",
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Could not provision LiveKit RTMP/WHIP ingress.");
+      setIngressDetails(JSON.stringify({ stream: stream.title, ...data }, null, 2));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not provision managed ingress.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function toggleHls(stream: LiveStream) {
+    setBusy(true);
+    setError("");
+    try {
+      const response = await fetch(`/api/studio/live/${encodeURIComponent(stream.id)}/hls`, {
+        method: stream.hlsEnabled ? "DELETE" : "POST",
+        cache: "no-store",
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Could not update HLS output.");
+      await load();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not update HLS output.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function stopStream(stream: LiveStream) {
     if (!window.confirm(`Stop and disable "${stream.title}"? This revokes its publishing credentials.`)) return;
 
@@ -1020,6 +1059,15 @@ export function StudioLivePanel() {
         </button>
       </form>
 
+      {ingressDetails && (
+        <div className="space-y-2 rounded-lg border border-emerald-300/25 bg-emerald-300/5 p-3">
+          <p className="text-xs font-semibold text-emerald-200">Managed LiveKit RTMP / WHIP credentials</p>
+          <pre className="max-h-64 overflow-auto whitespace-pre-wrap break-all rounded bg-black/30 p-2 text-[11px] text-white">{ingressDetails}</pre>
+          <button onClick={() => void copy(ingressDetails)} className="rounded border border-white/15 px-3 py-1.5 text-xs">Copy ingress details</button>
+          <p className="text-[11px] text-slate-400">Treat stream keys as passwords. Copy them only into your trusted encoder.</p>
+        </div>
+      )}
+
       {created && (
         <div className="space-y-2 rounded-lg border border-cyan-300/25 bg-cyan-300/5 p-3">
           {created.publishUrl ? (
@@ -1155,6 +1203,20 @@ export function StudioLivePanel() {
                 <td className="space-x-2 px-3 py-2">
                   {stream.enabled && (
                     <>
+                      <button
+                        disabled={busy}
+                        onClick={() => void provisionManagedIngress(stream)}
+                        className="rounded border border-emerald-300/30 px-2 py-1 text-emerald-200 disabled:opacity-50"
+                      >
+                        Provision RTMP / WHIP
+                      </button>
+                      <button
+                        disabled={busy}
+                        onClick={() => void toggleHls(stream)}
+                        className="rounded border border-cyan-300/30 px-2 py-1 text-cyan-200 disabled:opacity-50"
+                      >
+                        {stream.hlsEnabled ? "Stop HLS" : "Enable HLS"}
+                      </button>
                       <button
                         disabled={busy || (!!publishingId && publishingId !== stream.id)}
                         onClick={() => void startBrowserLive(stream)}

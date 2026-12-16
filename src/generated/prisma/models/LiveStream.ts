@@ -32,6 +32,10 @@ export type LiveStreamMinAggregateOutputType = {
   streamPath: string | null
   streamKeyHash: string | null
   browserStreamKeyHash: string | null
+  hlsEgressId: string | null
+  hlsStorageConnectionId: string | null
+  hlsObjectPrefix: string | null
+  hlsLivePlaylistKey: string | null
   visibility: $Enums.LiveStreamVisibility | null
   enabled: boolean | null
   startedAt: Date | null
@@ -48,6 +52,10 @@ export type LiveStreamMaxAggregateOutputType = {
   streamPath: string | null
   streamKeyHash: string | null
   browserStreamKeyHash: string | null
+  hlsEgressId: string | null
+  hlsStorageConnectionId: string | null
+  hlsObjectPrefix: string | null
+  hlsLivePlaylistKey: string | null
   visibility: $Enums.LiveStreamVisibility | null
   enabled: boolean | null
   startedAt: Date | null
@@ -64,6 +72,10 @@ export type LiveStreamCountAggregateOutputType = {
   streamPath: number
   streamKeyHash: number
   browserStreamKeyHash: number
+  hlsEgressId: number
+  hlsStorageConnectionId: number
+  hlsObjectPrefix: number
+  hlsLivePlaylistKey: number
   visibility: number
   enabled: number
   startedAt: number
@@ -82,6 +94,10 @@ export type LiveStreamMinAggregateInputType = {
   streamPath?: true
   streamKeyHash?: true
   browserStreamKeyHash?: true
+  hlsEgressId?: true
+  hlsStorageConnectionId?: true
+  hlsObjectPrefix?: true
+  hlsLivePlaylistKey?: true
   visibility?: true
   enabled?: true
   startedAt?: true
@@ -98,6 +114,10 @@ export type LiveStreamMaxAggregateInputType = {
   streamPath?: true
   streamKeyHash?: true
   browserStreamKeyHash?: true
+  hlsEgressId?: true
+  hlsStorageConnectionId?: true
+  hlsObjectPrefix?: true
+  hlsLivePlaylistKey?: true
   visibility?: true
   enabled?: true
   startedAt?: true
@@ -114,6 +134,10 @@ export type LiveStreamCountAggregateInputType = {
   streamPath?: true
   streamKeyHash?: true
   browserStreamKeyHash?: true
+  hlsEgressId?: true
+  hlsStorageConnectionId?: true
+  hlsObjectPrefix?: true
+  hlsLivePlaylistKey?: true
   visibility?: true
   enabled?: true
   startedAt?: true
@@ -203,6 +227,10 @@ export type LiveStreamGroupByOutputType = {
   streamPath: string
   streamKeyHash: string
   browserStreamKeyHash: string | null
+  hlsEgressId: string | null
+  hlsStorageConnectionId: string | null
+  hlsObjectPrefix: string | null
+  hlsLivePlaylistKey: string | null
   visibility: $Enums.LiveStreamVisibility
   enabled: boolean
   startedAt: Date | null
@@ -240,6 +268,10 @@ export type LiveStreamWhereInput = {
   streamPath?: Prisma.StringFilter<"LiveStream"> | string
   streamKeyHash?: Prisma.StringFilter<"LiveStream"> | string
   browserStreamKeyHash?: Prisma.StringNullableFilter<"LiveStream"> | string | null
+  hlsEgressId?: Prisma.StringNullableFilter<"LiveStream"> | string | null
+  hlsStorageConnectionId?: Prisma.StringNullableFilter<"LiveStream"> | string | null
+  hlsObjectPrefix?: Prisma.StringNullableFilter<"LiveStream"> | string | null
+  hlsLivePlaylistKey?: Prisma.StringNullableFilter<"LiveStream"> | string | null
   visibility?: Prisma.EnumLiveStreamVisibilityFilter<"LiveStream"> | $Enums.LiveStreamVisibility
   enabled?: Prisma.BoolFilter<"LiveStream"> | boolean
   startedAt?: Prisma.DateTimeNullableFilter<"LiveStream"> | Date | string | null
@@ -247,6 +279,7 @@ export type LiveStreamWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"LiveStream"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"LiveStream"> | Date | string
   channel?: Prisma.XOR<Prisma.ChannelScalarRelationFilter, Prisma.ChannelWhereInput>
+  hlsStorageConnection?: Prisma.XOR<Prisma.StorageConnectionNullableScalarRelationFilter, Prisma.StorageConnectionWhereInput> | null
   relays?: Prisma.LiveRelayListRelationFilter
   invites?: Prisma.LiveStreamInviteListRelationFilter
 }
@@ -259,6 +292,10 @@ export type LiveStreamOrderByWithRelationInput = {
   streamPath?: Prisma.SortOrder
   streamKeyHash?: Prisma.SortOrder
   browserStreamKeyHash?: Prisma.SortOrderInput | Prisma.SortOrder
+  hlsEgressId?: Prisma.SortOrderInput | Prisma.SortOrder
+  hlsStorageConnectionId?: Prisma.SortOrderInput | Prisma.SortOrder
+  hlsObjectPrefix?: Prisma.SortOrderInput | Prisma.SortOrder
+  hlsLivePlaylistKey?: Prisma.SortOrderInput | Prisma.SortOrder
   visibility?: Prisma.SortOrder
   enabled?: Prisma.SortOrder
   startedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -266,6 +303,7 @@ export type LiveStreamOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   channel?: Prisma.ChannelOrderByWithRelationInput
+  hlsStorageConnection?: Prisma.StorageConnectionOrderByWithRelationInput
   relays?: Prisma.LiveRelayOrderByRelationAggregateInput
   invites?: Prisma.LiveStreamInviteOrderByRelationAggregateInput
 }
@@ -273,6 +311,7 @@ export type LiveStreamOrderByWithRelationInput = {
 export type LiveStreamWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   streamPath?: string
+  hlsEgressId?: string
   AND?: Prisma.LiveStreamWhereInput | Prisma.LiveStreamWhereInput[]
   OR?: Prisma.LiveStreamWhereInput[]
   NOT?: Prisma.LiveStreamWhereInput | Prisma.LiveStreamWhereInput[]
@@ -281,6 +320,9 @@ export type LiveStreamWhereUniqueInput = Prisma.AtLeast<{
   description?: Prisma.StringNullableFilter<"LiveStream"> | string | null
   streamKeyHash?: Prisma.StringFilter<"LiveStream"> | string
   browserStreamKeyHash?: Prisma.StringNullableFilter<"LiveStream"> | string | null
+  hlsStorageConnectionId?: Prisma.StringNullableFilter<"LiveStream"> | string | null
+  hlsObjectPrefix?: Prisma.StringNullableFilter<"LiveStream"> | string | null
+  hlsLivePlaylistKey?: Prisma.StringNullableFilter<"LiveStream"> | string | null
   visibility?: Prisma.EnumLiveStreamVisibilityFilter<"LiveStream"> | $Enums.LiveStreamVisibility
   enabled?: Prisma.BoolFilter<"LiveStream"> | boolean
   startedAt?: Prisma.DateTimeNullableFilter<"LiveStream"> | Date | string | null
@@ -288,9 +330,10 @@ export type LiveStreamWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"LiveStream"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"LiveStream"> | Date | string
   channel?: Prisma.XOR<Prisma.ChannelScalarRelationFilter, Prisma.ChannelWhereInput>
+  hlsStorageConnection?: Prisma.XOR<Prisma.StorageConnectionNullableScalarRelationFilter, Prisma.StorageConnectionWhereInput> | null
   relays?: Prisma.LiveRelayListRelationFilter
   invites?: Prisma.LiveStreamInviteListRelationFilter
-}, "id" | "streamPath">
+}, "id" | "streamPath" | "hlsEgressId">
 
 export type LiveStreamOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -300,6 +343,10 @@ export type LiveStreamOrderByWithAggregationInput = {
   streamPath?: Prisma.SortOrder
   streamKeyHash?: Prisma.SortOrder
   browserStreamKeyHash?: Prisma.SortOrderInput | Prisma.SortOrder
+  hlsEgressId?: Prisma.SortOrderInput | Prisma.SortOrder
+  hlsStorageConnectionId?: Prisma.SortOrderInput | Prisma.SortOrder
+  hlsObjectPrefix?: Prisma.SortOrderInput | Prisma.SortOrder
+  hlsLivePlaylistKey?: Prisma.SortOrderInput | Prisma.SortOrder
   visibility?: Prisma.SortOrder
   enabled?: Prisma.SortOrder
   startedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -322,6 +369,10 @@ export type LiveStreamScalarWhereWithAggregatesInput = {
   streamPath?: Prisma.StringWithAggregatesFilter<"LiveStream"> | string
   streamKeyHash?: Prisma.StringWithAggregatesFilter<"LiveStream"> | string
   browserStreamKeyHash?: Prisma.StringNullableWithAggregatesFilter<"LiveStream"> | string | null
+  hlsEgressId?: Prisma.StringNullableWithAggregatesFilter<"LiveStream"> | string | null
+  hlsStorageConnectionId?: Prisma.StringNullableWithAggregatesFilter<"LiveStream"> | string | null
+  hlsObjectPrefix?: Prisma.StringNullableWithAggregatesFilter<"LiveStream"> | string | null
+  hlsLivePlaylistKey?: Prisma.StringNullableWithAggregatesFilter<"LiveStream"> | string | null
   visibility?: Prisma.EnumLiveStreamVisibilityWithAggregatesFilter<"LiveStream"> | $Enums.LiveStreamVisibility
   enabled?: Prisma.BoolWithAggregatesFilter<"LiveStream"> | boolean
   startedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"LiveStream"> | Date | string | null
@@ -337,6 +388,9 @@ export type LiveStreamCreateInput = {
   streamPath: string
   streamKeyHash: string
   browserStreamKeyHash?: string | null
+  hlsEgressId?: string | null
+  hlsObjectPrefix?: string | null
+  hlsLivePlaylistKey?: string | null
   visibility?: $Enums.LiveStreamVisibility
   enabled?: boolean
   startedAt?: Date | string | null
@@ -344,6 +398,7 @@ export type LiveStreamCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   channel: Prisma.ChannelCreateNestedOneWithoutLiveStreamsInput
+  hlsStorageConnection?: Prisma.StorageConnectionCreateNestedOneWithoutLiveHlsStreamsInput
   relays?: Prisma.LiveRelayCreateNestedManyWithoutLiveStreamInput
   invites?: Prisma.LiveStreamInviteCreateNestedManyWithoutStreamInput
 }
@@ -356,6 +411,10 @@ export type LiveStreamUncheckedCreateInput = {
   streamPath: string
   streamKeyHash: string
   browserStreamKeyHash?: string | null
+  hlsEgressId?: string | null
+  hlsStorageConnectionId?: string | null
+  hlsObjectPrefix?: string | null
+  hlsLivePlaylistKey?: string | null
   visibility?: $Enums.LiveStreamVisibility
   enabled?: boolean
   startedAt?: Date | string | null
@@ -373,6 +432,9 @@ export type LiveStreamUpdateInput = {
   streamPath?: Prisma.StringFieldUpdateOperationsInput | string
   streamKeyHash?: Prisma.StringFieldUpdateOperationsInput | string
   browserStreamKeyHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hlsEgressId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hlsObjectPrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hlsLivePlaylistKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   visibility?: Prisma.EnumLiveStreamVisibilityFieldUpdateOperationsInput | $Enums.LiveStreamVisibility
   enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -380,6 +442,7 @@ export type LiveStreamUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   channel?: Prisma.ChannelUpdateOneRequiredWithoutLiveStreamsNestedInput
+  hlsStorageConnection?: Prisma.StorageConnectionUpdateOneWithoutLiveHlsStreamsNestedInput
   relays?: Prisma.LiveRelayUpdateManyWithoutLiveStreamNestedInput
   invites?: Prisma.LiveStreamInviteUpdateManyWithoutStreamNestedInput
 }
@@ -392,6 +455,10 @@ export type LiveStreamUncheckedUpdateInput = {
   streamPath?: Prisma.StringFieldUpdateOperationsInput | string
   streamKeyHash?: Prisma.StringFieldUpdateOperationsInput | string
   browserStreamKeyHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hlsEgressId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hlsStorageConnectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hlsObjectPrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hlsLivePlaylistKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   visibility?: Prisma.EnumLiveStreamVisibilityFieldUpdateOperationsInput | $Enums.LiveStreamVisibility
   enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -410,6 +477,10 @@ export type LiveStreamCreateManyInput = {
   streamPath: string
   streamKeyHash: string
   browserStreamKeyHash?: string | null
+  hlsEgressId?: string | null
+  hlsStorageConnectionId?: string | null
+  hlsObjectPrefix?: string | null
+  hlsLivePlaylistKey?: string | null
   visibility?: $Enums.LiveStreamVisibility
   enabled?: boolean
   startedAt?: Date | string | null
@@ -425,6 +496,9 @@ export type LiveStreamUpdateManyMutationInput = {
   streamPath?: Prisma.StringFieldUpdateOperationsInput | string
   streamKeyHash?: Prisma.StringFieldUpdateOperationsInput | string
   browserStreamKeyHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hlsEgressId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hlsObjectPrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hlsLivePlaylistKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   visibility?: Prisma.EnumLiveStreamVisibilityFieldUpdateOperationsInput | $Enums.LiveStreamVisibility
   enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -441,6 +515,10 @@ export type LiveStreamUncheckedUpdateManyInput = {
   streamPath?: Prisma.StringFieldUpdateOperationsInput | string
   streamKeyHash?: Prisma.StringFieldUpdateOperationsInput | string
   browserStreamKeyHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hlsEgressId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hlsStorageConnectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hlsObjectPrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hlsLivePlaylistKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   visibility?: Prisma.EnumLiveStreamVisibilityFieldUpdateOperationsInput | $Enums.LiveStreamVisibility
   enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -467,6 +545,10 @@ export type LiveStreamCountOrderByAggregateInput = {
   streamPath?: Prisma.SortOrder
   streamKeyHash?: Prisma.SortOrder
   browserStreamKeyHash?: Prisma.SortOrder
+  hlsEgressId?: Prisma.SortOrder
+  hlsStorageConnectionId?: Prisma.SortOrder
+  hlsObjectPrefix?: Prisma.SortOrder
+  hlsLivePlaylistKey?: Prisma.SortOrder
   visibility?: Prisma.SortOrder
   enabled?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
@@ -483,6 +565,10 @@ export type LiveStreamMaxOrderByAggregateInput = {
   streamPath?: Prisma.SortOrder
   streamKeyHash?: Prisma.SortOrder
   browserStreamKeyHash?: Prisma.SortOrder
+  hlsEgressId?: Prisma.SortOrder
+  hlsStorageConnectionId?: Prisma.SortOrder
+  hlsObjectPrefix?: Prisma.SortOrder
+  hlsLivePlaylistKey?: Prisma.SortOrder
   visibility?: Prisma.SortOrder
   enabled?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
@@ -499,6 +585,10 @@ export type LiveStreamMinOrderByAggregateInput = {
   streamPath?: Prisma.SortOrder
   streamKeyHash?: Prisma.SortOrder
   browserStreamKeyHash?: Prisma.SortOrder
+  hlsEgressId?: Prisma.SortOrder
+  hlsStorageConnectionId?: Prisma.SortOrder
+  hlsObjectPrefix?: Prisma.SortOrder
+  hlsLivePlaylistKey?: Prisma.SortOrder
   visibility?: Prisma.SortOrder
   enabled?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
@@ -554,6 +644,48 @@ export type LiveStreamUncheckedUpdateManyWithoutChannelNestedInput = {
   deleteMany?: Prisma.LiveStreamScalarWhereInput | Prisma.LiveStreamScalarWhereInput[]
 }
 
+export type LiveStreamCreateNestedManyWithoutHlsStorageConnectionInput = {
+  create?: Prisma.XOR<Prisma.LiveStreamCreateWithoutHlsStorageConnectionInput, Prisma.LiveStreamUncheckedCreateWithoutHlsStorageConnectionInput> | Prisma.LiveStreamCreateWithoutHlsStorageConnectionInput[] | Prisma.LiveStreamUncheckedCreateWithoutHlsStorageConnectionInput[]
+  connectOrCreate?: Prisma.LiveStreamCreateOrConnectWithoutHlsStorageConnectionInput | Prisma.LiveStreamCreateOrConnectWithoutHlsStorageConnectionInput[]
+  createMany?: Prisma.LiveStreamCreateManyHlsStorageConnectionInputEnvelope
+  connect?: Prisma.LiveStreamWhereUniqueInput | Prisma.LiveStreamWhereUniqueInput[]
+}
+
+export type LiveStreamUncheckedCreateNestedManyWithoutHlsStorageConnectionInput = {
+  create?: Prisma.XOR<Prisma.LiveStreamCreateWithoutHlsStorageConnectionInput, Prisma.LiveStreamUncheckedCreateWithoutHlsStorageConnectionInput> | Prisma.LiveStreamCreateWithoutHlsStorageConnectionInput[] | Prisma.LiveStreamUncheckedCreateWithoutHlsStorageConnectionInput[]
+  connectOrCreate?: Prisma.LiveStreamCreateOrConnectWithoutHlsStorageConnectionInput | Prisma.LiveStreamCreateOrConnectWithoutHlsStorageConnectionInput[]
+  createMany?: Prisma.LiveStreamCreateManyHlsStorageConnectionInputEnvelope
+  connect?: Prisma.LiveStreamWhereUniqueInput | Prisma.LiveStreamWhereUniqueInput[]
+}
+
+export type LiveStreamUpdateManyWithoutHlsStorageConnectionNestedInput = {
+  create?: Prisma.XOR<Prisma.LiveStreamCreateWithoutHlsStorageConnectionInput, Prisma.LiveStreamUncheckedCreateWithoutHlsStorageConnectionInput> | Prisma.LiveStreamCreateWithoutHlsStorageConnectionInput[] | Prisma.LiveStreamUncheckedCreateWithoutHlsStorageConnectionInput[]
+  connectOrCreate?: Prisma.LiveStreamCreateOrConnectWithoutHlsStorageConnectionInput | Prisma.LiveStreamCreateOrConnectWithoutHlsStorageConnectionInput[]
+  upsert?: Prisma.LiveStreamUpsertWithWhereUniqueWithoutHlsStorageConnectionInput | Prisma.LiveStreamUpsertWithWhereUniqueWithoutHlsStorageConnectionInput[]
+  createMany?: Prisma.LiveStreamCreateManyHlsStorageConnectionInputEnvelope
+  set?: Prisma.LiveStreamWhereUniqueInput | Prisma.LiveStreamWhereUniqueInput[]
+  disconnect?: Prisma.LiveStreamWhereUniqueInput | Prisma.LiveStreamWhereUniqueInput[]
+  delete?: Prisma.LiveStreamWhereUniqueInput | Prisma.LiveStreamWhereUniqueInput[]
+  connect?: Prisma.LiveStreamWhereUniqueInput | Prisma.LiveStreamWhereUniqueInput[]
+  update?: Prisma.LiveStreamUpdateWithWhereUniqueWithoutHlsStorageConnectionInput | Prisma.LiveStreamUpdateWithWhereUniqueWithoutHlsStorageConnectionInput[]
+  updateMany?: Prisma.LiveStreamUpdateManyWithWhereWithoutHlsStorageConnectionInput | Prisma.LiveStreamUpdateManyWithWhereWithoutHlsStorageConnectionInput[]
+  deleteMany?: Prisma.LiveStreamScalarWhereInput | Prisma.LiveStreamScalarWhereInput[]
+}
+
+export type LiveStreamUncheckedUpdateManyWithoutHlsStorageConnectionNestedInput = {
+  create?: Prisma.XOR<Prisma.LiveStreamCreateWithoutHlsStorageConnectionInput, Prisma.LiveStreamUncheckedCreateWithoutHlsStorageConnectionInput> | Prisma.LiveStreamCreateWithoutHlsStorageConnectionInput[] | Prisma.LiveStreamUncheckedCreateWithoutHlsStorageConnectionInput[]
+  connectOrCreate?: Prisma.LiveStreamCreateOrConnectWithoutHlsStorageConnectionInput | Prisma.LiveStreamCreateOrConnectWithoutHlsStorageConnectionInput[]
+  upsert?: Prisma.LiveStreamUpsertWithWhereUniqueWithoutHlsStorageConnectionInput | Prisma.LiveStreamUpsertWithWhereUniqueWithoutHlsStorageConnectionInput[]
+  createMany?: Prisma.LiveStreamCreateManyHlsStorageConnectionInputEnvelope
+  set?: Prisma.LiveStreamWhereUniqueInput | Prisma.LiveStreamWhereUniqueInput[]
+  disconnect?: Prisma.LiveStreamWhereUniqueInput | Prisma.LiveStreamWhereUniqueInput[]
+  delete?: Prisma.LiveStreamWhereUniqueInput | Prisma.LiveStreamWhereUniqueInput[]
+  connect?: Prisma.LiveStreamWhereUniqueInput | Prisma.LiveStreamWhereUniqueInput[]
+  update?: Prisma.LiveStreamUpdateWithWhereUniqueWithoutHlsStorageConnectionInput | Prisma.LiveStreamUpdateWithWhereUniqueWithoutHlsStorageConnectionInput[]
+  updateMany?: Prisma.LiveStreamUpdateManyWithWhereWithoutHlsStorageConnectionInput | Prisma.LiveStreamUpdateManyWithWhereWithoutHlsStorageConnectionInput[]
+  deleteMany?: Prisma.LiveStreamScalarWhereInput | Prisma.LiveStreamScalarWhereInput[]
+}
+
 export type EnumLiveStreamVisibilityFieldUpdateOperationsInput = {
   set?: $Enums.LiveStreamVisibility
 }
@@ -593,12 +725,16 @@ export type LiveStreamCreateWithoutChannelInput = {
   streamPath: string
   streamKeyHash: string
   browserStreamKeyHash?: string | null
+  hlsEgressId?: string | null
+  hlsObjectPrefix?: string | null
+  hlsLivePlaylistKey?: string | null
   visibility?: $Enums.LiveStreamVisibility
   enabled?: boolean
   startedAt?: Date | string | null
   endedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  hlsStorageConnection?: Prisma.StorageConnectionCreateNestedOneWithoutLiveHlsStreamsInput
   relays?: Prisma.LiveRelayCreateNestedManyWithoutLiveStreamInput
   invites?: Prisma.LiveStreamInviteCreateNestedManyWithoutStreamInput
 }
@@ -610,6 +746,10 @@ export type LiveStreamUncheckedCreateWithoutChannelInput = {
   streamPath: string
   streamKeyHash: string
   browserStreamKeyHash?: string | null
+  hlsEgressId?: string | null
+  hlsStorageConnectionId?: string | null
+  hlsObjectPrefix?: string | null
+  hlsLivePlaylistKey?: string | null
   visibility?: $Enums.LiveStreamVisibility
   enabled?: boolean
   startedAt?: Date | string | null
@@ -657,12 +797,84 @@ export type LiveStreamScalarWhereInput = {
   streamPath?: Prisma.StringFilter<"LiveStream"> | string
   streamKeyHash?: Prisma.StringFilter<"LiveStream"> | string
   browserStreamKeyHash?: Prisma.StringNullableFilter<"LiveStream"> | string | null
+  hlsEgressId?: Prisma.StringNullableFilter<"LiveStream"> | string | null
+  hlsStorageConnectionId?: Prisma.StringNullableFilter<"LiveStream"> | string | null
+  hlsObjectPrefix?: Prisma.StringNullableFilter<"LiveStream"> | string | null
+  hlsLivePlaylistKey?: Prisma.StringNullableFilter<"LiveStream"> | string | null
   visibility?: Prisma.EnumLiveStreamVisibilityFilter<"LiveStream"> | $Enums.LiveStreamVisibility
   enabled?: Prisma.BoolFilter<"LiveStream"> | boolean
   startedAt?: Prisma.DateTimeNullableFilter<"LiveStream"> | Date | string | null
   endedAt?: Prisma.DateTimeNullableFilter<"LiveStream"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"LiveStream"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"LiveStream"> | Date | string
+}
+
+export type LiveStreamCreateWithoutHlsStorageConnectionInput = {
+  id?: string
+  title: string
+  description?: string | null
+  streamPath: string
+  streamKeyHash: string
+  browserStreamKeyHash?: string | null
+  hlsEgressId?: string | null
+  hlsObjectPrefix?: string | null
+  hlsLivePlaylistKey?: string | null
+  visibility?: $Enums.LiveStreamVisibility
+  enabled?: boolean
+  startedAt?: Date | string | null
+  endedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  channel: Prisma.ChannelCreateNestedOneWithoutLiveStreamsInput
+  relays?: Prisma.LiveRelayCreateNestedManyWithoutLiveStreamInput
+  invites?: Prisma.LiveStreamInviteCreateNestedManyWithoutStreamInput
+}
+
+export type LiveStreamUncheckedCreateWithoutHlsStorageConnectionInput = {
+  id?: string
+  channelId: string
+  title: string
+  description?: string | null
+  streamPath: string
+  streamKeyHash: string
+  browserStreamKeyHash?: string | null
+  hlsEgressId?: string | null
+  hlsObjectPrefix?: string | null
+  hlsLivePlaylistKey?: string | null
+  visibility?: $Enums.LiveStreamVisibility
+  enabled?: boolean
+  startedAt?: Date | string | null
+  endedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  relays?: Prisma.LiveRelayUncheckedCreateNestedManyWithoutLiveStreamInput
+  invites?: Prisma.LiveStreamInviteUncheckedCreateNestedManyWithoutStreamInput
+}
+
+export type LiveStreamCreateOrConnectWithoutHlsStorageConnectionInput = {
+  where: Prisma.LiveStreamWhereUniqueInput
+  create: Prisma.XOR<Prisma.LiveStreamCreateWithoutHlsStorageConnectionInput, Prisma.LiveStreamUncheckedCreateWithoutHlsStorageConnectionInput>
+}
+
+export type LiveStreamCreateManyHlsStorageConnectionInputEnvelope = {
+  data: Prisma.LiveStreamCreateManyHlsStorageConnectionInput | Prisma.LiveStreamCreateManyHlsStorageConnectionInput[]
+  skipDuplicates?: boolean
+}
+
+export type LiveStreamUpsertWithWhereUniqueWithoutHlsStorageConnectionInput = {
+  where: Prisma.LiveStreamWhereUniqueInput
+  update: Prisma.XOR<Prisma.LiveStreamUpdateWithoutHlsStorageConnectionInput, Prisma.LiveStreamUncheckedUpdateWithoutHlsStorageConnectionInput>
+  create: Prisma.XOR<Prisma.LiveStreamCreateWithoutHlsStorageConnectionInput, Prisma.LiveStreamUncheckedCreateWithoutHlsStorageConnectionInput>
+}
+
+export type LiveStreamUpdateWithWhereUniqueWithoutHlsStorageConnectionInput = {
+  where: Prisma.LiveStreamWhereUniqueInput
+  data: Prisma.XOR<Prisma.LiveStreamUpdateWithoutHlsStorageConnectionInput, Prisma.LiveStreamUncheckedUpdateWithoutHlsStorageConnectionInput>
+}
+
+export type LiveStreamUpdateManyWithWhereWithoutHlsStorageConnectionInput = {
+  where: Prisma.LiveStreamScalarWhereInput
+  data: Prisma.XOR<Prisma.LiveStreamUpdateManyMutationInput, Prisma.LiveStreamUncheckedUpdateManyWithoutHlsStorageConnectionInput>
 }
 
 export type LiveStreamCreateWithoutRelaysInput = {
@@ -672,6 +884,9 @@ export type LiveStreamCreateWithoutRelaysInput = {
   streamPath: string
   streamKeyHash: string
   browserStreamKeyHash?: string | null
+  hlsEgressId?: string | null
+  hlsObjectPrefix?: string | null
+  hlsLivePlaylistKey?: string | null
   visibility?: $Enums.LiveStreamVisibility
   enabled?: boolean
   startedAt?: Date | string | null
@@ -679,6 +894,7 @@ export type LiveStreamCreateWithoutRelaysInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   channel: Prisma.ChannelCreateNestedOneWithoutLiveStreamsInput
+  hlsStorageConnection?: Prisma.StorageConnectionCreateNestedOneWithoutLiveHlsStreamsInput
   invites?: Prisma.LiveStreamInviteCreateNestedManyWithoutStreamInput
 }
 
@@ -690,6 +906,10 @@ export type LiveStreamUncheckedCreateWithoutRelaysInput = {
   streamPath: string
   streamKeyHash: string
   browserStreamKeyHash?: string | null
+  hlsEgressId?: string | null
+  hlsStorageConnectionId?: string | null
+  hlsObjectPrefix?: string | null
+  hlsLivePlaylistKey?: string | null
   visibility?: $Enums.LiveStreamVisibility
   enabled?: boolean
   startedAt?: Date | string | null
@@ -722,6 +942,9 @@ export type LiveStreamUpdateWithoutRelaysInput = {
   streamPath?: Prisma.StringFieldUpdateOperationsInput | string
   streamKeyHash?: Prisma.StringFieldUpdateOperationsInput | string
   browserStreamKeyHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hlsEgressId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hlsObjectPrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hlsLivePlaylistKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   visibility?: Prisma.EnumLiveStreamVisibilityFieldUpdateOperationsInput | $Enums.LiveStreamVisibility
   enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -729,6 +952,7 @@ export type LiveStreamUpdateWithoutRelaysInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   channel?: Prisma.ChannelUpdateOneRequiredWithoutLiveStreamsNestedInput
+  hlsStorageConnection?: Prisma.StorageConnectionUpdateOneWithoutLiveHlsStreamsNestedInput
   invites?: Prisma.LiveStreamInviteUpdateManyWithoutStreamNestedInput
 }
 
@@ -740,6 +964,10 @@ export type LiveStreamUncheckedUpdateWithoutRelaysInput = {
   streamPath?: Prisma.StringFieldUpdateOperationsInput | string
   streamKeyHash?: Prisma.StringFieldUpdateOperationsInput | string
   browserStreamKeyHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hlsEgressId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hlsStorageConnectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hlsObjectPrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hlsLivePlaylistKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   visibility?: Prisma.EnumLiveStreamVisibilityFieldUpdateOperationsInput | $Enums.LiveStreamVisibility
   enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -756,6 +984,9 @@ export type LiveStreamCreateWithoutInvitesInput = {
   streamPath: string
   streamKeyHash: string
   browserStreamKeyHash?: string | null
+  hlsEgressId?: string | null
+  hlsObjectPrefix?: string | null
+  hlsLivePlaylistKey?: string | null
   visibility?: $Enums.LiveStreamVisibility
   enabled?: boolean
   startedAt?: Date | string | null
@@ -763,6 +994,7 @@ export type LiveStreamCreateWithoutInvitesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   channel: Prisma.ChannelCreateNestedOneWithoutLiveStreamsInput
+  hlsStorageConnection?: Prisma.StorageConnectionCreateNestedOneWithoutLiveHlsStreamsInput
   relays?: Prisma.LiveRelayCreateNestedManyWithoutLiveStreamInput
 }
 
@@ -774,6 +1006,10 @@ export type LiveStreamUncheckedCreateWithoutInvitesInput = {
   streamPath: string
   streamKeyHash: string
   browserStreamKeyHash?: string | null
+  hlsEgressId?: string | null
+  hlsStorageConnectionId?: string | null
+  hlsObjectPrefix?: string | null
+  hlsLivePlaylistKey?: string | null
   visibility?: $Enums.LiveStreamVisibility
   enabled?: boolean
   startedAt?: Date | string | null
@@ -806,6 +1042,9 @@ export type LiveStreamUpdateWithoutInvitesInput = {
   streamPath?: Prisma.StringFieldUpdateOperationsInput | string
   streamKeyHash?: Prisma.StringFieldUpdateOperationsInput | string
   browserStreamKeyHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hlsEgressId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hlsObjectPrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hlsLivePlaylistKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   visibility?: Prisma.EnumLiveStreamVisibilityFieldUpdateOperationsInput | $Enums.LiveStreamVisibility
   enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -813,6 +1052,7 @@ export type LiveStreamUpdateWithoutInvitesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   channel?: Prisma.ChannelUpdateOneRequiredWithoutLiveStreamsNestedInput
+  hlsStorageConnection?: Prisma.StorageConnectionUpdateOneWithoutLiveHlsStreamsNestedInput
   relays?: Prisma.LiveRelayUpdateManyWithoutLiveStreamNestedInput
 }
 
@@ -824,6 +1064,10 @@ export type LiveStreamUncheckedUpdateWithoutInvitesInput = {
   streamPath?: Prisma.StringFieldUpdateOperationsInput | string
   streamKeyHash?: Prisma.StringFieldUpdateOperationsInput | string
   browserStreamKeyHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hlsEgressId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hlsStorageConnectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hlsObjectPrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hlsLivePlaylistKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   visibility?: Prisma.EnumLiveStreamVisibilityFieldUpdateOperationsInput | $Enums.LiveStreamVisibility
   enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -840,6 +1084,10 @@ export type LiveStreamCreateManyChannelInput = {
   streamPath: string
   streamKeyHash: string
   browserStreamKeyHash?: string | null
+  hlsEgressId?: string | null
+  hlsStorageConnectionId?: string | null
+  hlsObjectPrefix?: string | null
+  hlsLivePlaylistKey?: string | null
   visibility?: $Enums.LiveStreamVisibility
   enabled?: boolean
   startedAt?: Date | string | null
@@ -855,12 +1103,16 @@ export type LiveStreamUpdateWithoutChannelInput = {
   streamPath?: Prisma.StringFieldUpdateOperationsInput | string
   streamKeyHash?: Prisma.StringFieldUpdateOperationsInput | string
   browserStreamKeyHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hlsEgressId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hlsObjectPrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hlsLivePlaylistKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   visibility?: Prisma.EnumLiveStreamVisibilityFieldUpdateOperationsInput | $Enums.LiveStreamVisibility
   enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hlsStorageConnection?: Prisma.StorageConnectionUpdateOneWithoutLiveHlsStreamsNestedInput
   relays?: Prisma.LiveRelayUpdateManyWithoutLiveStreamNestedInput
   invites?: Prisma.LiveStreamInviteUpdateManyWithoutStreamNestedInput
 }
@@ -872,6 +1124,10 @@ export type LiveStreamUncheckedUpdateWithoutChannelInput = {
   streamPath?: Prisma.StringFieldUpdateOperationsInput | string
   streamKeyHash?: Prisma.StringFieldUpdateOperationsInput | string
   browserStreamKeyHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hlsEgressId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hlsStorageConnectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hlsObjectPrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hlsLivePlaylistKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   visibility?: Prisma.EnumLiveStreamVisibilityFieldUpdateOperationsInput | $Enums.LiveStreamVisibility
   enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -889,6 +1145,90 @@ export type LiveStreamUncheckedUpdateManyWithoutChannelInput = {
   streamPath?: Prisma.StringFieldUpdateOperationsInput | string
   streamKeyHash?: Prisma.StringFieldUpdateOperationsInput | string
   browserStreamKeyHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hlsEgressId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hlsStorageConnectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hlsObjectPrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hlsLivePlaylistKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  visibility?: Prisma.EnumLiveStreamVisibilityFieldUpdateOperationsInput | $Enums.LiveStreamVisibility
+  enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type LiveStreamCreateManyHlsStorageConnectionInput = {
+  id?: string
+  channelId: string
+  title: string
+  description?: string | null
+  streamPath: string
+  streamKeyHash: string
+  browserStreamKeyHash?: string | null
+  hlsEgressId?: string | null
+  hlsObjectPrefix?: string | null
+  hlsLivePlaylistKey?: string | null
+  visibility?: $Enums.LiveStreamVisibility
+  enabled?: boolean
+  startedAt?: Date | string | null
+  endedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type LiveStreamUpdateWithoutHlsStorageConnectionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  streamPath?: Prisma.StringFieldUpdateOperationsInput | string
+  streamKeyHash?: Prisma.StringFieldUpdateOperationsInput | string
+  browserStreamKeyHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hlsEgressId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hlsObjectPrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hlsLivePlaylistKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  visibility?: Prisma.EnumLiveStreamVisibilityFieldUpdateOperationsInput | $Enums.LiveStreamVisibility
+  enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  channel?: Prisma.ChannelUpdateOneRequiredWithoutLiveStreamsNestedInput
+  relays?: Prisma.LiveRelayUpdateManyWithoutLiveStreamNestedInput
+  invites?: Prisma.LiveStreamInviteUpdateManyWithoutStreamNestedInput
+}
+
+export type LiveStreamUncheckedUpdateWithoutHlsStorageConnectionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  channelId?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  streamPath?: Prisma.StringFieldUpdateOperationsInput | string
+  streamKeyHash?: Prisma.StringFieldUpdateOperationsInput | string
+  browserStreamKeyHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hlsEgressId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hlsObjectPrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hlsLivePlaylistKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  visibility?: Prisma.EnumLiveStreamVisibilityFieldUpdateOperationsInput | $Enums.LiveStreamVisibility
+  enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  relays?: Prisma.LiveRelayUncheckedUpdateManyWithoutLiveStreamNestedInput
+  invites?: Prisma.LiveStreamInviteUncheckedUpdateManyWithoutStreamNestedInput
+}
+
+export type LiveStreamUncheckedUpdateManyWithoutHlsStorageConnectionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  channelId?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  streamPath?: Prisma.StringFieldUpdateOperationsInput | string
+  streamKeyHash?: Prisma.StringFieldUpdateOperationsInput | string
+  browserStreamKeyHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hlsEgressId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hlsObjectPrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hlsLivePlaylistKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   visibility?: Prisma.EnumLiveStreamVisibilityFieldUpdateOperationsInput | $Enums.LiveStreamVisibility
   enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -945,6 +1285,10 @@ export type LiveStreamSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   streamPath?: boolean
   streamKeyHash?: boolean
   browserStreamKeyHash?: boolean
+  hlsEgressId?: boolean
+  hlsStorageConnectionId?: boolean
+  hlsObjectPrefix?: boolean
+  hlsLivePlaylistKey?: boolean
   visibility?: boolean
   enabled?: boolean
   startedAt?: boolean
@@ -952,6 +1296,7 @@ export type LiveStreamSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   createdAt?: boolean
   updatedAt?: boolean
   channel?: boolean | Prisma.ChannelDefaultArgs<ExtArgs>
+  hlsStorageConnection?: boolean | Prisma.LiveStream$hlsStorageConnectionArgs<ExtArgs>
   relays?: boolean | Prisma.LiveStream$relaysArgs<ExtArgs>
   invites?: boolean | Prisma.LiveStream$invitesArgs<ExtArgs>
   _count?: boolean | Prisma.LiveStreamCountOutputTypeDefaultArgs<ExtArgs>
@@ -965,6 +1310,10 @@ export type LiveStreamSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   streamPath?: boolean
   streamKeyHash?: boolean
   browserStreamKeyHash?: boolean
+  hlsEgressId?: boolean
+  hlsStorageConnectionId?: boolean
+  hlsObjectPrefix?: boolean
+  hlsLivePlaylistKey?: boolean
   visibility?: boolean
   enabled?: boolean
   startedAt?: boolean
@@ -972,6 +1321,7 @@ export type LiveStreamSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   createdAt?: boolean
   updatedAt?: boolean
   channel?: boolean | Prisma.ChannelDefaultArgs<ExtArgs>
+  hlsStorageConnection?: boolean | Prisma.LiveStream$hlsStorageConnectionArgs<ExtArgs>
 }, ExtArgs["result"]["liveStream"]>
 
 export type LiveStreamSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -982,6 +1332,10 @@ export type LiveStreamSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   streamPath?: boolean
   streamKeyHash?: boolean
   browserStreamKeyHash?: boolean
+  hlsEgressId?: boolean
+  hlsStorageConnectionId?: boolean
+  hlsObjectPrefix?: boolean
+  hlsLivePlaylistKey?: boolean
   visibility?: boolean
   enabled?: boolean
   startedAt?: boolean
@@ -989,6 +1343,7 @@ export type LiveStreamSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   createdAt?: boolean
   updatedAt?: boolean
   channel?: boolean | Prisma.ChannelDefaultArgs<ExtArgs>
+  hlsStorageConnection?: boolean | Prisma.LiveStream$hlsStorageConnectionArgs<ExtArgs>
 }, ExtArgs["result"]["liveStream"]>
 
 export type LiveStreamSelectScalar = {
@@ -999,6 +1354,10 @@ export type LiveStreamSelectScalar = {
   streamPath?: boolean
   streamKeyHash?: boolean
   browserStreamKeyHash?: boolean
+  hlsEgressId?: boolean
+  hlsStorageConnectionId?: boolean
+  hlsObjectPrefix?: boolean
+  hlsLivePlaylistKey?: boolean
   visibility?: boolean
   enabled?: boolean
   startedAt?: boolean
@@ -1007,24 +1366,28 @@ export type LiveStreamSelectScalar = {
   updatedAt?: boolean
 }
 
-export type LiveStreamOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "channelId" | "title" | "description" | "streamPath" | "streamKeyHash" | "browserStreamKeyHash" | "visibility" | "enabled" | "startedAt" | "endedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["liveStream"]>
+export type LiveStreamOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "channelId" | "title" | "description" | "streamPath" | "streamKeyHash" | "browserStreamKeyHash" | "hlsEgressId" | "hlsStorageConnectionId" | "hlsObjectPrefix" | "hlsLivePlaylistKey" | "visibility" | "enabled" | "startedAt" | "endedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["liveStream"]>
 export type LiveStreamInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   channel?: boolean | Prisma.ChannelDefaultArgs<ExtArgs>
+  hlsStorageConnection?: boolean | Prisma.LiveStream$hlsStorageConnectionArgs<ExtArgs>
   relays?: boolean | Prisma.LiveStream$relaysArgs<ExtArgs>
   invites?: boolean | Prisma.LiveStream$invitesArgs<ExtArgs>
   _count?: boolean | Prisma.LiveStreamCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type LiveStreamIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   channel?: boolean | Prisma.ChannelDefaultArgs<ExtArgs>
+  hlsStorageConnection?: boolean | Prisma.LiveStream$hlsStorageConnectionArgs<ExtArgs>
 }
 export type LiveStreamIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   channel?: boolean | Prisma.ChannelDefaultArgs<ExtArgs>
+  hlsStorageConnection?: boolean | Prisma.LiveStream$hlsStorageConnectionArgs<ExtArgs>
 }
 
 export type $LiveStreamPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "LiveStream"
   objects: {
     channel: Prisma.$ChannelPayload<ExtArgs>
+    hlsStorageConnection: Prisma.$StorageConnectionPayload<ExtArgs> | null
     relays: Prisma.$LiveRelayPayload<ExtArgs>[]
     invites: Prisma.$LiveStreamInvitePayload<ExtArgs>[]
   }
@@ -1036,6 +1399,10 @@ export type $LiveStreamPayload<ExtArgs extends runtime.Types.Extensions.Internal
     streamPath: string
     streamKeyHash: string
     browserStreamKeyHash: string | null
+    hlsEgressId: string | null
+    hlsStorageConnectionId: string | null
+    hlsObjectPrefix: string | null
+    hlsLivePlaylistKey: string | null
     visibility: $Enums.LiveStreamVisibility
     enabled: boolean
     startedAt: Date | null
@@ -1437,6 +1804,7 @@ readonly fields: LiveStreamFieldRefs;
 export interface Prisma__LiveStreamClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   channel<T extends Prisma.ChannelDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ChannelDefaultArgs<ExtArgs>>): Prisma.Prisma__ChannelClient<runtime.Types.Result.GetResult<Prisma.$ChannelPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  hlsStorageConnection<T extends Prisma.LiveStream$hlsStorageConnectionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.LiveStream$hlsStorageConnectionArgs<ExtArgs>>): Prisma.Prisma__StorageConnectionClient<runtime.Types.Result.GetResult<Prisma.$StorageConnectionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   relays<T extends Prisma.LiveStream$relaysArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.LiveStream$relaysArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LiveRelayPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   invites<T extends Prisma.LiveStream$invitesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.LiveStream$invitesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LiveStreamInvitePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -1475,6 +1843,10 @@ export interface LiveStreamFieldRefs {
   readonly streamPath: Prisma.FieldRef<"LiveStream", 'String'>
   readonly streamKeyHash: Prisma.FieldRef<"LiveStream", 'String'>
   readonly browserStreamKeyHash: Prisma.FieldRef<"LiveStream", 'String'>
+  readonly hlsEgressId: Prisma.FieldRef<"LiveStream", 'String'>
+  readonly hlsStorageConnectionId: Prisma.FieldRef<"LiveStream", 'String'>
+  readonly hlsObjectPrefix: Prisma.FieldRef<"LiveStream", 'String'>
+  readonly hlsLivePlaylistKey: Prisma.FieldRef<"LiveStream", 'String'>
   readonly visibility: Prisma.FieldRef<"LiveStream", 'LiveStreamVisibility'>
   readonly enabled: Prisma.FieldRef<"LiveStream", 'Boolean'>
   readonly startedAt: Prisma.FieldRef<"LiveStream", 'DateTime'>
@@ -1874,6 +2246,25 @@ export type LiveStreamDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * Limit how many LiveStreams to delete.
    */
   limit?: number
+}
+
+/**
+ * LiveStream.hlsStorageConnection
+ */
+export type LiveStream$hlsStorageConnectionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StorageConnection
+   */
+  select?: Prisma.StorageConnectionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StorageConnection
+   */
+  omit?: Prisma.StorageConnectionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StorageConnectionInclude<ExtArgs> | null
+  where?: Prisma.StorageConnectionWhereInput
 }
 
 /**

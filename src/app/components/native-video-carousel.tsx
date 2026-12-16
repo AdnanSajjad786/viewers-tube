@@ -43,6 +43,7 @@ export default function NativeVideoCarousel({
     if (selectedIndex >= 0) setActive(selectedIndex);
   }
 
+
   function move(direction: number, restoreFocus = false) {
     if (videos.length === 0) return;
     if (restoreFocus) restoreActiveCardFocusRef.current = true;
@@ -60,7 +61,7 @@ export default function NativeVideoCarousel({
   }
 
   return (
-    <section className="native-library">
+    <section id="native-library" className="native-library">
       <div className="native-library-heading">
         <div>
           <div className="native-eyebrow">VIEWERS TUBE ORIGINAL LIBRARY</div>

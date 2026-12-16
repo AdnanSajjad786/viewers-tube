@@ -266,6 +266,7 @@ export type StorageConnectionWhereInput = {
   videos?: Prisma.VideoListRelationFilter
   podcastEpisodes?: Prisma.PodcastEpisodeListRelationFilter
   aiChatAttachments?: Prisma.AIChatAttachmentListRelationFilter
+  liveHlsStreams?: Prisma.LiveStreamListRelationFilter
 }
 
 export type StorageConnectionOrderByWithRelationInput = {
@@ -288,6 +289,7 @@ export type StorageConnectionOrderByWithRelationInput = {
   videos?: Prisma.VideoOrderByRelationAggregateInput
   podcastEpisodes?: Prisma.PodcastEpisodeOrderByRelationAggregateInput
   aiChatAttachments?: Prisma.AIChatAttachmentOrderByRelationAggregateInput
+  liveHlsStreams?: Prisma.LiveStreamOrderByRelationAggregateInput
 }
 
 export type StorageConnectionWhereUniqueInput = Prisma.AtLeast<{
@@ -313,6 +315,7 @@ export type StorageConnectionWhereUniqueInput = Prisma.AtLeast<{
   videos?: Prisma.VideoListRelationFilter
   podcastEpisodes?: Prisma.PodcastEpisodeListRelationFilter
   aiChatAttachments?: Prisma.AIChatAttachmentListRelationFilter
+  liveHlsStreams?: Prisma.LiveStreamListRelationFilter
 }, "id">
 
 export type StorageConnectionOrderByWithAggregationInput = {
@@ -376,6 +379,7 @@ export type StorageConnectionCreateInput = {
   videos?: Prisma.VideoCreateNestedManyWithoutStorageConnectionInput
   podcastEpisodes?: Prisma.PodcastEpisodeCreateNestedManyWithoutStorageConnectionInput
   aiChatAttachments?: Prisma.AIChatAttachmentCreateNestedManyWithoutStorageConnectionInput
+  liveHlsStreams?: Prisma.LiveStreamCreateNestedManyWithoutHlsStorageConnectionInput
 }
 
 export type StorageConnectionUncheckedCreateInput = {
@@ -397,6 +401,7 @@ export type StorageConnectionUncheckedCreateInput = {
   videos?: Prisma.VideoUncheckedCreateNestedManyWithoutStorageConnectionInput
   podcastEpisodes?: Prisma.PodcastEpisodeUncheckedCreateNestedManyWithoutStorageConnectionInput
   aiChatAttachments?: Prisma.AIChatAttachmentUncheckedCreateNestedManyWithoutStorageConnectionInput
+  liveHlsStreams?: Prisma.LiveStreamUncheckedCreateNestedManyWithoutHlsStorageConnectionInput
 }
 
 export type StorageConnectionUpdateInput = {
@@ -418,6 +423,7 @@ export type StorageConnectionUpdateInput = {
   videos?: Prisma.VideoUpdateManyWithoutStorageConnectionNestedInput
   podcastEpisodes?: Prisma.PodcastEpisodeUpdateManyWithoutStorageConnectionNestedInput
   aiChatAttachments?: Prisma.AIChatAttachmentUpdateManyWithoutStorageConnectionNestedInput
+  liveHlsStreams?: Prisma.LiveStreamUpdateManyWithoutHlsStorageConnectionNestedInput
 }
 
 export type StorageConnectionUncheckedUpdateInput = {
@@ -439,6 +445,7 @@ export type StorageConnectionUncheckedUpdateInput = {
   videos?: Prisma.VideoUncheckedUpdateManyWithoutStorageConnectionNestedInput
   podcastEpisodes?: Prisma.PodcastEpisodeUncheckedUpdateManyWithoutStorageConnectionNestedInput
   aiChatAttachments?: Prisma.AIChatAttachmentUncheckedUpdateManyWithoutStorageConnectionNestedInput
+  liveHlsStreams?: Prisma.LiveStreamUncheckedUpdateManyWithoutHlsStorageConnectionNestedInput
 }
 
 export type StorageConnectionCreateManyInput = {
@@ -644,6 +651,22 @@ export type StorageConnectionUpdateOneWithoutVideosNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.StorageConnectionUpdateToOneWithWhereWithoutVideosInput, Prisma.StorageConnectionUpdateWithoutVideosInput>, Prisma.StorageConnectionUncheckedUpdateWithoutVideosInput>
 }
 
+export type StorageConnectionCreateNestedOneWithoutLiveHlsStreamsInput = {
+  create?: Prisma.XOR<Prisma.StorageConnectionCreateWithoutLiveHlsStreamsInput, Prisma.StorageConnectionUncheckedCreateWithoutLiveHlsStreamsInput>
+  connectOrCreate?: Prisma.StorageConnectionCreateOrConnectWithoutLiveHlsStreamsInput
+  connect?: Prisma.StorageConnectionWhereUniqueInput
+}
+
+export type StorageConnectionUpdateOneWithoutLiveHlsStreamsNestedInput = {
+  create?: Prisma.XOR<Prisma.StorageConnectionCreateWithoutLiveHlsStreamsInput, Prisma.StorageConnectionUncheckedCreateWithoutLiveHlsStreamsInput>
+  connectOrCreate?: Prisma.StorageConnectionCreateOrConnectWithoutLiveHlsStreamsInput
+  upsert?: Prisma.StorageConnectionUpsertWithoutLiveHlsStreamsInput
+  disconnect?: Prisma.StorageConnectionWhereInput | boolean
+  delete?: Prisma.StorageConnectionWhereInput | boolean
+  connect?: Prisma.StorageConnectionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.StorageConnectionUpdateToOneWithWhereWithoutLiveHlsStreamsInput, Prisma.StorageConnectionUpdateWithoutLiveHlsStreamsInput>, Prisma.StorageConnectionUncheckedUpdateWithoutLiveHlsStreamsInput>
+}
+
 export type StorageConnectionCreateNestedOneWithoutPodcastEpisodesInput = {
   create?: Prisma.XOR<Prisma.StorageConnectionCreateWithoutPodcastEpisodesInput, Prisma.StorageConnectionUncheckedCreateWithoutPodcastEpisodesInput>
   connectOrCreate?: Prisma.StorageConnectionCreateOrConnectWithoutPodcastEpisodesInput
@@ -676,6 +699,7 @@ export type StorageConnectionCreateWithoutOwnerInput = {
   videos?: Prisma.VideoCreateNestedManyWithoutStorageConnectionInput
   podcastEpisodes?: Prisma.PodcastEpisodeCreateNestedManyWithoutStorageConnectionInput
   aiChatAttachments?: Prisma.AIChatAttachmentCreateNestedManyWithoutStorageConnectionInput
+  liveHlsStreams?: Prisma.LiveStreamCreateNestedManyWithoutHlsStorageConnectionInput
 }
 
 export type StorageConnectionUncheckedCreateWithoutOwnerInput = {
@@ -696,6 +720,7 @@ export type StorageConnectionUncheckedCreateWithoutOwnerInput = {
   videos?: Prisma.VideoUncheckedCreateNestedManyWithoutStorageConnectionInput
   podcastEpisodes?: Prisma.PodcastEpisodeUncheckedCreateNestedManyWithoutStorageConnectionInput
   aiChatAttachments?: Prisma.AIChatAttachmentUncheckedCreateNestedManyWithoutStorageConnectionInput
+  liveHlsStreams?: Prisma.LiveStreamUncheckedCreateNestedManyWithoutHlsStorageConnectionInput
 }
 
 export type StorageConnectionCreateOrConnectWithoutOwnerInput = {
@@ -763,6 +788,7 @@ export type StorageConnectionCreateWithoutAiChatAttachmentsInput = {
   owner: Prisma.UserCreateNestedOneWithoutStorageConnectionsInput
   videos?: Prisma.VideoCreateNestedManyWithoutStorageConnectionInput
   podcastEpisodes?: Prisma.PodcastEpisodeCreateNestedManyWithoutStorageConnectionInput
+  liveHlsStreams?: Prisma.LiveStreamCreateNestedManyWithoutHlsStorageConnectionInput
 }
 
 export type StorageConnectionUncheckedCreateWithoutAiChatAttachmentsInput = {
@@ -783,6 +809,7 @@ export type StorageConnectionUncheckedCreateWithoutAiChatAttachmentsInput = {
   updatedAt?: Date | string
   videos?: Prisma.VideoUncheckedCreateNestedManyWithoutStorageConnectionInput
   podcastEpisodes?: Prisma.PodcastEpisodeUncheckedCreateNestedManyWithoutStorageConnectionInput
+  liveHlsStreams?: Prisma.LiveStreamUncheckedCreateNestedManyWithoutHlsStorageConnectionInput
 }
 
 export type StorageConnectionCreateOrConnectWithoutAiChatAttachmentsInput = {
@@ -819,6 +846,7 @@ export type StorageConnectionUpdateWithoutAiChatAttachmentsInput = {
   owner?: Prisma.UserUpdateOneRequiredWithoutStorageConnectionsNestedInput
   videos?: Prisma.VideoUpdateManyWithoutStorageConnectionNestedInput
   podcastEpisodes?: Prisma.PodcastEpisodeUpdateManyWithoutStorageConnectionNestedInput
+  liveHlsStreams?: Prisma.LiveStreamUpdateManyWithoutHlsStorageConnectionNestedInput
 }
 
 export type StorageConnectionUncheckedUpdateWithoutAiChatAttachmentsInput = {
@@ -839,6 +867,7 @@ export type StorageConnectionUncheckedUpdateWithoutAiChatAttachmentsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   videos?: Prisma.VideoUncheckedUpdateManyWithoutStorageConnectionNestedInput
   podcastEpisodes?: Prisma.PodcastEpisodeUncheckedUpdateManyWithoutStorageConnectionNestedInput
+  liveHlsStreams?: Prisma.LiveStreamUncheckedUpdateManyWithoutHlsStorageConnectionNestedInput
 }
 
 export type StorageConnectionCreateWithoutVideosInput = {
@@ -859,6 +888,7 @@ export type StorageConnectionCreateWithoutVideosInput = {
   owner: Prisma.UserCreateNestedOneWithoutStorageConnectionsInput
   podcastEpisodes?: Prisma.PodcastEpisodeCreateNestedManyWithoutStorageConnectionInput
   aiChatAttachments?: Prisma.AIChatAttachmentCreateNestedManyWithoutStorageConnectionInput
+  liveHlsStreams?: Prisma.LiveStreamCreateNestedManyWithoutHlsStorageConnectionInput
 }
 
 export type StorageConnectionUncheckedCreateWithoutVideosInput = {
@@ -879,6 +909,7 @@ export type StorageConnectionUncheckedCreateWithoutVideosInput = {
   updatedAt?: Date | string
   podcastEpisodes?: Prisma.PodcastEpisodeUncheckedCreateNestedManyWithoutStorageConnectionInput
   aiChatAttachments?: Prisma.AIChatAttachmentUncheckedCreateNestedManyWithoutStorageConnectionInput
+  liveHlsStreams?: Prisma.LiveStreamUncheckedCreateNestedManyWithoutHlsStorageConnectionInput
 }
 
 export type StorageConnectionCreateOrConnectWithoutVideosInput = {
@@ -915,6 +946,7 @@ export type StorageConnectionUpdateWithoutVideosInput = {
   owner?: Prisma.UserUpdateOneRequiredWithoutStorageConnectionsNestedInput
   podcastEpisodes?: Prisma.PodcastEpisodeUpdateManyWithoutStorageConnectionNestedInput
   aiChatAttachments?: Prisma.AIChatAttachmentUpdateManyWithoutStorageConnectionNestedInput
+  liveHlsStreams?: Prisma.LiveStreamUpdateManyWithoutHlsStorageConnectionNestedInput
 }
 
 export type StorageConnectionUncheckedUpdateWithoutVideosInput = {
@@ -933,6 +965,107 @@ export type StorageConnectionUncheckedUpdateWithoutVideosInput = {
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  podcastEpisodes?: Prisma.PodcastEpisodeUncheckedUpdateManyWithoutStorageConnectionNestedInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedUpdateManyWithoutStorageConnectionNestedInput
+  liveHlsStreams?: Prisma.LiveStreamUncheckedUpdateManyWithoutHlsStorageConnectionNestedInput
+}
+
+export type StorageConnectionCreateWithoutLiveHlsStreamsInput = {
+  id?: string
+  provider?: string
+  region: string
+  bucketName: string
+  endpoint: string
+  keyId: string
+  encryptedApplicationKey: string
+  prefix?: string
+  label?: string | null
+  isDefault?: boolean
+  status?: $Enums.StorageConnectionStatus
+  verifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  owner: Prisma.UserCreateNestedOneWithoutStorageConnectionsInput
+  videos?: Prisma.VideoCreateNestedManyWithoutStorageConnectionInput
+  podcastEpisodes?: Prisma.PodcastEpisodeCreateNestedManyWithoutStorageConnectionInput
+  aiChatAttachments?: Prisma.AIChatAttachmentCreateNestedManyWithoutStorageConnectionInput
+}
+
+export type StorageConnectionUncheckedCreateWithoutLiveHlsStreamsInput = {
+  id?: string
+  userId: string
+  provider?: string
+  region: string
+  bucketName: string
+  endpoint: string
+  keyId: string
+  encryptedApplicationKey: string
+  prefix?: string
+  label?: string | null
+  isDefault?: boolean
+  status?: $Enums.StorageConnectionStatus
+  verifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  videos?: Prisma.VideoUncheckedCreateNestedManyWithoutStorageConnectionInput
+  podcastEpisodes?: Prisma.PodcastEpisodeUncheckedCreateNestedManyWithoutStorageConnectionInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUncheckedCreateNestedManyWithoutStorageConnectionInput
+}
+
+export type StorageConnectionCreateOrConnectWithoutLiveHlsStreamsInput = {
+  where: Prisma.StorageConnectionWhereUniqueInput
+  create: Prisma.XOR<Prisma.StorageConnectionCreateWithoutLiveHlsStreamsInput, Prisma.StorageConnectionUncheckedCreateWithoutLiveHlsStreamsInput>
+}
+
+export type StorageConnectionUpsertWithoutLiveHlsStreamsInput = {
+  update: Prisma.XOR<Prisma.StorageConnectionUpdateWithoutLiveHlsStreamsInput, Prisma.StorageConnectionUncheckedUpdateWithoutLiveHlsStreamsInput>
+  create: Prisma.XOR<Prisma.StorageConnectionCreateWithoutLiveHlsStreamsInput, Prisma.StorageConnectionUncheckedCreateWithoutLiveHlsStreamsInput>
+  where?: Prisma.StorageConnectionWhereInput
+}
+
+export type StorageConnectionUpdateToOneWithWhereWithoutLiveHlsStreamsInput = {
+  where?: Prisma.StorageConnectionWhereInput
+  data: Prisma.XOR<Prisma.StorageConnectionUpdateWithoutLiveHlsStreamsInput, Prisma.StorageConnectionUncheckedUpdateWithoutLiveHlsStreamsInput>
+}
+
+export type StorageConnectionUpdateWithoutLiveHlsStreamsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  provider?: Prisma.StringFieldUpdateOperationsInput | string
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  bucketName?: Prisma.StringFieldUpdateOperationsInput | string
+  endpoint?: Prisma.StringFieldUpdateOperationsInput | string
+  keyId?: Prisma.StringFieldUpdateOperationsInput | string
+  encryptedApplicationKey?: Prisma.StringFieldUpdateOperationsInput | string
+  prefix?: Prisma.StringFieldUpdateOperationsInput | string
+  label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumStorageConnectionStatusFieldUpdateOperationsInput | $Enums.StorageConnectionStatus
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  owner?: Prisma.UserUpdateOneRequiredWithoutStorageConnectionsNestedInput
+  videos?: Prisma.VideoUpdateManyWithoutStorageConnectionNestedInput
+  podcastEpisodes?: Prisma.PodcastEpisodeUpdateManyWithoutStorageConnectionNestedInput
+  aiChatAttachments?: Prisma.AIChatAttachmentUpdateManyWithoutStorageConnectionNestedInput
+}
+
+export type StorageConnectionUncheckedUpdateWithoutLiveHlsStreamsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  provider?: Prisma.StringFieldUpdateOperationsInput | string
+  region?: Prisma.StringFieldUpdateOperationsInput | string
+  bucketName?: Prisma.StringFieldUpdateOperationsInput | string
+  endpoint?: Prisma.StringFieldUpdateOperationsInput | string
+  keyId?: Prisma.StringFieldUpdateOperationsInput | string
+  encryptedApplicationKey?: Prisma.StringFieldUpdateOperationsInput | string
+  prefix?: Prisma.StringFieldUpdateOperationsInput | string
+  label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumStorageConnectionStatusFieldUpdateOperationsInput | $Enums.StorageConnectionStatus
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  videos?: Prisma.VideoUncheckedUpdateManyWithoutStorageConnectionNestedInput
   podcastEpisodes?: Prisma.PodcastEpisodeUncheckedUpdateManyWithoutStorageConnectionNestedInput
   aiChatAttachments?: Prisma.AIChatAttachmentUncheckedUpdateManyWithoutStorageConnectionNestedInput
 }
@@ -955,6 +1088,7 @@ export type StorageConnectionCreateWithoutPodcastEpisodesInput = {
   owner: Prisma.UserCreateNestedOneWithoutStorageConnectionsInput
   videos?: Prisma.VideoCreateNestedManyWithoutStorageConnectionInput
   aiChatAttachments?: Prisma.AIChatAttachmentCreateNestedManyWithoutStorageConnectionInput
+  liveHlsStreams?: Prisma.LiveStreamCreateNestedManyWithoutHlsStorageConnectionInput
 }
 
 export type StorageConnectionUncheckedCreateWithoutPodcastEpisodesInput = {
@@ -975,6 +1109,7 @@ export type StorageConnectionUncheckedCreateWithoutPodcastEpisodesInput = {
   updatedAt?: Date | string
   videos?: Prisma.VideoUncheckedCreateNestedManyWithoutStorageConnectionInput
   aiChatAttachments?: Prisma.AIChatAttachmentUncheckedCreateNestedManyWithoutStorageConnectionInput
+  liveHlsStreams?: Prisma.LiveStreamUncheckedCreateNestedManyWithoutHlsStorageConnectionInput
 }
 
 export type StorageConnectionCreateOrConnectWithoutPodcastEpisodesInput = {
@@ -1011,6 +1146,7 @@ export type StorageConnectionUpdateWithoutPodcastEpisodesInput = {
   owner?: Prisma.UserUpdateOneRequiredWithoutStorageConnectionsNestedInput
   videos?: Prisma.VideoUpdateManyWithoutStorageConnectionNestedInput
   aiChatAttachments?: Prisma.AIChatAttachmentUpdateManyWithoutStorageConnectionNestedInput
+  liveHlsStreams?: Prisma.LiveStreamUpdateManyWithoutHlsStorageConnectionNestedInput
 }
 
 export type StorageConnectionUncheckedUpdateWithoutPodcastEpisodesInput = {
@@ -1031,6 +1167,7 @@ export type StorageConnectionUncheckedUpdateWithoutPodcastEpisodesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   videos?: Prisma.VideoUncheckedUpdateManyWithoutStorageConnectionNestedInput
   aiChatAttachments?: Prisma.AIChatAttachmentUncheckedUpdateManyWithoutStorageConnectionNestedInput
+  liveHlsStreams?: Prisma.LiveStreamUncheckedUpdateManyWithoutHlsStorageConnectionNestedInput
 }
 
 export type StorageConnectionCreateManyOwnerInput = {
@@ -1068,6 +1205,7 @@ export type StorageConnectionUpdateWithoutOwnerInput = {
   videos?: Prisma.VideoUpdateManyWithoutStorageConnectionNestedInput
   podcastEpisodes?: Prisma.PodcastEpisodeUpdateManyWithoutStorageConnectionNestedInput
   aiChatAttachments?: Prisma.AIChatAttachmentUpdateManyWithoutStorageConnectionNestedInput
+  liveHlsStreams?: Prisma.LiveStreamUpdateManyWithoutHlsStorageConnectionNestedInput
 }
 
 export type StorageConnectionUncheckedUpdateWithoutOwnerInput = {
@@ -1088,6 +1226,7 @@ export type StorageConnectionUncheckedUpdateWithoutOwnerInput = {
   videos?: Prisma.VideoUncheckedUpdateManyWithoutStorageConnectionNestedInput
   podcastEpisodes?: Prisma.PodcastEpisodeUncheckedUpdateManyWithoutStorageConnectionNestedInput
   aiChatAttachments?: Prisma.AIChatAttachmentUncheckedUpdateManyWithoutStorageConnectionNestedInput
+  liveHlsStreams?: Prisma.LiveStreamUncheckedUpdateManyWithoutHlsStorageConnectionNestedInput
 }
 
 export type StorageConnectionUncheckedUpdateManyWithoutOwnerInput = {
@@ -1116,12 +1255,14 @@ export type StorageConnectionCountOutputType = {
   videos: number
   podcastEpisodes: number
   aiChatAttachments: number
+  liveHlsStreams: number
 }
 
 export type StorageConnectionCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   videos?: boolean | StorageConnectionCountOutputTypeCountVideosArgs
   podcastEpisodes?: boolean | StorageConnectionCountOutputTypeCountPodcastEpisodesArgs
   aiChatAttachments?: boolean | StorageConnectionCountOutputTypeCountAiChatAttachmentsArgs
+  liveHlsStreams?: boolean | StorageConnectionCountOutputTypeCountLiveHlsStreamsArgs
 }
 
 /**
@@ -1155,6 +1296,13 @@ export type StorageConnectionCountOutputTypeCountAiChatAttachmentsArgs<ExtArgs e
   where?: Prisma.AIChatAttachmentWhereInput
 }
 
+/**
+ * StorageConnectionCountOutputType without action
+ */
+export type StorageConnectionCountOutputTypeCountLiveHlsStreamsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.LiveStreamWhereInput
+}
+
 
 export type StorageConnectionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1176,6 +1324,7 @@ export type StorageConnectionSelect<ExtArgs extends runtime.Types.Extensions.Int
   videos?: boolean | Prisma.StorageConnection$videosArgs<ExtArgs>
   podcastEpisodes?: boolean | Prisma.StorageConnection$podcastEpisodesArgs<ExtArgs>
   aiChatAttachments?: boolean | Prisma.StorageConnection$aiChatAttachmentsArgs<ExtArgs>
+  liveHlsStreams?: boolean | Prisma.StorageConnection$liveHlsStreamsArgs<ExtArgs>
   _count?: boolean | Prisma.StorageConnectionCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["storageConnection"]>
 
@@ -1241,6 +1390,7 @@ export type StorageConnectionInclude<ExtArgs extends runtime.Types.Extensions.In
   videos?: boolean | Prisma.StorageConnection$videosArgs<ExtArgs>
   podcastEpisodes?: boolean | Prisma.StorageConnection$podcastEpisodesArgs<ExtArgs>
   aiChatAttachments?: boolean | Prisma.StorageConnection$aiChatAttachmentsArgs<ExtArgs>
+  liveHlsStreams?: boolean | Prisma.StorageConnection$liveHlsStreamsArgs<ExtArgs>
   _count?: boolean | Prisma.StorageConnectionCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type StorageConnectionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1257,6 +1407,7 @@ export type $StorageConnectionPayload<ExtArgs extends runtime.Types.Extensions.I
     videos: Prisma.$VideoPayload<ExtArgs>[]
     podcastEpisodes: Prisma.$PodcastEpisodePayload<ExtArgs>[]
     aiChatAttachments: Prisma.$AIChatAttachmentPayload<ExtArgs>[]
+    liveHlsStreams: Prisma.$LiveStreamPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1672,6 +1823,7 @@ export interface Prisma__StorageConnectionClient<T, Null = never, ExtArgs extend
   videos<T extends Prisma.StorageConnection$videosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StorageConnection$videosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VideoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   podcastEpisodes<T extends Prisma.StorageConnection$podcastEpisodesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StorageConnection$podcastEpisodesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PodcastEpisodePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   aiChatAttachments<T extends Prisma.StorageConnection$aiChatAttachmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StorageConnection$aiChatAttachmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AIChatAttachmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  liveHlsStreams<T extends Prisma.StorageConnection$liveHlsStreamsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StorageConnection$liveHlsStreamsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LiveStreamPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2181,6 +2333,30 @@ export type StorageConnection$aiChatAttachmentsArgs<ExtArgs extends runtime.Type
   take?: number
   skip?: number
   distinct?: Prisma.AIChatAttachmentScalarFieldEnum | Prisma.AIChatAttachmentScalarFieldEnum[]
+}
+
+/**
+ * StorageConnection.liveHlsStreams
+ */
+export type StorageConnection$liveHlsStreamsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LiveStream
+   */
+  select?: Prisma.LiveStreamSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the LiveStream
+   */
+  omit?: Prisma.LiveStreamOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LiveStreamInclude<ExtArgs> | null
+  where?: Prisma.LiveStreamWhereInput
+  orderBy?: Prisma.LiveStreamOrderByWithRelationInput | Prisma.LiveStreamOrderByWithRelationInput[]
+  cursor?: Prisma.LiveStreamWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.LiveStreamScalarFieldEnum | Prisma.LiveStreamScalarFieldEnum[]
 }
 
 /**

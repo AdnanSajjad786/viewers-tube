@@ -89,6 +89,15 @@ export default async function AdminDashboardPage() {
           </Link>
         </section>
 
+        <section className="mt-5">
+          <Link href="/admin/ai-knowledge" className="inline-flex rounded-lg border border-sky-300/30 bg-sky-300/10 px-4 py-3 font-semibold text-sky-100 hover:bg-sky-300/20">
+            Cloudflare Worker AI Assistant — Knowledge Manager →
+          </Link>
+          <p className="mt-2 text-xs text-slate-400">
+            Manage approved public knowledge, drafts, version history and assistant synchronization.
+          </p>
+        </section>
+
         <section className="mt-9">
           <h2 className="mb-4 text-lg font-semibold">Platform overview</h2>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

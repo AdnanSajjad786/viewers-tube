@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import { auth } from "@/lib/auth";
 import { isEligibleStudioUserById } from "@/lib/creator-access";
 import { prisma } from "@/lib/prisma";
+import { stopLiveKitHlsEgress } from "@/lib/livekit-egress";
 
 type Context = { params: Promise<{ id: string }> };
 
@@ -45,11 +46,16 @@ export async function DELETE(_request: Request, context: Context) {
       );
     }
 
+    // Stop HLS egress before disabling the stream; credentials remain server-side.
+    if (stream.hlsEgressId) {
+      await stopLiveKitHlsEgress(stream.hlsEgressId);
+    }
+
     // Revoke publishing before disconnecting active publishers.
     await prisma.$transaction([
       prisma.liveStream.update({
         where: { id },
-        data: { enabled: false, endedAt: new Date(), browserStreamKeyHash: null },
+        data: { enabled: false, endedAt: new Date(), browserStreamKeyHash: null, hlsEgressId: null, hlsStorageConnectionId: null, hlsObjectPrefix: null, hlsLivePlaylistKey: null },
       }),
       prisma.liveRelay.updateMany({
         where: { liveStreamId: id },

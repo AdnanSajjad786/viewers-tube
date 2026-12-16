@@ -113,6 +113,7 @@ type SearchParams = {
   embed?: string;
   familyInvite?: string;
   stream?: string;
+  autoplay?: string;
 };
 
 function getPlayer(providerInput: string, idInput: string) {
@@ -313,7 +314,7 @@ export default async function WatchPage({
             </p>
           ) : nativeReady && nativeVideo ? (
             <>
-              <NativeVideoPlayer videoId={nativeVideo.id} />
+              <NativeVideoPlayer videoId={nativeVideo.id} autoplay={params.autoplay === "1"} />
               <p style={{ color: "#aab2c5", lineHeight: 1.6, marginTop: 18 }}>
                 Playing a Viewers Tube video from its creator&apos;s private storage connection.
               </p>

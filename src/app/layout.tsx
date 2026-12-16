@@ -3,6 +3,7 @@ import { SiteNavigation } from "@/components/site-navigation";
 import type { Metadata } from "next";
 import "./globals.css";
 import { ClientErrorReporter } from "@/app/repair-centre/client-error-reporter";
+import { AdnanAIAssistant } from "@/components/adnan-ai-assistant";
 
 const SITE_ORIGIN = "https://web.adnansajjadnew786.workers.dev";
 
@@ -109,6 +110,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           }}
         />
         <ClientErrorReporter /><div className="min-h-screen lg:pl-[var(--vt-sidebar-width,260px)]">{children}</div>      <Suspense fallback={null}><SiteNavigation /></Suspense>
+              <AdnanAIAssistant />
       </body>
     </html>
   );

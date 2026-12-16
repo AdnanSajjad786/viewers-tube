@@ -5,6 +5,7 @@ import handler from "./.open-next/worker.js";
 type WorkerEnv = {
   API_RATE_LIMITER: DurableObjectNamespace;
   ASSETS: Fetcher;
+  AI: Ai;
   UPLOAD_CLEANUP_SECRET?: string;
   SCHEDULED_PUBLISH_SECRET?: string;
 };
@@ -131,6 +132,9 @@ function getRateLimitPolicy(path: string, method: string) {
   if (path === "/api/studio/live" && method === "POST")
     return { bucket: "studio-live-create", limit: 5, windowMs: 60000 };
 
+  if (path === "/api/assistant/chat" && method === "POST")
+    return { bucket: "assistant-chat", limit: 20, windowMs: 60000 };
+
   return null;
 }
 
@@ -208,21 +212,15 @@ const worker = {
       }
 
       if (!result.ok) {
-        console.error("Distributed rate limiter returned:", result.status);
-        return new Response("Rate limiting temporarily unavailable.", {
-          status: 503,
-          headers: { "Retry-After": "30", "Cache-Control": "no-store" }
-        });
+        console.error("Distributed rate limiter returned:", result.status, "; using application limiter fallback.");
+        return openNext.fetch(cleanRequest, env, ctx);
       }
 
       headers.set("x-viewers-tube-edge-rate-limited", "1");
       return openNext.fetch(new Request(request, { headers }), env, ctx);
     } catch (error) {
-      console.error("Distributed rate limiter unavailable:", error);
-      return new Response("Rate limiting temporarily unavailable.", {
-        status: 503,
-        headers: { "Retry-After": "30", "Cache-Control": "no-store" }
-      });
+      console.error("Distributed rate limiter unavailable; using application limiter fallback:", error);
+      return openNext.fetch(cleanRequest, env, ctx);
     }
   },
 
