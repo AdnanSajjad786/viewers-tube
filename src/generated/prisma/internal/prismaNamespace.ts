@@ -450,7 +450,12 @@ export const ModelName = {
   StreamingAgent: 'StreamingAgent',
   StreamingAgentPairingCode: 'StreamingAgentPairingCode',
   YouTubeSearchQuota: 'YouTubeSearchQuota',
-  LiveStreamInvite: 'LiveStreamInvite'
+  LiveStreamInvite: 'LiveStreamInvite',
+  CreatorSocialConnection: 'CreatorSocialConnection',
+  SocialOAuthState: 'SocialOAuthState',
+  SocialPublishJob: 'SocialPublishJob',
+  AssistantKnowledgeEntry: 'AssistantKnowledgeEntry',
+  AssistantKnowledgeVersion: 'AssistantKnowledgeVersion'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -466,7 +471,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "session" | "account" | "verification" | "channel" | "storageConnection" | "aIProviderProfile" | "aIConversation" | "aIMessage" | "aIChatAttachment" | "video" | "videoSubtitle" | "videoChapter" | "externalVideo" | "bookmark" | "videoLike" | "videoReport" | "subscription" | "comment" | "moderationStrike" | "moderationAppeal" | "creatorTermination" | "transcodeJob" | "videoRendition" | "liveStream" | "podcast" | "podcastEpisode" | "promotionAccessRequest" | "promotionCampaign" | "promotionAd" | "promotionPlacement" | "promotionReview" | "promotionCreativeUpload" | "repairAuditEvent" | "workerHeartbeat" | "platformIncident" | "identityRecoveryCode" | "identityRecoverySession" | "identityRecoveryChallenge" | "identityUpdateChallenge" | "identityRecoveryAudit" | "identityRecoveryAttempt" | "engineeringRelease" | "engineeringReleaseGate" | "engineeringGateAttempt" | "watchHistory" | "notification" | "videoPlaybackEvent" | "playlist" | "playlistItem" | "studioWorkspaceItem" | "videoElement" | "videoPublishingEvent" | "twitchConnection" | "twitchManualStreamKey" | "oneStreamConnection" | "liveRelay" | "streamingAgent" | "streamingAgentPairingCode" | "youTubeSearchQuota" | "liveStreamInvite"
+    modelProps: "user" | "session" | "account" | "verification" | "channel" | "storageConnection" | "aIProviderProfile" | "aIConversation" | "aIMessage" | "aIChatAttachment" | "video" | "videoSubtitle" | "videoChapter" | "externalVideo" | "bookmark" | "videoLike" | "videoReport" | "subscription" | "comment" | "moderationStrike" | "moderationAppeal" | "creatorTermination" | "transcodeJob" | "videoRendition" | "liveStream" | "podcast" | "podcastEpisode" | "promotionAccessRequest" | "promotionCampaign" | "promotionAd" | "promotionPlacement" | "promotionReview" | "promotionCreativeUpload" | "repairAuditEvent" | "workerHeartbeat" | "platformIncident" | "identityRecoveryCode" | "identityRecoverySession" | "identityRecoveryChallenge" | "identityUpdateChallenge" | "identityRecoveryAudit" | "identityRecoveryAttempt" | "engineeringRelease" | "engineeringReleaseGate" | "engineeringGateAttempt" | "watchHistory" | "notification" | "videoPlaybackEvent" | "playlist" | "playlistItem" | "studioWorkspaceItem" | "videoElement" | "videoPublishingEvent" | "twitchConnection" | "twitchManualStreamKey" | "oneStreamConnection" | "liveRelay" | "streamingAgent" | "streamingAgentPairingCode" | "youTubeSearchQuota" | "liveStreamInvite" | "creatorSocialConnection" | "socialOAuthState" | "socialPublishJob" | "assistantKnowledgeEntry" | "assistantKnowledgeVersion"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -4984,6 +4989,376 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    CreatorSocialConnection: {
+      payload: Prisma.$CreatorSocialConnectionPayload<ExtArgs>
+      fields: Prisma.CreatorSocialConnectionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CreatorSocialConnectionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreatorSocialConnectionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CreatorSocialConnectionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreatorSocialConnectionPayload>
+        }
+        findFirst: {
+          args: Prisma.CreatorSocialConnectionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreatorSocialConnectionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CreatorSocialConnectionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreatorSocialConnectionPayload>
+        }
+        findMany: {
+          args: Prisma.CreatorSocialConnectionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreatorSocialConnectionPayload>[]
+        }
+        create: {
+          args: Prisma.CreatorSocialConnectionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreatorSocialConnectionPayload>
+        }
+        createMany: {
+          args: Prisma.CreatorSocialConnectionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CreatorSocialConnectionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreatorSocialConnectionPayload>[]
+        }
+        delete: {
+          args: Prisma.CreatorSocialConnectionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreatorSocialConnectionPayload>
+        }
+        update: {
+          args: Prisma.CreatorSocialConnectionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreatorSocialConnectionPayload>
+        }
+        deleteMany: {
+          args: Prisma.CreatorSocialConnectionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CreatorSocialConnectionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CreatorSocialConnectionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreatorSocialConnectionPayload>[]
+        }
+        upsert: {
+          args: Prisma.CreatorSocialConnectionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreatorSocialConnectionPayload>
+        }
+        aggregate: {
+          args: Prisma.CreatorSocialConnectionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCreatorSocialConnection>
+        }
+        groupBy: {
+          args: Prisma.CreatorSocialConnectionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CreatorSocialConnectionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CreatorSocialConnectionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CreatorSocialConnectionCountAggregateOutputType> | number
+        }
+      }
+    }
+    SocialOAuthState: {
+      payload: Prisma.$SocialOAuthStatePayload<ExtArgs>
+      fields: Prisma.SocialOAuthStateFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SocialOAuthStateFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SocialOAuthStatePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SocialOAuthStateFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SocialOAuthStatePayload>
+        }
+        findFirst: {
+          args: Prisma.SocialOAuthStateFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SocialOAuthStatePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SocialOAuthStateFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SocialOAuthStatePayload>
+        }
+        findMany: {
+          args: Prisma.SocialOAuthStateFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SocialOAuthStatePayload>[]
+        }
+        create: {
+          args: Prisma.SocialOAuthStateCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SocialOAuthStatePayload>
+        }
+        createMany: {
+          args: Prisma.SocialOAuthStateCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SocialOAuthStateCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SocialOAuthStatePayload>[]
+        }
+        delete: {
+          args: Prisma.SocialOAuthStateDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SocialOAuthStatePayload>
+        }
+        update: {
+          args: Prisma.SocialOAuthStateUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SocialOAuthStatePayload>
+        }
+        deleteMany: {
+          args: Prisma.SocialOAuthStateDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SocialOAuthStateUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SocialOAuthStateUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SocialOAuthStatePayload>[]
+        }
+        upsert: {
+          args: Prisma.SocialOAuthStateUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SocialOAuthStatePayload>
+        }
+        aggregate: {
+          args: Prisma.SocialOAuthStateAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSocialOAuthState>
+        }
+        groupBy: {
+          args: Prisma.SocialOAuthStateGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SocialOAuthStateGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SocialOAuthStateCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SocialOAuthStateCountAggregateOutputType> | number
+        }
+      }
+    }
+    SocialPublishJob: {
+      payload: Prisma.$SocialPublishJobPayload<ExtArgs>
+      fields: Prisma.SocialPublishJobFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SocialPublishJobFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SocialPublishJobPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SocialPublishJobFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SocialPublishJobPayload>
+        }
+        findFirst: {
+          args: Prisma.SocialPublishJobFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SocialPublishJobPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SocialPublishJobFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SocialPublishJobPayload>
+        }
+        findMany: {
+          args: Prisma.SocialPublishJobFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SocialPublishJobPayload>[]
+        }
+        create: {
+          args: Prisma.SocialPublishJobCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SocialPublishJobPayload>
+        }
+        createMany: {
+          args: Prisma.SocialPublishJobCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SocialPublishJobCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SocialPublishJobPayload>[]
+        }
+        delete: {
+          args: Prisma.SocialPublishJobDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SocialPublishJobPayload>
+        }
+        update: {
+          args: Prisma.SocialPublishJobUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SocialPublishJobPayload>
+        }
+        deleteMany: {
+          args: Prisma.SocialPublishJobDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SocialPublishJobUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SocialPublishJobUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SocialPublishJobPayload>[]
+        }
+        upsert: {
+          args: Prisma.SocialPublishJobUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SocialPublishJobPayload>
+        }
+        aggregate: {
+          args: Prisma.SocialPublishJobAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSocialPublishJob>
+        }
+        groupBy: {
+          args: Prisma.SocialPublishJobGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SocialPublishJobGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SocialPublishJobCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SocialPublishJobCountAggregateOutputType> | number
+        }
+      }
+    }
+    AssistantKnowledgeEntry: {
+      payload: Prisma.$AssistantKnowledgeEntryPayload<ExtArgs>
+      fields: Prisma.AssistantKnowledgeEntryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AssistantKnowledgeEntryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AssistantKnowledgeEntryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AssistantKnowledgeEntryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AssistantKnowledgeEntryPayload>
+        }
+        findFirst: {
+          args: Prisma.AssistantKnowledgeEntryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AssistantKnowledgeEntryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AssistantKnowledgeEntryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AssistantKnowledgeEntryPayload>
+        }
+        findMany: {
+          args: Prisma.AssistantKnowledgeEntryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AssistantKnowledgeEntryPayload>[]
+        }
+        create: {
+          args: Prisma.AssistantKnowledgeEntryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AssistantKnowledgeEntryPayload>
+        }
+        createMany: {
+          args: Prisma.AssistantKnowledgeEntryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AssistantKnowledgeEntryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AssistantKnowledgeEntryPayload>[]
+        }
+        delete: {
+          args: Prisma.AssistantKnowledgeEntryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AssistantKnowledgeEntryPayload>
+        }
+        update: {
+          args: Prisma.AssistantKnowledgeEntryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AssistantKnowledgeEntryPayload>
+        }
+        deleteMany: {
+          args: Prisma.AssistantKnowledgeEntryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AssistantKnowledgeEntryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AssistantKnowledgeEntryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AssistantKnowledgeEntryPayload>[]
+        }
+        upsert: {
+          args: Prisma.AssistantKnowledgeEntryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AssistantKnowledgeEntryPayload>
+        }
+        aggregate: {
+          args: Prisma.AssistantKnowledgeEntryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAssistantKnowledgeEntry>
+        }
+        groupBy: {
+          args: Prisma.AssistantKnowledgeEntryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AssistantKnowledgeEntryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AssistantKnowledgeEntryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AssistantKnowledgeEntryCountAggregateOutputType> | number
+        }
+      }
+    }
+    AssistantKnowledgeVersion: {
+      payload: Prisma.$AssistantKnowledgeVersionPayload<ExtArgs>
+      fields: Prisma.AssistantKnowledgeVersionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AssistantKnowledgeVersionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AssistantKnowledgeVersionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AssistantKnowledgeVersionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AssistantKnowledgeVersionPayload>
+        }
+        findFirst: {
+          args: Prisma.AssistantKnowledgeVersionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AssistantKnowledgeVersionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AssistantKnowledgeVersionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AssistantKnowledgeVersionPayload>
+        }
+        findMany: {
+          args: Prisma.AssistantKnowledgeVersionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AssistantKnowledgeVersionPayload>[]
+        }
+        create: {
+          args: Prisma.AssistantKnowledgeVersionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AssistantKnowledgeVersionPayload>
+        }
+        createMany: {
+          args: Prisma.AssistantKnowledgeVersionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AssistantKnowledgeVersionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AssistantKnowledgeVersionPayload>[]
+        }
+        delete: {
+          args: Prisma.AssistantKnowledgeVersionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AssistantKnowledgeVersionPayload>
+        }
+        update: {
+          args: Prisma.AssistantKnowledgeVersionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AssistantKnowledgeVersionPayload>
+        }
+        deleteMany: {
+          args: Prisma.AssistantKnowledgeVersionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AssistantKnowledgeVersionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AssistantKnowledgeVersionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AssistantKnowledgeVersionPayload>[]
+        }
+        upsert: {
+          args: Prisma.AssistantKnowledgeVersionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AssistantKnowledgeVersionPayload>
+        }
+        aggregate: {
+          args: Prisma.AssistantKnowledgeVersionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAssistantKnowledgeVersion>
+        }
+        groupBy: {
+          args: Prisma.AssistantKnowledgeVersionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AssistantKnowledgeVersionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AssistantKnowledgeVersionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AssistantKnowledgeVersionCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -6020,6 +6395,100 @@ export const LiveStreamInviteScalarFieldEnum = {
 export type LiveStreamInviteScalarFieldEnum = (typeof LiveStreamInviteScalarFieldEnum)[keyof typeof LiveStreamInviteScalarFieldEnum]
 
 
+export const CreatorSocialConnectionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  provider: 'provider',
+  providerAccountId: 'providerAccountId',
+  providerUserId: 'providerUserId',
+  displayName: 'displayName',
+  destinationMetadataEncrypted: 'destinationMetadataEncrypted',
+  accessTokenEncrypted: 'accessTokenEncrypted',
+  refreshTokenEncrypted: 'refreshTokenEncrypted',
+  scopes: 'scopes',
+  status: 'status',
+  accessTokenExpiresAt: 'accessTokenExpiresAt',
+  refreshTokenExpiresAt: 'refreshTokenExpiresAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CreatorSocialConnectionScalarFieldEnum = (typeof CreatorSocialConnectionScalarFieldEnum)[keyof typeof CreatorSocialConnectionScalarFieldEnum]
+
+
+export const SocialOAuthStateScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  provider: 'provider',
+  stateHash: 'stateHash',
+  codeVerifierEncrypted: 'codeVerifierEncrypted',
+  expiresAt: 'expiresAt',
+  consumedAt: 'consumedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type SocialOAuthStateScalarFieldEnum = (typeof SocialOAuthStateScalarFieldEnum)[keyof typeof SocialOAuthStateScalarFieldEnum]
+
+
+export const SocialPublishJobScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  videoId: 'videoId',
+  provider: 'provider',
+  connectionId: 'connectionId',
+  destinationId: 'destinationId',
+  destinationType: 'destinationType',
+  publishOptions: 'publishOptions',
+  consentedAt: 'consentedAt',
+  externalStatus: 'externalStatus',
+  status: 'status',
+  idempotencyKey: 'idempotencyKey',
+  attempts: 'attempts',
+  scheduledAt: 'scheduledAt',
+  completedAt: 'completedAt',
+  providerPostId: 'providerPostId',
+  publishedUrl: 'publishedUrl',
+  lastError: 'lastError',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  providerMediaId: 'providerMediaId'
+} as const
+
+export type SocialPublishJobScalarFieldEnum = (typeof SocialPublishJobScalarFieldEnum)[keyof typeof SocialPublishJobScalarFieldEnum]
+
+
+export const AssistantKnowledgeEntryScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  content: 'content',
+  visibility: 'visibility',
+  status: 'status',
+  version: 'version',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  approvedAt: 'approvedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AssistantKnowledgeEntryScalarFieldEnum = (typeof AssistantKnowledgeEntryScalarFieldEnum)[keyof typeof AssistantKnowledgeEntryScalarFieldEnum]
+
+
+export const AssistantKnowledgeVersionScalarFieldEnum = {
+  id: 'id',
+  entryId: 'entryId',
+  title: 'title',
+  content: 'content',
+  visibility: 'visibility',
+  status: 'status',
+  version: 'version',
+  createdBy: 'createdBy',
+  createdAt: 'createdAt'
+} as const
+
+export type AssistantKnowledgeVersionScalarFieldEnum = (typeof AssistantKnowledgeVersionScalarFieldEnum)[keyof typeof AssistantKnowledgeVersionScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -6627,6 +7096,11 @@ export type GlobalOmitConfig = {
   streamingAgentPairingCode?: Prisma.StreamingAgentPairingCodeOmit
   youTubeSearchQuota?: Prisma.YouTubeSearchQuotaOmit
   liveStreamInvite?: Prisma.LiveStreamInviteOmit
+  creatorSocialConnection?: Prisma.CreatorSocialConnectionOmit
+  socialOAuthState?: Prisma.SocialOAuthStateOmit
+  socialPublishJob?: Prisma.SocialPublishJobOmit
+  assistantKnowledgeEntry?: Prisma.AssistantKnowledgeEntryOmit
+  assistantKnowledgeVersion?: Prisma.AssistantKnowledgeVersionOmit
 }
 
 /* Types for Logging */

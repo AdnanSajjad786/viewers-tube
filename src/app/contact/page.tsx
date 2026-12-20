@@ -1,6 +1,12 @@
 import SiteInfoPage from "@/components/SiteInfoPage";
 import ContactForm from "@/components/ContactForm";
 
+export const metadata = {
+  title: 'Contact Viewers Tube | Support',
+  description: 'Contact Viewers Tube for technical support, account questions, creator assistance, business enquiries, and privacy requests.',
+  alternates: { canonical: '/contact' },
+};
+
 export default function ContactPage() {
   return (
     <SiteInfoPage title="Contact Viewers Tube" subtitle="Questions, feedback, or need help? Send us a message.">

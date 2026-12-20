@@ -109,7 +109,12 @@ export const ModelName = {
   StreamingAgent: 'StreamingAgent',
   StreamingAgentPairingCode: 'StreamingAgentPairingCode',
   YouTubeSearchQuota: 'YouTubeSearchQuota',
-  LiveStreamInvite: 'LiveStreamInvite'
+  LiveStreamInvite: 'LiveStreamInvite',
+  CreatorSocialConnection: 'CreatorSocialConnection',
+  SocialOAuthState: 'SocialOAuthState',
+  SocialPublishJob: 'SocialPublishJob',
+  AssistantKnowledgeEntry: 'AssistantKnowledgeEntry',
+  AssistantKnowledgeVersion: 'AssistantKnowledgeVersion'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1123,6 +1128,100 @@ export const LiveStreamInviteScalarFieldEnum = {
 } as const
 
 export type LiveStreamInviteScalarFieldEnum = (typeof LiveStreamInviteScalarFieldEnum)[keyof typeof LiveStreamInviteScalarFieldEnum]
+
+
+export const CreatorSocialConnectionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  provider: 'provider',
+  providerAccountId: 'providerAccountId',
+  providerUserId: 'providerUserId',
+  displayName: 'displayName',
+  destinationMetadataEncrypted: 'destinationMetadataEncrypted',
+  accessTokenEncrypted: 'accessTokenEncrypted',
+  refreshTokenEncrypted: 'refreshTokenEncrypted',
+  scopes: 'scopes',
+  status: 'status',
+  accessTokenExpiresAt: 'accessTokenExpiresAt',
+  refreshTokenExpiresAt: 'refreshTokenExpiresAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CreatorSocialConnectionScalarFieldEnum = (typeof CreatorSocialConnectionScalarFieldEnum)[keyof typeof CreatorSocialConnectionScalarFieldEnum]
+
+
+export const SocialOAuthStateScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  provider: 'provider',
+  stateHash: 'stateHash',
+  codeVerifierEncrypted: 'codeVerifierEncrypted',
+  expiresAt: 'expiresAt',
+  consumedAt: 'consumedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type SocialOAuthStateScalarFieldEnum = (typeof SocialOAuthStateScalarFieldEnum)[keyof typeof SocialOAuthStateScalarFieldEnum]
+
+
+export const SocialPublishJobScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  videoId: 'videoId',
+  provider: 'provider',
+  connectionId: 'connectionId',
+  destinationId: 'destinationId',
+  destinationType: 'destinationType',
+  publishOptions: 'publishOptions',
+  consentedAt: 'consentedAt',
+  externalStatus: 'externalStatus',
+  status: 'status',
+  idempotencyKey: 'idempotencyKey',
+  attempts: 'attempts',
+  scheduledAt: 'scheduledAt',
+  completedAt: 'completedAt',
+  providerPostId: 'providerPostId',
+  publishedUrl: 'publishedUrl',
+  lastError: 'lastError',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  providerMediaId: 'providerMediaId'
+} as const
+
+export type SocialPublishJobScalarFieldEnum = (typeof SocialPublishJobScalarFieldEnum)[keyof typeof SocialPublishJobScalarFieldEnum]
+
+
+export const AssistantKnowledgeEntryScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  content: 'content',
+  visibility: 'visibility',
+  status: 'status',
+  version: 'version',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  approvedAt: 'approvedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AssistantKnowledgeEntryScalarFieldEnum = (typeof AssistantKnowledgeEntryScalarFieldEnum)[keyof typeof AssistantKnowledgeEntryScalarFieldEnum]
+
+
+export const AssistantKnowledgeVersionScalarFieldEnum = {
+  id: 'id',
+  entryId: 'entryId',
+  title: 'title',
+  content: 'content',
+  visibility: 'visibility',
+  status: 'status',
+  version: 'version',
+  createdBy: 'createdBy',
+  createdAt: 'createdAt'
+} as const
+
+export type AssistantKnowledgeVersionScalarFieldEnum = (typeof AssistantKnowledgeVersionScalarFieldEnum)[keyof typeof AssistantKnowledgeVersionScalarFieldEnum]
 
 
 export const SortOrder = {

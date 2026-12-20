@@ -322,3 +322,28 @@ export type YouTubeSearchQuota = Prisma.YouTubeSearchQuotaModel
  * 
  */
 export type LiveStreamInvite = Prisma.LiveStreamInviteModel
+/**
+ * Model CreatorSocialConnection
+ * 
+ */
+export type CreatorSocialConnection = Prisma.CreatorSocialConnectionModel
+/**
+ * Model SocialOAuthState
+ * 
+ */
+export type SocialOAuthState = Prisma.SocialOAuthStateModel
+/**
+ * Model SocialPublishJob
+ * 
+ */
+export type SocialPublishJob = Prisma.SocialPublishJobModel
+/**
+ * Model AssistantKnowledgeEntry
+ * 
+ */
+export type AssistantKnowledgeEntry = Prisma.AssistantKnowledgeEntryModel
+/**
+ * Model AssistantKnowledgeVersion
+ * 
+ */
+export type AssistantKnowledgeVersion = Prisma.AssistantKnowledgeVersionModel

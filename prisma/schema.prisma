@@ -159,6 +159,9 @@ model User {
   notifyPublishing                 Boolean                     @default(true)
   playlists                        Playlist[]
   studioWorkspaceItems             StudioWorkspaceItem[]
+  socialConnections                CreatorSocialConnection[]
+  socialOAuthStates                SocialOAuthState[]
+  socialPublishJobs                SocialPublishJob[]
 
   @@index([creatorApplicationStatus, creatorApplicationSubmittedAt])
 }
@@ -1330,4 +1333,106 @@ model LiveStreamInvite {
   @@index([streamId, expiresAt])
   @@index([invitedById])
   @@index([acceptedById])
+}
+
+// User-owned external social accounts. Tokens are encrypted at application level.
+model CreatorSocialConnection {
+  id                           String    @id @default(cuid())
+  userId                       String
+  provider                     String
+  providerAccountId            String?
+  providerUserId               String?
+  displayName                  String?
+  destinationMetadataEncrypted String?
+  accessTokenEncrypted         String?
+  refreshTokenEncrypted        String?
+  scopes                       String[]  @default([])
+  status                       String    @default("pending_credentials")
+  accessTokenExpiresAt         DateTime?
+  refreshTokenExpiresAt        DateTime?
+  createdAt                    DateTime  @default(now())
+  updatedAt                    DateTime  @updatedAt
+  user                         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, provider])
+  @@index([providerUserId])
+  @@index([provider, status])
+}
+
+// Short-lived, single-use OAuth state. Store only a hash of the state value.
+model SocialOAuthState {
+  id                    String    @id @default(cuid())
+  userId                String
+  provider              String
+  stateHash             String    @unique
+  codeVerifierEncrypted String?
+  expiresAt             DateTime
+  consumedAt            DateTime?
+  createdAt             DateTime  @default(now())
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, provider, expiresAt])
+}
+
+// Publishing queue. Provider adapters must verify ownership before execution.
+model SocialPublishJob {
+  id              String    @id @default(cuid())
+  userId          String
+  videoId         String?
+  provider        String
+  connectionId    String?
+  destinationId   String?
+  destinationType String?
+  publishOptions  Json?
+  consentedAt     DateTime?
+  externalStatus  String?
+  status          String    @default("queued")
+  idempotencyKey  String    @unique
+  attempts        Int       @default(0)
+  scheduledAt     DateTime?
+  completedAt     DateTime?
+  providerPostId  String?
+  publishedUrl    String?
+  lastError       String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  providerMediaId String?
+
+  @@index([userId, status, createdAt])
+  @@index([connectionId])
+}
+
+model AssistantKnowledgeEntry {
+  id         String                      @id
+  title      String
+  content    String
+  visibility String                      @default("PUBLIC")
+  status     String                      @default("DRAFT")
+  version    Int                         @default(1)
+  createdBy  String
+  updatedBy  String
+  approvedAt DateTime?
+  createdAt  DateTime                    @default(now())
+  updatedAt  DateTime                    @updatedAt
+  versions   AssistantKnowledgeVersion[]
+
+  @@index([status, visibility])
+  @@index([updatedAt])
+}
+
+model AssistantKnowledgeVersion {
+  id         String                  @id
+  entryId    String
+  title      String
+  content    String
+  visibility String
+  status     String
+  version    Int
+  createdBy  String
+  createdAt  DateTime                @default(now())
+  entry      AssistantKnowledgeEntry @relation(fields: [entryId], references: [id], onDelete: Cascade)
+
+  @@unique([entryId, version])
+  @@index([entryId, createdAt])
 }

@@ -23,7 +23,7 @@ export default function AccountPage() {
         <Link href="/" className="text-sm text-cyan-300 hover:text-cyan-200">
           ← Viewers Tube home
         </Link>
-        <Suspense fallback={<p className="mt-10 text-slate-400">Loading your account…</p>}>
+        <Suspense fallback={<section className="mt-10"><h1 className="text-2xl font-bold">Your account</h1><p className="mt-2 text-slate-400">Loading your account…</p></section>}>
           <AccountDetails />
         </Suspense>
       </div>

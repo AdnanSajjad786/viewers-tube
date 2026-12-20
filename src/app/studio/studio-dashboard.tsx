@@ -1,5 +1,7 @@
 "use client";
 
+
+import { VIDEO_CATEGORIES } from "@/lib/video-categories";
 import { StudioAnalyticsPanel } from "./studio-analytics-panel";
 import { StudioCommentsPanel } from "./studio-comments-panel";
 
@@ -12,7 +14,15 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
 import { VideoUploadForm } from "../account/video-upload-form";
 import { StudioUploadRecovery } from "@/components/studio-upload-recovery";
-import { StudioLivePanel } from "./studio-live-panel";
+import dynamic from "next/dynamic";
+
+const StudioLivePanel = dynamic(
+  () => import("./studio-live-panel").then((module) => module.StudioLivePanel),
+  {
+    ssr: false,
+    loading: () => <div className="p-6 text-sm text-slate-400">Loading live studio…</div>,
+  }
+);
 import { StudioPodcastsPanel } from "./studio-podcasts-panel";
 import { StudioPromotionsPanel } from "./studio-promotions-panel";
 import { StudioWorkspacePanel } from "./studio-workspace-panel";
@@ -241,7 +251,7 @@ export function StudioDashboard({ role, displayName, image }: { role: string; di
           videoTags: form.get("videoTags"),
           collaborators: form.get("collaborators"),
           thumbnailUrl: form.get("thumbnailUrl"),
-          category: form.get("category"),
+          category: String(form.get("customCategory") || "").trim() || form.get("category"),
           language: form.get("language"),
           visibility: form.get("visibility"),
           scheduledAt: form.get("scheduledAt") ? new Date(String(form.get("scheduledAt"))).toISOString() : "",
@@ -392,6 +402,7 @@ export function StudioDashboard({ role, displayName, image }: { role: string; di
           <nav className="flex flex-wrap gap-2 text-sm">
             <Link href="/" className="rounded-lg border border-white/15 px-3 py-2 hover:bg-white/10">Explore</Link>
             <Link href="/account" className="rounded-lg border border-white/15 px-3 py-2 hover:bg-white/10">Account</Link>
+            <Link href="/studio/social" className="rounded-lg border border-cyan-300/30 px-3 py-2 text-cyan-200 hover:bg-cyan-300/10">Social Connections</Link>
             <Link href="/repair-centre" className="rounded-lg border border-cyan-300/30 px-3 py-2 text-cyan-200 hover:bg-cyan-300/10">Repair Centre</Link>
             {role === "ADMIN" ? (
               <Link href="/admin/admin-identity-recovery" className="rounded-lg border border-emerald-300/30 px-3 py-2 text-emerald-200 hover:bg-emerald-300/10">Admin Identity Recovery</Link>
@@ -675,10 +686,28 @@ export function StudioDashboard({ role, displayName, image }: { role: string; di
                     <span className="mt-1 block text-[11px] text-slate-500">Separate hashtags with spaces, commas or new lines. Existing hashtags are preserved when saved.</span>
                   </label>
                   <label className="text-xs text-slate-300">Category
-                    <select name="category" defaultValue={video.category || ""} className="mt-1 w-full rounded-lg border border-white/10 bg-[#101727] p-3 text-sm text-white">
-                      <option value="">Select category</option>
-                      {["Music","Education","Entertainment","Gaming","News","Sports","Technology","Science","Travel","Lifestyle","Comedy","Film & Animation","People & Blogs","How-to & Style","Autos & Vehicles","Nonprofits & Activism"].map(x => <option key={x}>{x}</option>)}
+                    <select
+                      name="category"
+                      defaultValue={video.category || ""}
+                      className="mt-1 w-full rounded-lg border border-white/10 bg-[#090f1d] p-2 text-white"
+                    >
+                      <option value="">Select a category</option>
+                      {[...new Set([...VIDEO_CATEGORIES, ...(video.category ? [video.category] : [])])].map(categoryOption => (
+                        <option key={categoryOption} value={categoryOption}>
+                          {categoryOption}
+                        </option>
+                      ))}
                     </select>
+                    <input
+                      type="text"
+                      name="customCategory"
+                      maxLength={100}
+                      placeholder="Or enter a custom category"
+                      className="mt-2 w-full rounded-lg border border-white/10 bg-[#090f1d] p-2 text-white"
+                    />
+                    <span className="mt-1 block text-[11px] text-slate-500">
+                      Select from all 35 categories or enter your own. A custom entry takes priority when provided.
+                    </span>
                   </label>
                   <label className="text-xs text-slate-300">Language
                     <select name="language" defaultValue={video.language || ""} className="mt-1 w-full rounded-lg border border-white/10 bg-[#101727] p-3 text-sm text-white">

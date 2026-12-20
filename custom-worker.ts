@@ -8,6 +8,7 @@ type WorkerEnv = {
   AI: Ai;
   UPLOAD_CLEANUP_SECRET?: string;
   SCHEDULED_PUBLISH_SECRET?: string;
+  SOCIAL_PUBLISH_WORKER_SECRET?: string;
 };
 
 const openNext = handler as unknown as {
@@ -243,6 +244,29 @@ const worker = {
       "Multipart cleanup",
       controller.cron,
     );
+
+    // Social publishing has its own secret and processor.
+    // It is independent of Viewers Tube's scheduled visibility task.
+    const socialPublishSecret = env.SOCIAL_PUBLISH_WORKER_SECRET?.trim();
+    if (socialPublishSecret && socialPublishSecret.length >= 32) {
+      try {
+        await runInternalTask(
+          "/api/cron/process-social-publish-jobs",
+          socialPublishSecret,
+          env,
+          ctx,
+          "Social publishing queue",
+          controller.cron,
+        );
+      } catch (error) {
+        // A social queue failure must never block scheduled video publishing.
+        console.error("Social publishing queue failed; continuing scheduled video publishing:", error);
+      }
+    } else {
+      console.warn(
+        "Social publishing queue skipped: SOCIAL_PUBLISH_WORKER_SECRET is not configured.",
+      );
+    }
 
     // Scheduled publishing is independently authenticated. Until its
     // Cloudflare secret is configured, skip it without blocking cleanup.

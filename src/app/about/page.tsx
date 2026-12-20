@@ -1,5 +1,11 @@
 import SiteInfoPage from "@/components/SiteInfoPage";
 
+export const metadata = {
+  title: 'About Viewers Tube | Viewers Tube',
+  description: 'Learn about Viewers Tube, its video discovery platform, creator community, and mission to help people watch and share stories.',
+  alternates: { canonical: '/about' },
+};
+
 export default function AboutPage() {
   return (
     <SiteInfoPage title="About Viewers Tube" subtitle="Watch · Create · Share">

@@ -1,5 +1,11 @@
 import Link from "next/link";
 
+export const metadata = {
+  title: 'Creator Guidelines | Viewers Tube',
+  description: 'Review creator publishing requirements, content standards, upload guidance, moderation rules, and appeals on Viewers Tube.',
+  alternates: { canonical: '/creator-guidelines' },
+};
+
 export default function CreatorGuidelinesPage() {
   return (
     <main className="min-h-screen bg-[#080b13] px-5 py-12 text-white">

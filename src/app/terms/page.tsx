@@ -1,5 +1,11 @@
 import SiteInfoPage from "@/components/SiteInfoPage";
 
+export const metadata = {
+  title: 'Terms of Service | Viewers Tube',
+  description: 'Review the Viewers Tube terms covering accounts, viewers, creators, content, moderation, and platform use.',
+  alternates: { canonical: '/terms' },
+};
+
 export default function TermsPage() {
   return (
     <SiteInfoPage title="Terms of Service" subtitle="Effective date: November 12, 2026">

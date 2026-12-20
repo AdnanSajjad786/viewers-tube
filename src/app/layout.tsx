@@ -5,7 +5,15 @@ import "./globals.css";
 import { ClientErrorReporter } from "@/app/repair-centre/client-error-reporter";
 import { AdnanAIAssistant } from "@/components/adnan-ai-assistant";
 
-const SITE_ORIGIN = "https://web.adnansajjadnew786.workers.dev";
+const SITE_ORIGIN = (() => {
+  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  try {
+    const parsed = new URL(configured || "https://web.adnansajjadnew786.workers.dev");
+    return parsed.protocol === "https:" ? parsed.origin : "https://web.adnansajjadnew786.workers.dev";
+  } catch {
+    return "https://web.adnansajjadnew786.workers.dev";
+  }
+})();
 
 const SEO_STRUCTURED_DATA = {
   "@context": "https://schema.org",
@@ -72,8 +80,8 @@ const SEO_STRUCTURED_DATA = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),
-  title: "Viewers Tube — Watch · Create · Share",
-  description: "Discover extraordinary stories and share your creativity on Viewers Tube, founded by Adnan Sajjad.",
+  title: "Viewers Tube | Discover, Watch & Share Videos",
+  description: "Discover videos, explore creators, watch stories and share your creativity across Viewers Tube.",
   applicationName: "Viewers Tube",
   appleWebApp: {
     capable: true,
@@ -89,12 +97,12 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: SITE_ORIGIN,
     siteName: "Viewers Tube",
-    title: "Viewers Tube — Watch · Create · Share",
+    title: "Viewers Tube | Discover, Watch & Share Videos",
     description: "Discover extraordinary stories and share your creativity on Viewers Tube.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Viewers Tube — Watch · Create · Share",
+    title: "Viewers Tube | Discover, Watch & Share Videos",
     description: "Discover extraordinary stories and share your creativity on Viewers Tube.",
   },
 };

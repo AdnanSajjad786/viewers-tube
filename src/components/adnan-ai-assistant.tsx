@@ -382,16 +382,42 @@ export function AdnanAIAssistant() {
     } catch (error) {
       cancelFirefoxRecording();
 
+      const errorName =
+        error instanceof DOMException ? error.name :
+        error instanceof Error ? error.name : "";
+
+      const permanentError = [
+        "NotAllowedError",
+        "PermissionDeniedError",
+        "SecurityError",
+        "NotFoundError",
+        "DevicesNotFoundError"
+      ].includes(errorName);
+
       if (mountedRef.current) {
         setListening(false);
-        setError(
-          error instanceof Error
-            ? error.message
-            : "Could not access the Firefox microphone."
-        );
+
+        if (permanentError) {
+          handsFreeRef.current = false;
+          setHandsFree(false);
+
+          if (errorName === "NotFoundError" || errorName === "DevicesNotFoundError") {
+            setError("No microphone found. Connect a microphone and enable hands-free again.");
+          } else if (errorName === "SecurityError") {
+            setError("Microphone access requires a secure connection, such as HTTPS or localhost.");
+          } else {
+            setError("Microphone access was denied. Allow microphone permission in Firefox site settings, then enable hands-free again.");
+          }
+        } else {
+          setError(
+            error instanceof Error
+              ? error.message
+              : "Could not access the Firefox microphone."
+          );
+        }
       }
 
-      if (mountedRef.current && handsFreeRef.current) {
+      if (mountedRef.current && handsFreeRef.current && !permanentError) {
         scheduleListening(1500);
       }
     }
@@ -1095,19 +1121,19 @@ export function AdnanAIAssistant() {
       {open && (
         <section
           aria-label="Adnan Sajjad AI Assistant"
-          className="absolute bottom-full right-0 mb-3 flex h-[min(720px,78dvh)] w-[min(420px,calc(100vw-24px))] flex-col overflow-hidden rounded-2xl border border-blue-400/40 bg-slate-950 text-white shadow-2xl lg:bottom-0 lg:right-full lg:mb-0 lg:mr-3 lg:h-[min(720px,84dvh)] lg:w-[min(420px,calc(100vw-280px))]"
+          className="vt-adnan-panel absolute bottom-full right-0 mb-3 flex h-[min(720px,78dvh)] w-[min(420px,calc(100vw-24px))] flex-col overflow-hidden rounded-2xl border border-blue-400/40 bg-slate-950 text-white shadow-2xl lg:bottom-0 lg:right-full lg:mb-0 lg:mr-3 lg:h-[min(720px,84dvh)] lg:w-[min(420px,calc(100vw-280px))]"
         >
-          <header className="flex shrink-0 items-center gap-3 border-b border-white/10 bg-slate-900 p-3 sm:p-4">
+          <header className="vt-adnan-header flex shrink-0 items-center gap-3 border-b border-white/10 bg-slate-900 p-3 sm:p-4">
             <Image
               src="/assistant/adnan-sajjad-avatar.jpg"
               alt="Adnan Sajjad"
               width={76}
               height={96}
-              className="h-24 w-[76px] shrink-0 rounded-xl border border-blue-400/50 bg-slate-800 object-contain"
+              className="vt-adnan-avatar h-24 w-[76px] shrink-0 rounded-xl border border-blue-400/50 bg-slate-800 object-contain"
             />
             <div className="min-w-0 flex-1">
               <strong className="block text-sm sm:text-base">Adnan Sajjad AI Assistant</strong>
-              <span className="mt-1 block text-xs text-emerald-400">Viewers Tube Assistant</span>
+              <span className="vt-adnan-status mt-1 inline-flex items-center text-xs text-emerald-400">Viewers Tube Assistant</span>
               <span className="mt-2 block text-xs text-slate-300">
                 {busy
                   ? "Thinking..."
@@ -1131,7 +1157,7 @@ export function AdnanAIAssistant() {
 
           <div
             ref={scrollRef}
-            className="min-h-0 flex-1 space-y-4 overflow-y-auto p-3 sm:p-4"
+            className="vt-adnan-messages min-h-0 flex-1 space-y-4 overflow-y-auto p-3 sm:p-4"
             aria-live="polite"
           >
             {messages.map((message, index) => (
@@ -1151,7 +1177,7 @@ export function AdnanAIAssistant() {
                   />
                 )}
                 <div
-                  className={`max-w-[82%] whitespace-pre-wrap break-words rounded-2xl px-4 py-3 text-sm leading-relaxed ${
+                  className={`vt-adnan-bubble max-w-[82%] whitespace-pre-wrap break-words rounded-2xl px-4 py-3 text-sm leading-relaxed ${
                     message.role === "user"
                       ? "rounded-br-sm bg-blue-700"
                       : "rounded-bl-sm bg-slate-800"
@@ -1170,7 +1196,7 @@ export function AdnanAIAssistant() {
             )}
           </div>
 
-          <div className="shrink-0 border-t border-white/10 bg-slate-950 p-3 sm:p-4">
+          <div className="vt-adnan-footer shrink-0 border-t border-white/10 bg-slate-950 p-3 sm:p-4">
             <div className="mb-3 flex flex-wrap gap-2">
               <button
                 onClick={toggleHandsFree}
@@ -1246,7 +1272,7 @@ export function AdnanAIAssistant() {
         onClick={() => setOpen((value) => !value)}
         aria-label="Open Adnan AI Assistant"
         aria-expanded={open}
-        className="ml-auto flex items-center gap-2 rounded-full border border-blue-400/60 bg-slate-950 p-2 pr-4 text-white shadow-xl hover:bg-blue-950"
+        className="vt-adnan-launcher ml-auto flex items-center gap-2 rounded-full border border-blue-400/60 bg-slate-950 p-2 pr-4 text-white shadow-xl hover:bg-blue-950"
       >
         <Image
           src="/assistant/adnan-sajjad-avatar.jpg"

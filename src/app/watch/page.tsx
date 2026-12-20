@@ -11,7 +11,15 @@ import { FamilyLiveInvite } from "./family-live-invite";
 import { EmptyWatchPlayer } from "./empty-watch-player";
 import type { Metadata } from "next";
 
-const SITE_ORIGIN = "https://web.adnansajjadnew786.workers.dev";
+const SITE_ORIGIN = (() => {
+  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  try {
+    const parsed = new URL(configured || "https://web.adnansajjadnew786.workers.dev");
+    return parsed.protocol === "https:" ? parsed.origin : "https://web.adnansajjadnew786.workers.dev";
+  } catch {
+    return "https://web.adnansajjadnew786.workers.dev";
+  }
+})();
 
 function nativeWatchUrl(id: string) {
   return `${SITE_ORIGIN}/watch?provider=viewers_tube&id=${encodeURIComponent(id)}`;
@@ -422,6 +430,7 @@ export default async function WatchPage({
           )}
           <WatchPageActions
             title={title}
+            videoId={nativeReady && nativeVideo ? nativeVideo.id : undefined}
             shareUrl={nativeReady && nativeVideo
               ? nativeWatchUrl(nativeVideo.id)
               : `${SITE_ORIGIN}/watch?provider=${encodeURIComponent(provider)}&id=${encodeURIComponent(params.id || "")}`}

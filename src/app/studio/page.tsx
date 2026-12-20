@@ -33,7 +33,7 @@ export default function StudioPage() {
   return (
     <Suspense fallback={
       <main className="min-h-screen bg-slate-950 p-8 text-white">
-        <p className="text-slate-300">Loading Studio…</p>
+        <h1 className="text-2xl font-bold">Studio</h1><p className="mt-2 text-slate-300">Loading Studio…</p>
       </main>
     }>
       <StudioContent />

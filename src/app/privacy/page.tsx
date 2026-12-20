@@ -1,5 +1,11 @@
 import SiteInfoPage from "@/components/SiteInfoPage";
 
+export const metadata = {
+  title: 'Privacy Policy | Viewers Tube',
+  description: 'Read how Viewers Tube handles account information, authentication, privacy requests, cookies, and platform security.',
+  alternates: { canonical: '/privacy' },
+};
+
 export default function PrivacyPage() {
   return (
     <SiteInfoPage title="Privacy Policy" subtitle="Effective date: November 12, 2026">

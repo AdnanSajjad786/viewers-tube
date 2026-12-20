@@ -1,3 +1,4 @@
+import WebsiteAuditPanel from "./website-audit-panel";
 import Link from "next/link";
 import GitManagerPanel from "./git-manager-panel";
 import PreviewControlPanel from "./preview-control-panel";
@@ -93,6 +94,10 @@ export default async function EngineeringControlCentrePage() {
             ))}
           </div>
         </section>
+
+        <div className="mt-8">
+          <WebsiteAuditPanel />
+        </div>
 
         <div className="mt-8">
           <GitManagerPanel />

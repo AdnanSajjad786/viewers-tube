@@ -1,5 +1,7 @@
 "use client";
 
+
+import { VIDEO_CATEGORIES } from "@/lib/video-categories";
 import { useState, useRef, useEffect } from "react";
 
 async function fetchWithTimeout(
@@ -762,9 +764,18 @@ export function VideoUploadForm() {
       </div>
 
       <label className="text-sm text-slate-300">Category
-        <select value={category} onChange={e => setCategory(e.target.value)} className="mt-1 w-full rounded-lg border border-white/10 bg-[#090f1d] p-3 text-white">
-          <option value="">Choose category</option>{categories.map(x => <option key={x}>{x}</option>)}
-        </select>
+        <input
+          type="text"
+          list="vt-video-category-options"
+          value={category}
+          onChange={e => setCategory(e.target.value)}
+          maxLength={100}
+          placeholder="Search or enter a custom category"
+          className="mt-1 w-full rounded-lg border border-white/10 bg-[#090f1d] p-3 text-white"
+        />
+        <datalist id="vt-video-category-options">
+          {[...new Set([...VIDEO_CATEGORIES, ...categories])].map(x => <option key={x} value={x} />)}
+        </datalist>
       </label>
 
       <label className="text-sm text-slate-300">Video language

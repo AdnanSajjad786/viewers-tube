@@ -377,9 +377,7 @@ export function SiteNavigation() {
           {visibleSections.map((section) => (
             <section key={section.title}>
               {!isCollapsed && (
-                <h2 className="vt-sidebar-section-title mb-2 px-3 text-[10px] font-bold uppercase tracking-[.2em] text-slate-500">
-                  {section.title}
-                </h2>
+                <p className="vt-sidebar-section-title mb-2 px-3 text-[10px] font-bold uppercase tracking-[.2em] text-slate-500">{section.title}</p>
               )}
 
               <div className="space-y-1">

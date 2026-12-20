@@ -32,7 +32,7 @@ export function EmptyWatchPlayer() {
       <div className="vt-empty-player-stage">
         <div className="vt-empty-player-message">
           <div className="vt-empty-player-play" aria-hidden="true">▶</div>
-          <h2>Viewers Tube Player</h2>
+          <div>Viewers Tube Player</div>
           <p>Select a video from Viewers Tube to start watching.</p>
           <Link href="/#discover">Explore videos</Link>
         </div>

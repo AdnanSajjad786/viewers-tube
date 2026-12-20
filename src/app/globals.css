@@ -4846,3 +4846,105 @@ body > * { position: relative; }
     transition-duration: 0.01ms !important;
   }
 }
+
+
+
+/* VIEWERS TUBE — ADNAN AI PREMIUM INTERFACE */
+.vt-adnan-panel {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(37, 99, 235, .20), transparent 42%),
+    linear-gradient(155deg, #081426 0%, #020617 58%, #07152b 100%);
+  border-color: rgba(96, 165, 250, .38);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .55), 0 0 32px rgba(37, 99, 235, .12);
+  animation: vt-adnan-panel-enter .28s cubic-bezier(.2, .75, .25, 1) both;
+  transform-origin: bottom right;
+}
+.vt-adnan-header {
+  background: linear-gradient(115deg, rgba(15, 35, 67, .98), rgba(15, 23, 42, .98));
+  border-bottom-color: rgba(96, 165, 250, .18);
+}
+.vt-adnan-avatar {
+  box-shadow: 0 0 0 1px rgba(96, 165, 250, .12), 0 5px 22px rgba(37, 99, 235, .20);
+  transition: box-shadow .2s ease, transform .2s ease;
+}
+.vt-adnan-avatar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 2px rgba(96, 165, 250, .45), 0 8px 26px rgba(37, 99, 235, .28);
+}
+.vt-adnan-status::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 10px rgba(52, 211, 153, .65);
+}
+.vt-adnan-messages {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(96, 165, 250, .35) transparent;
+  background: linear-gradient(180deg, rgba(2, 6, 23, .12), rgba(15, 23, 42, .18));
+}
+.vt-adnan-bubble {
+  border: 1px solid rgba(148, 163, 184, .10);
+  box-shadow: 0 5px 18px rgba(0, 0, 0, .12);
+  animation: vt-adnan-message-enter .2s ease-out both;
+}
+.vt-adnan-footer {
+  background: linear-gradient(180deg, rgba(2, 6, 23, .97), rgba(8, 20, 38, .99));
+  border-top-color: rgba(96, 165, 250, .18);
+}
+.vt-adnan-panel button {
+  transition: background-color .18s ease, border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+.vt-adnan-panel button:not(:disabled):hover {
+  box-shadow: 0 3px 14px rgba(37, 99, 235, .16);
+}
+.vt-adnan-panel button:not(:disabled):active {
+  transform: scale(.97);
+}
+.vt-adnan-panel input {
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+.vt-adnan-panel input:focus {
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, .14);
+}
+.vt-adnan-launcher {
+  border-color: rgba(96, 165, 250, .58);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .34), 0 0 22px rgba(37, 99, 235, .12);
+  transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+.vt-adnan-launcher:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, .4), 0 0 26px rgba(37, 99, 235, .22);
+}
+@keyframes vt-adnan-panel-enter {
+  from { opacity: 0; transform: translateY(10px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes vt-adnan-message-enter {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vt-adnan-panel,
+  .vt-adnan-bubble {
+    animation: none !important;
+  }
+  .vt-adnan-panel *,
+  .vt-adnan-launcher,
+  .vt-adnan-avatar {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .vt-adnan-launcher:hover,
+  .vt-adnan-avatar:hover {
+    transform: none !important;
+  }
+}
+@media (max-width: 420px) {
+  .vt-adnan-panel {
+    max-height: 78dvh;
+  }
+}
