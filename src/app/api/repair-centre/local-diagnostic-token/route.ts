@@ -9,8 +9,6 @@ export const runtime = "nodejs";
 const allowedOrigins = new Set([
   "http://localhost:3001",
   "http://127.0.0.1:3001",
-    "http://localhost:8787",
-    "http://127.0.0.1:8787",
 ]);
 
 export async function POST() {

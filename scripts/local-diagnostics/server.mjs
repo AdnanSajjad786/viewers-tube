@@ -124,7 +124,6 @@ async function previewStatus() {
 
   if (listening) {
     try {
-      const response = await fetch("http://127.0.0.1:8787/", {
         signal: AbortSignal.timeout(2500),
         redirect: "follow"
       });
@@ -403,8 +402,6 @@ const server = createServer(async (req, res) => {
   const allowedOrigins = new Set([
     "http://localhost:3001",
     "http://127.0.0.1:3001",
-    "http://localhost:8787",
-    "http://127.0.0.1:8787"
   ]);
 
   if (origin && allowedOrigins.has(origin)) {

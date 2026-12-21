@@ -54,21 +54,59 @@ export function ClientErrorReporter() {
         path = "";
       }
 
+      const method = (init?.method || (input instanceof Request ? input.method : "GET")).toUpperCase();
+      const signal = init?.signal || (input instanceof Request ? input.signal : undefined);
+      const retryable = (method === "GET" || method === "HEAD") && path !== endpoint;
+      const retryDelay = () => new Promise<void>(resolve => setTimeout(resolve, 350));
+
+      let response: Response;
       try {
-        const response = await originalFetch(input, init);
-        if (path !== endpoint && response.status >= 500) {
-          report("fetch-http", `HTTP ${response.status} from ${path || "unknown request"}`);
-        }
-        return response;
+        response = await originalFetch(input, init);
       } catch (error) {
-        // Requests intentionally cancelled during navigation/unmount are not incidents.
         const name = error instanceof Error ? error.name : "";
-        if (path !== endpoint && name !== "AbortError") {
-          const message = error instanceof Error ? error.message : String(error);
-          report("fetch-network", `Network request failed at ${path || "unknown request"}: ${message}`);
+        if (!retryable || name === "AbortError" || signal?.aborted) {
+          if (path !== endpoint && name !== "AbortError") {
+            const message = error instanceof Error ? error.message : String(error);
+            report("fetch-network", `Network request failed at ${path || "unknown request"}: ${message}`);
+          }
+          throw error;
         }
-        throw error;
+
+        await retryDelay();
+        if (signal?.aborted) throw error;
+
+        try {
+          response = await originalFetch(input, init);
+        } catch (retryError) {
+          const retryName = retryError instanceof Error ? retryError.name : "";
+          if (retryName !== "AbortError") {
+            const message = retryError instanceof Error ? retryError.message : String(retryError);
+            report("fetch-network", `Network request failed after retry at ${path || "unknown request"}: ${message}`);
+          }
+          throw retryError;
+        }
       }
+
+      if (path !== endpoint && response.status >= 500 && retryable && !signal?.aborted) {
+        await retryDelay();
+        if (!signal?.aborted) {
+          try {
+            response = await originalFetch(input, init);
+          } catch (retryError) {
+            const retryName = retryError instanceof Error ? retryError.name : "";
+            if (retryName !== "AbortError") {
+              const message = retryError instanceof Error ? retryError.message : String(retryError);
+              report("fetch-network", `Network request failed after retry at ${path || "unknown request"}: ${message}`);
+            }
+            throw retryError;
+          }
+        }
+      }
+
+      if (path !== endpoint && response.status >= 500) {
+        report("fetch-http", `HTTP ${response.status} from ${path || "unknown request"} after retry where applicable`);
+      }
+      return response;
     };
 
     window.addEventListener("error", onError);

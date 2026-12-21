@@ -95,26 +95,34 @@ export function WatchInteractions({
   const [busy, setBusy] = useState(false);
 
   const refresh = useCallback(async () => {
+    const fetchJson = async (url: string): Promise<any | null> => {
+      try {
+        const response = await fetch(url, { cache: "no-store" });
+        if (!response.ok) return null;
+        return await response.json();
+      } catch {
+        return null;
+      }
+    };
+
     const [r, c, s, p] = await Promise.all([
-      fetch(`/api/videos/${encodeURIComponent(videoId)}/reaction`, { cache: "no-store" }),
-      fetch(`/api/videos/${encodeURIComponent(videoId)}/comments`, { cache: "no-store" }),
-      fetch(`/api/videos/${encodeURIComponent(videoId)}/subscription`, { cache: "no-store" }),
-      fetch("/api/playlists", { cache: "no-store" }),
+      fetchJson(`/api/videos/${encodeURIComponent(videoId)}/reaction`),
+      fetchJson(`/api/videos/${encodeURIComponent(videoId)}/comments`),
+      fetchJson(`/api/videos/${encodeURIComponent(videoId)}/subscription`),
+      fetchJson("/api/playlists"),
     ]);
 
-    if (r.ok) {
-      const data = await r.json();
-      setReaction(data.reaction ?? null);
-      setLikes(data.likes ?? 0);
-      setDislikes(data.dislikes ?? 0);
+    if (r) {
+      setReaction(r.reaction ?? null);
+      setLikes(r.likes ?? 0);
+      setDislikes(r.dislikes ?? 0);
     }
-    if (c.ok) setComments((await c.json()).comments ?? []);
-    if (s.ok) {
-      const data = await s.json();
-      setSubscribed(Boolean(data.subscribed));
-      setSubscribers(data.subscribers ?? 0);
+    if (c) setComments(Array.isArray(c.comments) ? c.comments : []);
+    if (s) {
+      setSubscribed(Boolean(s.subscribed));
+      setSubscribers(s.subscribers ?? 0);
     }
-    if (p.ok) setPlaylists((await p.json()).playlists ?? []);
+    if (p) setPlaylists(Array.isArray(p.playlists) ? p.playlists : []);
   }, [videoId]);
 
   useEffect(() => {

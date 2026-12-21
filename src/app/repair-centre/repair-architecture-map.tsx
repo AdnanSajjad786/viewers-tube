@@ -96,7 +96,7 @@ type ComponentResult = {
 async function requestComponent(component: ComponentId, action: Action): Promise<ComponentResult> {
   const isLocalAgentEnvironment =
     ["localhost", "127.0.0.1"].includes(window.location.hostname) &&
-    ["3001", "8787"].includes(window.location.port);
+    window.location.port === "3001";
 
   // Normal diagnostics use the same-origin API.
   // The local agent remains reserved for explicitly confirmed repairs.
