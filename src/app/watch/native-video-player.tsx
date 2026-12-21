@@ -371,7 +371,7 @@ export function NativeVideoPlayer({ videoId, autoplay = false }: { videoId: stri
 
   useEffect(() => {
     let active = true;
-    fetch(`/api/videos/${encodeURIComponent(videoId)}/elements`, { cache: "force-cache" })
+    fetch(`/api/videos/${encodeURIComponent(videoId)}/elements`, { cache: "no-store" })
       .then(response => response.ok ? response.json() : null)
       .then((data: { elements?: VideoElement[] } | null) => {
         if (active) setVideoElements(Array.isArray(data?.elements) ? data.elements : []);

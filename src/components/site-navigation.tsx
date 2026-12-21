@@ -25,10 +25,12 @@ const sections: NavSection[] = [
     items: [
       { label: "Home", href: "/", icon: "⌂" },
   { label: "Watch Viewers Tube Player", href: "/watch", icon: "▶" },
+      { label: "Viewers Tube Library", href: "/library", icon: "▦" },
       { label: "Explore", href: "/#discover", icon: "⌕" },
       { label: "Shorts", href: "/studio/shorts", icon: "▤" },
       { label: "Live", href: "/studio/live", icon: "◉" },
-      { label: "Categories", href: "/#discover", icon: "▦" },
+      { label: "External Video Categories", href: "/#trending", icon: "🌐" },
+      { label: "Categories – Viewers Tube", href: "/#internal-categories", icon: "▦" },
       { label: "Trending", href: "/#trending", icon: "↗" },
     ],
   },

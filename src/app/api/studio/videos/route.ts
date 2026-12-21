@@ -82,6 +82,7 @@ export async function GET(request: Request) {
         multipartExpiresAt: true,
         sizeBytes: true,
         transcodeJob: { select: { status: true } },
+      renditions: { select: { height: true }, orderBy: { height: "asc" } },
         _count: { select: { renditions: true, comments: true, likes: { where: { reaction: "LIKE" } } } },
       },
     }),
@@ -125,6 +126,7 @@ export async function GET(request: Request) {
           channelName: video.channel.name,
           storageLabel: video.storageConnection?.label || video.storageConnection?.bucketName || "No storage connection",
           renditionCount: video._count.renditions,
+      renditionHeights: video.renditions.map((rendition) => rendition.height),
           commentCount: video._count.comments,
           likeCount: video._count.likes,
         };

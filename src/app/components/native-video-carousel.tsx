@@ -17,11 +17,17 @@ export default function NativeVideoCarousel({
   loading,
   activeVideoId,
   onSelect,
+  title = "Watch on Viewers Tube",
+  subtitle = "Public videos from the internal library.",
+  browseAllHref = "",
 }: {
   videos: NativeVideo[];
   loading: boolean;
   activeVideoId?: string;
   onSelect?: (video: NativeVideo) => void;
+  title?: string;
+  subtitle?: string;
+  browseAllHref?: string;
 }) {
   const [active, setActive] = useState(0);
   const startX = useRef<number | null>(null);
@@ -65,10 +71,15 @@ export default function NativeVideoCarousel({
       <div className="native-library-heading">
         <div>
           <div className="native-eyebrow">VIEWERS TUBE ORIGINAL LIBRARY</div>
-          <h2>Watch <span>on Viewers Tube.</span></h2>
-          <p>Videos uploaded by our Admin and verified Creators.</p>
+          <h2>{title}</h2>
+          <p>{subtitle}</p>
         </div>
         <span className="native-count">{videos.length} videos</span>
+        {browseAllHref ? (
+          <a href={browseAllHref} style={{ color: "#70e5ed", fontWeight: 700, textDecoration: "none", marginLeft: 14 }}>
+            View all →
+          </a>
+        ) : null}
       </div>
 
       {loading ? (

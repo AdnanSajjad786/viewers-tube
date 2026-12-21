@@ -301,26 +301,26 @@ async function processJob(jobId: string) {
         `[${video.id}] ${height}p uploaded ${files.length} files in ${((Date.now() - uploadStartedAt) / 1000).toFixed(1)}s`
       );
 
-      completed.push({
+      const rendition = {
         height,
         width,
         bandwidth: (maxRate + 128) * 1000,
         playlistKey,
+      };
+      completed.push(rendition);
+
+      await prisma.videoRendition.upsert({
+        where: { videoId_height: { videoId: video.id, height } },
+        create: { videoId: video.id, ...rendition },
+        update: {
+          width: rendition.width,
+          bandwidth: rendition.bandwidth,
+          playlistKey: rendition.playlistKey,
+        },
       });
     }
 
     await prisma.$transaction(async (tx) => {
-      await tx.videoRendition.deleteMany({
-        where: { videoId: video.id },
-      });
-
-      await tx.videoRendition.createMany({
-        data: completed.map((item) => ({
-          videoId: video.id,
-          ...item,
-        })),
-      });
-
       await tx.transcodeJob.update({
         where: { id: job.id },
         data: { status: "COMPLETED", error: null },

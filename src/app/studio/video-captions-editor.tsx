@@ -2,6 +2,12 @@
 
 import { useCallback, useEffect, useState } from "react";
 
+type CaptionCue = {
+  start: string;
+  end: string;
+  text: string;
+};
+
 type Subtitle = {
   languageCode: string;
   languageName: string;
@@ -9,6 +15,8 @@ type Subtitle = {
   format: "SRT" | "VTT";
   content: string;
   isDefault: boolean;
+  cues: CaptionCue[];
+  cuesEdited: boolean;
 };
 
 type Chapter = {
@@ -34,6 +42,45 @@ function parseTimestamp(value: string): number | null {
   return (((hours * 60 + minutes) * 60) + seconds) * 1000 + millis;
 }
 
+
+function parseSubtitleCues(content: string, format: "SRT" | "VTT"): CaptionCue[] {
+  const normalized = content.replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+  const body = format === "VTT"
+    ? normalized.replace(/^WEBVTT[^\n]*\n?/i, "")
+    : normalized;
+
+  return body.split(/\n\s*\n/).map(block => {
+    const lines = block.trim().split("\n");
+    const timingIndex = lines.findIndex(line => line.includes("-->"));
+    if (timingIndex < 0) return null;
+
+    const match = lines[timingIndex].trim().match(/^(\S+)\s+-->\s+(\S+)/);
+    if (!match) return null;
+
+    const start = match[1].replace(",", ".");
+    const end = match[2].replace(",", ".");
+    const text = lines.slice(timingIndex + 1).join("\n").trim();
+    if (!text) return null;
+
+    return { start, end, text };
+  }).filter((cue): cue is CaptionCue => cue !== null);
+}
+
+function serializeSubtitleCues(cues: CaptionCue[], format: "SRT" | "VTT"): string {
+  const blocks = cues.map((cue, index) => {
+    const start = cue.start.trim().replace(",", ".");
+    const end = cue.end.trim().replace(",", ".");
+    const timing = format === "SRT"
+      ? `${start.replace(".", ",")} --> ${end.replace(".", ",")}`
+      : `${start} --> ${end}`;
+    return `${format === "SRT" ? `${index + 1}\n` : ""}${timing}\n${cue.text.trim()}`;
+  });
+
+  return format === "VTT"
+    ? `WEBVTT\n\n${blocks.join("\n\n")}${blocks.length ? "\n" : ""}`
+    : blocks.join("\n\n");
+}
+
 const fieldClass = "mt-1 w-full rounded-lg border border-white/10 bg-[#101727] p-3 text-sm text-white";
 
 export function VideoCaptionsEditor({ videoId }: { videoId: string }) {
@@ -47,6 +94,19 @@ export function VideoCaptionsEditor({ videoId }: { videoId: string }) {
   const load = useCallback(async () => {
     setLoading(true);
     setError("");
+    for (const track of subtitles) {
+      if (!track.cuesEdited) continue;
+      for (const cue of track.cues) {
+        const start = parseTimestamp(cue.start);
+        const end = parseTimestamp(cue.end);
+        if (start === null || end === null || end <= start || !cue.text.trim()) {
+          setError("Every edited caption cue needs valid start/end timestamps, end after start, and non-empty text.");
+          setSaving(false);
+          return;
+        }
+      }
+    }
+
     try {
       const response = await fetch(
         `/api/studio/videos/${encodeURIComponent(videoId)}/captions`,
@@ -55,7 +115,11 @@ export function VideoCaptionsEditor({ videoId }: { videoId: string }) {
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Could not load captions.");
 
-      setSubtitles((data.subtitles || []).map((item: Subtitle) => ({ ...item })));
+      setSubtitles((data.subtitles || []).map((item: Omit<Subtitle, "cues" | "cuesEdited">) => ({
+        ...item,
+        cues: parseSubtitleCues(item.content, item.format),
+        cuesEdited: false,
+      })));
       setChapters((data.chapters || []).map((item: { title: string; startMs: number }) => ({
         title: item.title,
         timestamp: formatTimestamp(item.startMs),
@@ -112,7 +176,12 @@ export function VideoCaptionsEditor({ videoId }: { videoId: string }) {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            subtitles,
+            subtitles: subtitles.map(track => ({
+              ...track,
+              content: track.cuesEdited
+                ? serializeSubtitleCues(track.cues, track.format)
+                : track.content,
+            })),
             chapters: parsedChapters,
           }),
         },
@@ -155,6 +224,8 @@ export function VideoCaptionsEditor({ videoId }: { videoId: string }) {
                   format: "VTT",
                   content: "WEBVTT\n\n",
                   isDefault: current.length === 0,
+                  cues: [],
+                  cuesEdited: false,
                 }])}
                 className="rounded-lg border border-cyan-300/30 px-3 py-2 text-xs text-cyan-200 disabled:opacity-40">
                 Add subtitle track
@@ -183,7 +254,14 @@ export function VideoCaptionsEditor({ videoId }: { videoId: string }) {
                   </label>
                   <label className="text-xs text-slate-300">File format
                     <select value={track.format}
-                      onChange={e => updateSubtitle(index, { format: e.target.value as "SRT" | "VTT" })}
+                      onChange={e => {
+                        const format = e.target.value as "SRT" | "VTT";
+                        updateSubtitle(index, {
+                          format,
+                          cues: parseSubtitleCues(track.content, format),
+                          cuesEdited: false,
+                        });
+                      }}
                       className={fieldClass}>
                       <option value="SRT">SRT</option>
                       <option value="VTT">WebVTT</option>
@@ -198,9 +276,74 @@ export function VideoCaptionsEditor({ videoId }: { videoId: string }) {
                     className="accent-cyan-300" />
                   Default subtitle track
                 </label>
+                <div className="space-y-3 rounded-lg border border-cyan-300/20 bg-cyan-950/10 p-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <p className="text-sm font-semibold text-cyan-200">Structured caption cues ({track.cues.length})</p>
+                      <p className="text-xs text-slate-400">Edit each cue's start, end and displayed text.</p>
+                    </div>
+                    <button type="button"
+                      onClick={() => updateSubtitle(index, {
+                        cues: parseSubtitleCues(track.content, track.format),
+                        cuesEdited: true,
+                      })}
+                      className="rounded-lg border border-cyan-300/30 px-3 py-2 text-xs text-cyan-200">
+                      Parse raw content
+                    </button>
+                  </div>
+                  {track.cues.map((cue, cueIndex) => (
+                    <div key={cueIndex} className="grid gap-2 rounded-lg border border-white/10 p-3 sm:grid-cols-2">
+                      <label className="text-xs text-slate-300">Start timestamp
+                        <input className={fieldClass} value={cue.start}
+                          placeholder="00:00:01.000"
+                          onChange={event => updateSubtitle(index, {
+                            cuesEdited: true,
+                            cues: track.cues.map((item, i) => i === cueIndex ? { ...item, start: event.target.value } : item),
+                          })} />
+                      </label>
+                      <label className="text-xs text-slate-300">End timestamp
+                        <input className={fieldClass} value={cue.end}
+                          placeholder="00:00:04.000"
+                          onChange={event => updateSubtitle(index, {
+                            cuesEdited: true,
+                            cues: track.cues.map((item, i) => i === cueIndex ? { ...item, end: event.target.value } : item),
+                          })} />
+                      </label>
+                      <label className="text-xs text-slate-300 sm:col-span-2">Caption text
+                        <textarea className={fieldClass} rows={2} value={cue.text}
+                          onChange={event => updateSubtitle(index, {
+                            cuesEdited: true,
+                            cues: track.cues.map((item, i) => i === cueIndex ? { ...item, text: event.target.value } : item),
+                          })} />
+                      </label>
+                      <button type="button"
+                        onClick={() => updateSubtitle(index, {
+                          cuesEdited: true,
+                          cues: track.cues.filter((_, i) => i !== cueIndex),
+                        })}
+                        className="justify-self-start rounded-lg border border-red-400/30 px-3 py-2 text-xs text-red-300">
+                        Remove cue
+                      </button>
+                    </div>
+                  ))}
+                  <button type="button"
+                    onClick={() => updateSubtitle(index, {
+                      cuesEdited: true,
+                      cues: [...track.cues, { start: "00:00:00.000", end: "00:00:05.000", text: "" }],
+                    })}
+                    className="rounded-lg border border-cyan-300/30 px-3 py-2 text-xs text-cyan-200">
+                    Add caption cue
+                  </button>
+                  {track.cuesEdited && <p className="text-xs text-cyan-200">Cue edits will replace the raw file content when saved.</p>}
+                </div>
+
                 <label className="block text-xs text-slate-300">Subtitle file content (maximum 1 MB)
                   <textarea value={track.content} maxLength={1048576} rows={7}
-                    onChange={e => updateSubtitle(index, { content: e.target.value })}
+                    onChange={e => updateSubtitle(index, {
+                      content: e.target.value,
+                      cues: parseSubtitleCues(e.target.value, track.format),
+                      cuesEdited: false,
+                    })}
                     className={`${fieldClass} font-mono text-xs`}
                     spellCheck={false} />
                 </label>

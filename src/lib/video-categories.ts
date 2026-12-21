@@ -17,7 +17,7 @@ export const VIDEO_CATEGORIES = [
   "Lifestyle",
   "Beauty & Fashion",
   "Documentary",
-  "Animation",
+  "Film & Animation",
   "Kids & Family",
   "Nature & Wildlife",
   "History",
@@ -33,6 +33,13 @@ export const VIDEO_CATEGORIES = [
   "Environment",
   "Pets & Animals",
   "People & Blogs",
+  "Nonprofits & Activism",
+  "Language Learning",
+  "Career & Jobs",
+  "Relationships",
+  "Home & Gardening",
+  "Performing Arts",
+  "Space & Astronomy",
   "Other",
 ] as const;
 

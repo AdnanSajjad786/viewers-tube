@@ -63,6 +63,7 @@ type VideoItem = {
   channelName: string;
   storageLabel: string;
   renditionCount: number;
+  renditionHeights: number[];
   commentCount: number;
   likeCount: number;
   transcodeJob: { status: string } | null;
@@ -557,6 +558,13 @@ export function StudioDashboard({ role, displayName, image }: { role: string; di
                         <td className="px-3 py-4">
                           <span className={`rounded-full px-2 py-1 text-[11px] ${video.status === "READY" ? "bg-emerald-400/10 text-emerald-300" : video.status === "FAILED" ? "bg-red-400/10 text-red-300" : "bg-amber-300/10 text-amber-200"}`}>{video.status}</span>
                           <p className="mt-2 text-[11px] text-slate-500">{video.transcodeJob?.status || "No job"} · {video.renditionCount} qualities</p>
+                          {video.renditionHeights.length > 0 && (
+                            <div className="mt-1 flex flex-wrap gap-1">
+                              {video.renditionHeights.map((height) => (
+                                <span key={height} className="rounded bg-emerald-500/10 px-1.5 py-0.5 text-[10px] text-emerald-600">{height}p ready</span>
+                              ))}
+                            </div>
+                          )}
                           {video.canResumeUpload && (
                             <StudioUploadRecovery
                               videoId={video.id}
@@ -706,7 +714,7 @@ export function StudioDashboard({ role, displayName, image }: { role: string; di
                       className="mt-2 w-full rounded-lg border border-white/10 bg-[#090f1d] p-2 text-white"
                     />
                     <span className="mt-1 block text-[11px] text-slate-500">
-                      Select from all 35 categories or enter your own. A custom entry takes priority when provided.
+                      Select from all 42 categories or enter your own. A custom entry takes priority when provided.
                     </span>
                   </label>
                   <label className="text-xs text-slate-300">Language

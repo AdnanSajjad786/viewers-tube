@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { authClient } from "@/lib/auth-client";
 import NativeVideoCarousel from "@/app/components/native-video-carousel";
+import InternalCategoryExplorer from "@/app/components/internal-category-explorer";
 import dynamic from "next/dynamic";
 
 const NativeVideoPlayer = dynamic(
@@ -19,6 +20,7 @@ import { WatchInteractions } from "@/app/watch/watch-interactions";
 import PublicPodcastsSection from "@/app/components/public-podcasts-section";
 import PublicPostsSection from "@/app/components/public-posts-section";
 import { HomepageInstallLink } from "@/components/homepage-install-link";
+import { categoryDirectory } from "@/lib/external-video-categories";
 
 type Video = {
   id: string;
@@ -57,131 +59,7 @@ function watchHref(v: Video) {
   return `/watch?${params.toString()}`;
 }
 
-const categoryDirectory = [
-  {
-    name: "Music",
-    subcategories: [
-      "Bollywood Songs", "Hollywood Songs", "English Songs",
-      "Punjabi Songs", "Urdu Songs", "Hindi Songs",
-      "Islamic Nasheeds", "Qawwali", "Classical Music",
-      "Instrumental Music", "Remix & DJ", "Live Concerts",
-      "Old Songs", "Latest Songs"
-    ]
-  },
-  {
-    name: "Movies",
-    subcategories: [
-      "Bollywood Movies Full", "Hollywood Movies Full",
-      "South Indian Movies", "Punjabi Movies",
-      "Urdu Movies", "Hindi Movies", "English Movies",
-      "Action Movies", "Comedy Movies", "Romance Movies",
-      "Thriller & Mystery Movies", "Horror Movies",
-      "Animated Movies", "Classic Movies", "Short Films"
-    ]
-  },
-  { name: "For you", subcategories: [] },
-  {
-    name: "Technology",
-    subcategories: [
-      "Artificial Intelligence", "Computers & Laptops",
-      "Mobile Phones", "Software & Apps", "Programming & Coding",
-      "Cybersecurity", "Science & Innovation", "Gadgets & Reviews"
-    ]
-  },
-  {
-    name: "Gaming",
-    subcategories: [
-      "Mobile Gaming", "PC Gaming", "PlayStation", "Xbox",
-      "Game Reviews", "Gaming Tutorials", "Esports", "Live Gameplay"
-    ]
-  },
-  {
-    name: "Education",
-    subcategories: [
-      "Online Courses", "School Education", "University Education",
-      "English Learning", "Mathematics", "Science", "History",
-      "Career Guidance", "Professional Skills", "Exam Preparation"
-    ]
-  },
-  {
-    name: "Islamic",
-    subcategories: [
-      "Quran Recitation", "Quran Translation", "Tafseer", "Hadith",
-      "Islamic Lectures", "Seerah", "Islamic History", "Naats",
-      "Nasheeds", "Ramadan", "Hajj & Umrah",
-      "Islamic Questions & Answers"
-    ]
-  },
-  {
-    name: "News",
-    subcategories: [
-      "Pakistan News", "International News", "Breaking News",
-      "Politics", "Business & Economy", "Technology News",
-      "Sports News", "Science News", "Weather", "Current Affairs"
-    ]
-  },
-  {
-    name: "Kids & Children",
-    subcategories: [
-      "Cartoons", "Nursery Rhymes", "Kids Songs", "ABC & Numbers",
-      "Educational Videos for Kids", "Moral Stories",
-      "Islamic Stories for Kids", "Science for Kids",
-      "Drawing & Coloring", "Family-Friendly Videos"
-    ]
-  },
-  {
-    name: "Documentary",
-    subcategories: [
-      "Nature & Wildlife", "History Documentaries",
-      "Science Documentaries", "Space", "Biography",
-      "World Cultures", "Technology Documentaries",
-      "True Stories", "Environment"
-    ]
-  },
-  {
-    name: "Travel",
-    subcategories: [
-      "Pakistan Tourism", "International Tourism", "City Tours",
-      "Beaches & Islands", "Mountains", "Hotels & Resorts",
-      "Food Travel", "Travel Vlogs", "Budget Travel", "Adventure Travel"
-    ]
-  },
-  {
-    name: "Road Maps & Navigation",
-    subcategories: [
-      "Pakistan Road Maps", "International Road Maps",
-      "Google Maps Tutorials", "Driving Directions",
-      "Highways & Motorways", "Traffic Updates", "Road Trips",
-      "Public Transport Routes", "Geography & Maps"
-    ]
-  },
-  {
-    name: "Health & Wellness",
-    subcategories: [
-      "General Health Education", "Fitness & Exercise",
-      "Nutrition & Diet", "Mental Wellbeing", "First Aid Education",
-      "Medical Awareness", "Healthy Lifestyle", "Yoga & Meditation",
-      "Public Health"
-    ]
-  },
-  {
-    name: "Creativity",
-    subcategories: [
-      "Photography", "Video Editing", "Graphic Design", "Animation",
-      "Digital Art", "DIY & Crafts", "Architecture & Design",
-      "Writing & Storytelling"
-    ]
-  },
-  {
-    name: "Sex Education",
-    subcategories: [
-      "Reproductive Health", "Puberty Education", "Human Biology",
-      "Relationship Education", "Consent & Personal Safety",
-      "Family Planning", "Sexual Health Awareness",
-      "Medical Questions & Answers"
-    ]
-  }
-] as const;
+
 const providers = ["All platforms","YouTube","Vimeo","Dailymotion"];
 const countries = ["Worldwide","USA","UK","France","Japan","Korea"];
 const languages = ["All languages","English","French","Arabic"];
@@ -313,7 +191,8 @@ export default function Home() {
             : { href: "/account", label: "Open your account ↗" };
   const [nativeVideos, setNativeVideos] = useState<Array<{
     id: string; title: string; creator: string; thumbnail?: string | null;
-    description?: string | null; commentsEnabled: boolean; ownerType?: string; provider: string;
+    description?: string | null; commentsEnabled: boolean; ownerType?: string;
+    category?: string | null; isShort?: boolean; provider: string;
   }>>([]);
   const [nativeLoading, setNativeLoading] = useState(true);
   const [nativeError, setNativeError] = useState("");
@@ -349,26 +228,31 @@ export default function Home() {
       setNativeLoading(true);
       setNativeError("");
       try {
-        const response = await fetch("/api/videos/library", {
-          cache: "no-store",
-          signal: controller.signal,
-        });
-        const data = await response.json().catch(() => null);
-        if (!response.ok) {
-          throw new Error(
-            `Native library request failed: HTTP ${response.status}` +
-            (typeof data?.error === "string" ? ` — ${data.error}` : "")
-          );
-        }
-        if (!Array.isArray(data?.items)) {
-          throw new Error("Native library response was successful but contained no valid items array.");
-        }
+        const groups = [
+          { ownerType: "ADMIN", mediaType: "VIDEOS" },
+          { ownerType: "ADMIN", mediaType: "SHORTS" },
+          { ownerType: "CREATOR", mediaType: "VIDEOS" },
+          { ownerType: "CREATOR", mediaType: "SHORTS" },
+        ];
+        const responses = await Promise.all(groups.map(async group => {
+          const params = new URLSearchParams({ ...group, limit: "10" });
+          const response = await fetch(`/api/videos/library?${params.toString()}`, {
+            cache: "no-store",
+            signal: controller.signal,
+          });
+          const data = await response.json().catch(() => null);
+          if (!response.ok || !Array.isArray(data?.items)) {
+            throw new Error(`Internal library request failed: HTTP ${response.status}`);
+          }
+          return data.items;
+        }));
+        const items = responses.flat();
         if (active) {
-          setNativeVideos(data.items);
+          setNativeVideos(items);
           setSelectedNativeVideoId(current =>
-            data.items.some((video: { id: string }) => video.id === current)
+            items.some((video: { id: string }) => video.id === current)
               ? current
-              : (data.items[0]?.id ?? "")
+              : (items[0]?.id ?? "")
           );
         }
       } catch (error) {
@@ -422,11 +306,22 @@ export default function Home() {
 
     return () => controller.abort();
   }, [session?.user?.id]);
+  const [internalQuery, setInternalQuery] = useState("");
   const [query, setQuery] = useState("");
   const [submittedQuery, setSubmittedQuery] = useState("");
   const [searchEnabled, setSearchEnabled] = useState(false);
   const [searchVersion, setSearchVersion] = useState(0);
   const [showSearchSuggestions, setShowSearchSuggestions] = useState(false);
+
+
+  function submitInternalSearch() {
+    const value = internalQuery.trim();
+    if (!value) {
+      window.location.assign("/library");
+      return;
+    }
+    window.location.assign(`/library?q=${encodeURIComponent(value)}`);
+  }
 
   function submitSearch(value: string = query) {
     setSubmittedQuery(value.trim());
@@ -730,49 +625,37 @@ export default function Home() {
         <div className="hero-bottom"><span>WATCH · DISCOVER · CONNECT</span><span>SCROLL TO EXPLORE ↓</span><span>EST. 2026</span></div>
       </section>
 
-      <section className="quick-search" aria-label="Quick video search">
+      <section className="quick-search" aria-label="Internal Viewers Tube search">
         <div className="quick-search-inner">
-          <div className="quick-search-label">WHAT DO YOU WANT TO WATCH?</div>
+          <div className="quick-search-label">SEARCH VIEWERS TUBE LIBRARY</div>
           <div className="search-box quick-search-box">
             <span>⌕</span>
             <input
-              aria-label="Search videos"
-              value={query}
-              onChange={e => {
-                setQuery(e.target.value);
-                setShowSearchSuggestions(true);
-              }}
-              onFocus={() => setShowSearchSuggestions(true)}
+              aria-label="Search Viewers Tube videos and Shorts"
+              value={internalQuery}
+              onChange={e => setInternalQuery(e.target.value)}
               onKeyDown={e => {
-                if (e.key === "Enter") submitSearch();
-                if (e.key === "Escape") setShowSearchSuggestions(false);
+                if (e.key === "Enter") submitInternalSearch();
               }}
-              placeholder="Search Hollywood movies, Indian songs, gaming and more..."
+              placeholder="Search uploaded videos and Shorts..."
             />
-            {query && (
-              <button aria-label="Clear search" onClick={() => {
-                setQuery("");
-                setShowSearchSuggestions(true);
-              }}>✕</button>
+            {internalQuery && (
+              <button type="button" aria-label="Clear search" onClick={() => setInternalQuery("")}>✕</button>
             )}
             <button
               type="button"
               className="quick-search-submit"
-              onClick={() => submitSearch()}
+              onClick={submitInternalSearch}
             >Search ↗</button>
-            <SearchSuggestions
-              visible={showSearchSuggestions}
-              query={query}
-              suggestions={visibleSuggestions}
-              onChoose={chooseSearchSuggestion}
-            />
           </div>
           <div className="quick-search-hint">
-            Search videos across YouTube, Vimeo and Dailymotion
+            Search videos and Shorts uploaded to Viewers Tube only
           </div>
         </div>
       </section>
 
+
+      <InternalCategoryExplorer />
 
       <section className="home-featured-player-section" aria-label="Featured Viewers Tube video player">
   <div className="home-inline-player-heading">
@@ -911,12 +794,24 @@ export default function Home() {
   )}
 </section>
 
-<NativeVideoCarousel
-  videos={nativeVideos}
-  loading={nativeLoading}
-  activeVideoId={selectedNativeVideo?.id ?? ""}
-  onSelect={video => { setSelectedExternalVideo(null); setSelectedNativeVideoId(video.id); }}
-/>
+{([
+  { title: "Admin Videos", subtitle: "Latest public videos published by Viewers Tube Admin.", browseAllHref: "/library?ownerType=ADMIN&mediaType=VIDEOS", videos: nativeVideos.filter(video => video.ownerType === "ADMIN" && !video.isShort) },
+  { title: "Admin Shorts", subtitle: "Latest short-form videos published by Viewers Tube Admin.", browseAllHref: "/library?ownerType=ADMIN&mediaType=SHORTS", videos: nativeVideos.filter(video => video.ownerType === "ADMIN" && video.isShort) },
+  { title: "Verified Creator Videos", subtitle: "Latest public videos published by approved creators.", browseAllHref: "/library?ownerType=CREATOR&mediaType=VIDEOS", videos: nativeVideos.filter(video => video.ownerType === "CREATOR" && !video.isShort) },
+  { title: "Verified Creator Shorts", subtitle: "Latest short-form videos published by approved creators.", browseAllHref: "/library?ownerType=CREATOR&mediaType=SHORTS", videos: nativeVideos.filter(video => video.ownerType === "CREATOR" && video.isShort) },
+] as const).map(group => (
+  <NativeVideoCarousel
+    key={group.title}
+    title={group.title}
+    subtitle={group.subtitle}
+    browseAllHref={group.browseAllHref}
+    videos={group.videos}
+    loading={nativeLoading}
+    activeVideoId={selectedNativeVideo?.id ?? ""}
+    onSelect={video => { setSelectedExternalVideo(null); setSelectedNativeVideoId(video.id); }}
+  />
+))}
+
 
       <PublicPodcastsSection />
 

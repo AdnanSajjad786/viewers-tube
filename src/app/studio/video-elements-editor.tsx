@@ -193,6 +193,28 @@ export function VideoElementsEditor({ videoId }: { videoId: string }) {
                   <input className={field} type="number" min="1" max="60" step="1"
                     value={item.durationSeconds} onChange={event => update(index, { durationSeconds: event.target.value })} />
                 </label>
+                <div className="sm:col-span-2 overflow-hidden rounded-xl border border-violet-300/20 bg-slate-950 p-3">
+                  <p className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-violet-200">Preview · illustrative</p>
+                  <div className="relative flex min-h-28 items-center justify-center overflow-hidden rounded-lg border border-white/10 bg-gradient-to-br from-slate-800 via-slate-950 to-violet-950 p-4">
+                    <span className="absolute left-3 top-2 text-[10px] text-slate-500">VIDEO PREVIEW</span>
+                    <div className={`max-w-xs rounded-lg border border-white/20 bg-slate-900/95 p-3 shadow-xl ${
+                      item.type === "CARD" ? "ml-auto self-start" : "mx-auto"
+                    }`}>
+                      <p className="text-[10px] font-semibold uppercase text-violet-300">
+                        {item.type === "CARD" ? "Recommended" : item.type === "END_SCREEN_VIDEO" ? "Up next · video" : "Visit link"}
+                      </p>
+                      <p className="mt-1 text-sm font-semibold text-white">{item.title || "Your display title"}</p>
+                      <p className="mt-1 break-all text-[10px] text-slate-400">
+                        {item.type === "END_SCREEN_LINK"
+                          ? (item.targetUrl || "https://example.com")
+                          : (item.targetVideoId || "Target video will appear here")}
+                      </p>
+                    </div>
+                  </div>
+                  <p className="mt-2 text-[10px] text-slate-500">
+                    Appears from {item.startSeconds || "0"}s for {item.durationSeconds || "0"}s. This is a Studio mock-up, not an exact player screenshot.
+                  </p>
+                </div>
                 <button type="button" onClick={() => setItems(current => current.filter((_, i) => i !== index))}
                   className="justify-self-start rounded-lg border border-red-400/30 px-3 py-2 text-xs text-red-300">Remove element</button>
               </div>

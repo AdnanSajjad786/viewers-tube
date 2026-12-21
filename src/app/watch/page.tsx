@@ -10,6 +10,7 @@ import { NativeLivePlayer } from "./native-live-player";
 import { FamilyLiveInvite } from "./family-live-invite";
 import { EmptyWatchPlayer } from "./empty-watch-player";
 import type { Metadata } from "next";
+import WatchDiscoveryPanel from "./watch-discovery-panel";
 
 const SITE_ORIGIN = (() => {
   const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
@@ -300,7 +301,9 @@ export default async function WatchPage({
     <MemberPageHeader variant="account" />
     <main className="watch-page" style={{ minHeight: "100vh", background: "#080b12", color: "#f5f7fb", padding: "32px 5%", fontFamily: "Arial, sans-serif" }}>
       <Link href="/" style={{ color: "#9ba9ff", textDecoration: "none" }}>← Back to Viewers Tube</Link>
+      <Link href="/library" style={{ color: "#70e5ed", textDecoration: "none", marginLeft: 18 }}>Browse Viewers Tube Library →</Link>
       <div className="watch-content" style={{ maxWidth: 1100, margin: "28px auto" }}>
+        <WatchDiscoveryPanel />
         {params.familyInvite && params.stream ? (
           <FamilyLiveInvite token={params.familyInvite} streamId={params.stream} />
         ) : (!params.id && (!provider || provider === "viewers_tube")) ? (

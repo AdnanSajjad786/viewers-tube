@@ -54,7 +54,7 @@ export async function GET(
       : elements.filter(item => item.startMs + item.durationMs <= video.durationMs!);
 
     return NextResponse.json({ elements: visibleElements }, {
-      headers: { "Cache-Control": "public, max-age=60, stale-while-revalidate=300" },
+      headers: { "Cache-Control": "private, no-store" },
     });
   } catch (error) {
     console.error("Public video elements lookup failed:", error);
