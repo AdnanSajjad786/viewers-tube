@@ -182,11 +182,11 @@ async function serviceStatus(service: string) {
   }
 }
 
-async function containerStatus() {
+async function containerStatus(containerName = "revive-local-db") {
   try {
     const { stdout } = await execFileAsync(
       "docker",
-      ["inspect", "revive-local-db", "--format", "{{.State.Status}} {{if .State.Health}}{{.State.Health.Status}}{{else}}no-healthcheck{{end}}"],
+      ["inspect", containerName, "--format", "{{.State.Status}} {{if .State.Health}}{{.State.Health.Status}}{{else}}no-healthcheck{{end}}"],
       { timeout: 5000, maxBuffer: 16 * 1024 }
     );
     const value = stdout.trim();
@@ -194,7 +194,7 @@ async function containerStatus() {
     const healthy = value.includes(" healthy");
     return {
       status: !running ? "error" : healthy ? "healthy" : "warning",
-      detail: `revive-local-db: ${value}`,
+      detail: `${containerName}: ${value}`,
       observable: true,
     };
   } catch (error) {
@@ -208,13 +208,33 @@ async function containerStatus() {
 }
 
 
-
 async function inspect(component: Component, userId: string, role: string) {
   if (component === "website") return serviceStatus(services.website);
   if (component === "worker") return serviceStatus(services.worker);
-  if (component === "revive") return serviceStatus(services.revive);
+  if (component === "revive") {
+    const state = await serviceStatus(services.revive);
+    try {
+      const response = await fetch("http://127.0.0.1:8090/", {
+        redirect: "follow",
+        signal: AbortSignal.timeout(5000),
+        cache: "no-store",
+      });
+      const healthy = state.status === "healthy" && response.ok;
+      return {
+        status: healthy ? "healthy" : "error",
+        detail: `Revive HTTP ${response.status} after redirects. ${state.detail}`,
+        issues: healthy ? [] : ["Check the Revive service and its HTTP endpoint."],
+      };
+    } catch (error) {
+      return {
+        status: "error",
+        detail: `Revive HTTP endpoint unavailable: ${error instanceof Error ? error.message : "Request failed"}. ${state.detail}`,
+        issues: ["Check the Revive service and its HTTP endpoint."],
+      };
+    }
+  }
   if (component === "reviveDatabase") return containerStatus();
-  if (component === "mediamtx") return unavailableHostCheck("MediaMTX container");
+  if (component === "mediamtx") return containerStatus("viewers-tube-mediamtx");
 
   if (component === "database") {
     try {

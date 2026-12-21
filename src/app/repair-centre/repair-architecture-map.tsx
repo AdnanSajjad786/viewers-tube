@@ -98,10 +98,12 @@ async function requestComponent(component: ComponentId, action: Action): Promise
     ["localhost", "127.0.0.1"].includes(window.location.hostname) &&
     ["3001", "8787"].includes(window.location.port);
 
+  // Normal diagnostics use the same-origin API.
+  // The local agent remains reserved for explicitly confirmed repairs.
   const useLocalAgent =
     isLocalAgentEnvironment &&
     hostDiagnosticComponents.has(component) &&
-    (action === "fix" || (action === "diagnose" && !["workerHeartbeat", "nextFramework", "apiRuntime"].includes(component)));
+    action === "fix";
 
   if (useLocalAgent) {
     if (action === "fix" && !window.confirm(
@@ -192,32 +194,47 @@ export function RepairArchitectureMap({ role, checks, metrics, onRefresh, scanId
       setError("");
       onScanStateChange?.(true);
       let completed = 0;
+      const queue = visibleDefinitions;
+      let nextIndex = 0;
 
-      await Promise.all(visibleDefinitions.map(async (node) => {
-        try {
-          const data = await requestComponent(node.id, "diagnose");
-          if (!cancelled) {
-            setResults((previous) => ({ ...previous, [node.id]: data }));
-          }
-        } catch (cause) {
-          if (!cancelled) {
-            setResults((previous) => ({
-              ...previous,
-              [node.id]: {
-                status: "error",
-                title: "Diagnostic request failed",
-                detail: cause instanceof Error ? cause.message : "Unable to check this component.",
-                issues: ["This component could not be diagnosed during the full scan."],
-              },
-            }));
-          }
-        } finally {
-          completed += 1;
-          if (!cancelled) {
-            setScanProgress({ completed, total: visibleDefinitions.length });
+      const scanWorker = async () => {
+        while (!cancelled) {
+          const index = nextIndex++;
+          if (index >= queue.length) return;
+
+          const node = queue[index];
+          try {
+            const data = await requestComponent(node.id, "diagnose");
+            if (!cancelled) {
+              setResults((previous) => ({ ...previous, [node.id]: data }));
+            }
+          } catch (cause) {
+            if (!cancelled) {
+              setResults((previous) => ({
+                ...previous,
+                [node.id]: {
+                  status: "unknown",
+                  title: "Diagnostic unavailable",
+                  detail: cause instanceof Error ? cause.message : "Unable to check this component.",
+                  issues: ["The diagnostic request could not complete. Component failure has not been established."],
+                },
+              }));
+            }
+          } finally {
+            completed += 1;
+            if (!cancelled) {
+              setScanProgress({ completed, total: visibleDefinitions.length });
+            }
           }
         }
-      }));
+      };
+
+      await Promise.all(
+        Array.from(
+          { length: Math.min(3, queue.length) },
+          () => scanWorker()
+        )
+      );
 
       if (!cancelled) {
         setScanning(false);
