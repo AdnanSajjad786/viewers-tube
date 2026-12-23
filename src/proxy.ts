@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   // Remove contact-form data submitted through a URL before rendering the page.
   if (request.method === "GET" && request.nextUrl.pathname === "/contact") {
     const cleanUrl = request.nextUrl.clone();
@@ -31,10 +31,10 @@ export function middleware(request: NextRequest) {
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${isDevelopment ? " 'unsafe-eval'" : ""}`,
     `style-src 'self' 'nonce-${nonce}'`,
     "img-src 'self' data: blob: https:",
-    "font-src 'self' data: https:",
-    "connect-src 'self' https: wss: ws: blob: data:",
+    "font-src 'self' data:",
+    `connect-src 'self' https: wss: blob: data:${isDevelopment ? " ws:" : ""}`,
     "media-src 'self' data: blob: https:",
-    "frame-src 'self' https:",
+    "frame-src 'self' https://www.youtube-nocookie.com https://player.vimeo.com",
     "worker-src 'self' blob:",
     "manifest-src 'self'",
   ];

@@ -1,6 +1,35 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 
+function isSafeHttpsTarget(value: string | null): boolean {
+  if (!value) return false;
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" && !url.username && !url.password;
+  } catch {
+    return false;
+  }
+}
+
+function isSafeVideoElement(item: {
+  type: string;
+  title: string;
+  targetVideoId: string | null;
+  targetUrl: string | null;
+  startMs: number;
+  durationMs: number;
+}): boolean {
+  if (!["CARD", "END_SCREEN_VIDEO", "END_SCREEN_LINK"].includes(item.type)) return false;
+  if (typeof item.title !== "string" || !item.title.trim() || item.title.length > 100) return false;
+  if (!Number.isSafeInteger(item.startMs) || item.startMs < 0) return false;
+  if (!Number.isSafeInteger(item.durationMs) || item.durationMs < 1000 || item.durationMs > 60000) return false;
+  if (item.targetVideoId && item.targetUrl) return false;
+  if (item.targetUrl && !isSafeHttpsTarget(item.targetUrl)) return false;
+  if (item.type === "END_SCREEN_VIDEO") return !!item.targetVideoId && !item.targetUrl;
+  if (item.type === "END_SCREEN_LINK") return !item.targetVideoId && isSafeHttpsTarget(item.targetUrl);
+  return !!item.targetVideoId || isSafeHttpsTarget(item.targetUrl);
+}
+
 export async function GET(
   _request: Request,
   context: { params: Promise<{ id: string }> },
@@ -49,9 +78,9 @@ export async function GET(
       ORDER BY e."position" ASC
     `;
 
-    const visibleElements = video.durationMs === null
-      ? elements
-      : elements.filter(item => item.startMs + item.durationMs <= video.durationMs!);
+    const visibleElements = elements.filter(isSafeVideoElement).filter(item =>
+      video.durationMs === null || item.startMs + item.durationMs <= video.durationMs
+    );
 
     return NextResponse.json({ elements: visibleElements }, {
       headers: { "Cache-Control": "private, no-store" },

@@ -930,9 +930,20 @@ export function NativeVideoPlayer({ videoId, autoplay = false }: { videoId: stri
           currentTime * 1000 < item.startMs + item.durationMs)
         .slice(0, 2)
         .map(item => {
+          let safeExternalHref: string | null = null;
+          if (item.targetUrl) {
+            try {
+              const url = new URL(item.targetUrl);
+              if (url.protocol === "https:" && !url.username && !url.password) {
+                safeExternalHref = url.toString();
+              }
+            } catch {
+              safeExternalHref = null;
+            }
+          }
           const href = item.targetVideoId
             ? `/watch?provider=viewers_tube&id=${encodeURIComponent(item.targetVideoId)}`
-            : item.targetUrl;
+            : safeExternalHref;
           return (
             <div key={item.id} style={{
               position: "absolute",
@@ -957,8 +968,8 @@ export function NativeVideoPlayer({ videoId, autoplay = false }: { videoId: stri
                 {item.title}
               </div>
               {href && (
-                <a href={href} target={item.targetUrl ? "_blank" : undefined}
-                  rel={item.targetUrl ? "noopener noreferrer" : undefined}
+                <a href={href} target={safeExternalHref ? "_blank" : undefined}
+                  rel={safeExternalHref ? "noopener noreferrer" : undefined}
                   style={{
                     display: "inline-block", borderRadius: 7, padding: "7px 10px",
                     background: "#20c7cc", color: "#04131b", fontSize: 12, fontWeight: 800,
