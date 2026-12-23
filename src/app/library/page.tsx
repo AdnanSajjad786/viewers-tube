@@ -5,6 +5,7 @@ import InternalLibraryBrowser from "./internal-library-browser";
 export const metadata = {
   title: "Viewers Tube Library",
   description: "Search and browse public videos and Shorts uploaded to Viewers Tube.",
+  alternates: { canonical: "/library" },
 };
 
 export default async function LibraryPage({ searchParams }: { searchParams: Promise<{ q?: string; ownerType?: string; mediaType?: string }> }) {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { authClient } from "@/lib/auth-client";
@@ -121,7 +122,6 @@ const profileGroups = [
     title: "Contact, Meetings & Services",
     subtitle: "Appointments, communication and service links",
     links: [
-      ["ERPNext Contact Page · Private network","https://adnan-hp-elitebook-folio-9480m.tail1d44e6.ts.net/contact"],
       ["Calendly Appointment","https://calendly.com/adnansajjadnew786/adnan-sajjad"],
       ["Google Meet","https://meet.google.com/dge-ytjp-zdo?pli=1"],
       ["Microsoft Teams","https://teams.live.com/l/invite/FEAwzpFsG45z8GyIwM?v=g1"],
@@ -174,6 +174,7 @@ function SearchSuggestions({ visible, query, suggestions, onChoose }: SearchSugg
 }
 
 export default function Home() {
+  const router = useRouter();
   const { data: session, isPending: sessionPending } = authClient.useSession();
   const [accountRole, setAccountRole] = useState<{ userId: string; role: string | null } | null>(null);
   const currentAccountRole =
@@ -317,10 +318,10 @@ export default function Home() {
   function submitInternalSearch() {
     const value = internalQuery.trim();
     if (!value) {
-      window.location.assign("/library");
+      router.push("/library");
       return;
     }
-    window.location.assign(`/library?q=${encodeURIComponent(value)}`);
+    router.push(`/library?q=${encodeURIComponent(value)}`);
   }
 
   function submitSearch(value: string = query) {
@@ -566,14 +567,8 @@ export default function Home() {
 
       <nav className="environment-links" aria-label="Viewers Tube environments">
         <span className="environment-links-label">ENVIRONMENTS</span>
-        <a href="http://localhost:3001" target="_blank" rel="noopener noreferrer">
-          <span className="environment-status environment-status-local" />
-          Local development
-        </a>
-        <a href="http://localhost:8787" target="_blank" rel="noopener noreferrer">
-          <span className="environment-status environment-status-preview" />
-          Cloudflare preview
-        </a>
+
+
         <a href="https://web.adnansajjadnew786.workers.dev/" target="_blank" rel="noopener noreferrer">
           <span className="environment-status environment-status-live" />
           Live production
@@ -799,8 +794,9 @@ export default function Home() {
   { title: "Admin Shorts", subtitle: "Latest short-form videos published by Viewers Tube Admin.", browseAllHref: "/library?ownerType=ADMIN&mediaType=SHORTS", videos: nativeVideos.filter(video => video.ownerType === "ADMIN" && video.isShort) },
   { title: "Verified Creator Videos", subtitle: "Latest public videos published by approved creators.", browseAllHref: "/library?ownerType=CREATOR&mediaType=VIDEOS", videos: nativeVideos.filter(video => video.ownerType === "CREATOR" && !video.isShort) },
   { title: "Verified Creator Shorts", subtitle: "Latest short-form videos published by approved creators.", browseAllHref: "/library?ownerType=CREATOR&mediaType=SHORTS", videos: nativeVideos.filter(video => video.ownerType === "CREATOR" && video.isShort) },
-] as const).map(group => (
+] as const).map((group, index) => (
   <NativeVideoCarousel
+    sectionId={index === 0 ? "native-library" : `native-library-${index + 1}`}
     key={group.title}
     title={group.title}
     subtitle={group.subtitle}
@@ -968,11 +964,6 @@ export default function Home() {
               if (!platformVideos.length) return null;
 
               const platformKey = platform.toLowerCase();
-              const logo = platform === "YouTube"
-                ? "https://cdn.simpleicons.org/youtube/FF0033"
-                : platform === "Vimeo"
-                  ? "https://cdn.simpleicons.org/vimeo/1AB7EA"
-                  : "https://cdn.simpleicons.org/dailymotion/FFFFFF";
 
               return (
                 <section
@@ -981,13 +972,13 @@ export default function Home() {
                 >
                   <div className="provider-carousel-heading">
                     <div className="provider-carousel-brand">
-                      <Image
-                        src={logo}
-                        alt={`${platform} logo`}
-                        width={32}
-                        height={32}
-                        unoptimized
-                      />
+                      <span
+                        className="provider-brand-mark"
+                        role="img"
+                        aria-label={`${platform} logo`}
+                      >
+                        {platform === "YouTube" ? "▶" : platform === "Vimeo" ? "V" : "D"}
+                      </span>
                       <div>
                         <h3>{platform}</h3>
                         <p>Discover videos on {platform}</p>
@@ -1215,7 +1206,6 @@ export default function Home() {
             href="https://1024terabox.com/s/18PLgFoa6h9Mk-uEniDuFHA"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Open the Viewers Tube TeraBox collection"
             style={{
               display:"flex",
               minHeight:190,
@@ -1262,21 +1252,21 @@ export default function Home() {
         <div className="profile-feature profile-feature-orbit">
         <div className="profile-orbit-stage">
           <div className="orbit-ring orbit-ring-one">
-            <a className="orbit-icon" href="https://www.linkedin.com/in/adnan-sajjad-b48567262/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Image src="https://cdn.simpleicons.org/linkedin/0A66C2" alt="LinkedIn" width={25} height={25} unoptimized /></a>
-            <a className="orbit-icon" href="https://github.com/AdnanSajjad786" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Image src="https://cdn.simpleicons.org/github/FFFFFF" alt="GitHub" width={25} height={25} unoptimized /></a>
-            <a className="orbit-icon" href="https://www.facebook.com/profile.php?id=61580769429465" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><Image src="https://cdn.simpleicons.org/facebook/0866FF" alt="Facebook" width={25} height={25} unoptimized /></a>
-            <a className="orbit-icon" href="https://www.instagram.com/adnansajjad786" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><Image src="https://cdn.simpleicons.org/instagram/E4405F" alt="Instagram" width={25} height={25} unoptimized /></a>
-            <a className="orbit-icon" href="https://www.youtube.com/@adnansajjad786" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><Image src="https://cdn.simpleicons.org/youtube/FF0033" alt="YouTube" width={25} height={25} unoptimized /></a>
-            <a className="orbit-icon" href="https://www.tiktok.com/@adnan.sajjad.addy" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><Image src="https://cdn.simpleicons.org/tiktok/FFFFFF" alt="TikTok" width={25} height={25} unoptimized /></a>
-            <a className="orbit-icon" href="https://x.com/AdnanSajjadnew" target="_blank" rel="noopener noreferrer" aria-label="X"><Image src="https://cdn.simpleicons.org/x/FFFFFF" alt="X" width={25} height={25} unoptimized /></a>
-            <a className="orbit-icon" href="https://www.pinterest.com/adnansajjadnew786" target="_blank" rel="noopener noreferrer" aria-label="Pinterest"><Image src="https://cdn.simpleicons.org/pinterest/E60023" alt="Pinterest" width={25} height={25} unoptimized /></a>
-            <a className="orbit-icon" href="https://www.snapchat.com/add/adnansajjadkhi" target="_blank" rel="noopener noreferrer" aria-label="Snapchat"><Image src="https://cdn.simpleicons.org/snapchat/FFFC00" alt="Snapchat" width={25} height={25} unoptimized /></a>
-            <a className="orbit-icon" href="https://www.twitch.tv/adnansajjad" target="_blank" rel="noopener noreferrer" aria-label="Twitch"><Image src="https://cdn.simpleicons.org/twitch/9146FF" alt="Twitch" width={25} height={25} unoptimized /></a>
-            <a className="orbit-icon" href="https://www.dailymotion.com/user/adnansajjad786" target="_blank" rel="noopener noreferrer" aria-label="Dailymotion"><Image src="https://cdn.simpleicons.org/dailymotion/FFFFFF" alt="Dailymotion" width={25} height={25} unoptimized /></a>
-            <a className="orbit-icon" href="https://www.threads.com/@adnansajjad786" target="_blank" rel="noopener noreferrer" aria-label="Threads"><Image src="https://cdn.simpleicons.org/threads/FFFFFF" alt="Threads" width={25} height={25} unoptimized /></a>
+            <a className="orbit-icon" href="https://www.linkedin.com/in/adnan-sajjad-b48567262/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="25" height="25" role="img" aria-label="LinkedIn" xmlns="http://www.w3.org/2000/svg" fill="#0A66C2"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.35V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0z"/></svg></a>
+            <a className="orbit-icon" href="https://github.com/AdnanSajjad786" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><span className="orbit-icon-label" role="img" aria-label="GitHub">GH</span></a>
+            <a className="orbit-icon" href="https://www.facebook.com/profile.php?id=61580769429465" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><span className="orbit-icon-label" role="img" aria-label="Facebook">f</span></a>
+            <a className="orbit-icon" href="https://www.instagram.com/adnansajjad786" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><span className="orbit-icon-label" role="img" aria-label="Instagram">IG</span></a>
+            <a className="orbit-icon" href="https://www.youtube.com/@adnansajjad786" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><span className="orbit-icon-label" role="img" aria-label="YouTube">YT</span></a>
+            <a className="orbit-icon" href="https://www.tiktok.com/@adnan.sajjad.addy" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><span className="orbit-icon-label" role="img" aria-label="TikTok">TT</span></a>
+            <a className="orbit-icon" href="https://x.com/AdnanSajjadnew" target="_blank" rel="noopener noreferrer" aria-label="X"><span className="orbit-icon-label" role="img" aria-label="X">X</span></a>
+            <a className="orbit-icon" href="https://www.pinterest.com/adnansajjadnew786" target="_blank" rel="noopener noreferrer" aria-label="Pinterest"><span className="orbit-icon-label" role="img" aria-label="Pinterest">P</span></a>
+            <a className="orbit-icon" href="https://www.snapchat.com/add/adnansajjadkhi" target="_blank" rel="noopener noreferrer" aria-label="Snapchat"><span className="orbit-icon-label" role="img" aria-label="Snapchat">SC</span></a>
+            <a className="orbit-icon" href="https://www.twitch.tv/adnansajjad" target="_blank" rel="noopener noreferrer" aria-label="Twitch"><span className="orbit-icon-label" role="img" aria-label="Twitch">TW</span></a>
+            <a className="orbit-icon" href="https://www.dailymotion.com/user/adnansajjad786" target="_blank" rel="noopener noreferrer" aria-label="Dailymotion"><span className="orbit-icon-label" role="img" aria-label="Dailymotion">DM</span></a>
+            <a className="orbit-icon" href="https://www.threads.com/@adnansajjad786" target="_blank" rel="noopener noreferrer" aria-label="Threads"><span className="orbit-icon-label" role="img" aria-label="Threads">TH</span></a>
           </div>
           <div className="profile-center-photo">
-            <Image src="/images/adnan-sajjad.png" alt="Adnan Sajjad" width={190} height={190} priority style={{width:"100%",height:"100%",objectFit:"cover",objectPosition:"center 25%",borderRadius:"50%"}} />
+            <Image src="/images/adnan-sajjad.webp" alt="Adnan Sajjad" width={190} height={190} priority style={{width:"100%",height:"100%",objectFit:"cover",objectPosition:"center 25%",borderRadius:"50%"}}  unoptimized/>
           </div>
           <div className="orbit-center-label">ADNAN<br/>SAJJAD</div>
         </div>

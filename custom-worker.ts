@@ -139,8 +139,51 @@ function getRateLimitPolicy(path: string, method: string) {
   return null;
 }
 
-const worker = {
-  async fetch(request: Request, env: WorkerEnv, ctx: ExecutionContext) {
+function applyEdgeSecurityHeaders(response: Response, request: Request): Response {
+  const headers = new Headers(response.headers);
+  const url = new URL(request.url);
+  const contentType = headers.get("content-type")?.toLowerCase() || "";
+  const isHtml = contentType.includes("text/html");
+  const isPublicAsset =
+    url.pathname.startsWith("/_next/static/") ||
+    url.pathname.startsWith("/images/") ||
+    url.pathname.startsWith("/assistant/");
+
+  headers.set("X-Content-Type-Options", "nosniff");
+  headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+  headers.set("Permissions-Policy", "geolocation=(), browsing-topics=()");
+  headers.set("Cross-Origin-Resource-Policy", isPublicAsset ? "cross-origin" : "same-origin");
+
+  if (url.protocol === "https:") {
+    headers.set("Strict-Transport-Security", "max-age=31536000");
+  }
+
+  if (isHtml) {
+    headers.set("Cross-Origin-Opener-Policy", "same-origin-allow-popups");
+    headers.set("Cross-Origin-Embedder-Policy", "credentialless");
+
+    // Nonce-bearing HTML must never enter a shared cache: a cached document
+    // could reuse a CSP nonce across visitors or outlive its security policy.
+    headers.set("Cache-Control", "private, no-store, max-age=0, must-revalidate");
+  }
+
+  if (url.pathname === "/robots.txt") {
+    headers.set("Cache-Control", "public, max-age=3600");
+  }
+
+  // Redirects retain their status and Location, but never carry a large body.
+  const body = response.status >= 300 && response.status < 400
+    ? null
+    : response.body;
+
+  return new Response(body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
+
+async function handleWorkerFetch(request: Request, env: WorkerEnv, ctx: ExecutionContext) {
     const url = new URL(request.url);
 
     // Serve Google's verification token directly to avoid Cloudflare HTML URL normalization.
@@ -223,6 +266,12 @@ const worker = {
       console.error("Distributed rate limiter unavailable; using application limiter fallback:", error);
       return openNext.fetch(cleanRequest, env, ctx);
     }
+}
+
+const worker = {
+  async fetch(request: Request, env: WorkerEnv, ctx: ExecutionContext) {
+    const response = await handleWorkerFetch(request, env, ctx);
+    return applyEdgeSecurityHeaders(response, request);
   },
 
   async scheduled(

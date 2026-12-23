@@ -20,6 +20,7 @@ export default function NativeVideoCarousel({
   title = "Watch on Viewers Tube",
   subtitle = "Public videos from the internal library.",
   browseAllHref = "",
+  sectionId = "native-library",
 }: {
   videos: NativeVideo[];
   loading: boolean;
@@ -28,6 +29,7 @@ export default function NativeVideoCarousel({
   title?: string;
   subtitle?: string;
   browseAllHref?: string;
+  sectionId?: string;
 }) {
   const [active, setActive] = useState(0);
   const startX = useRef<number | null>(null);
@@ -67,7 +69,7 @@ export default function NativeVideoCarousel({
   }
 
   return (
-    <section id="native-library" className="native-library">
+    <section id={sectionId} className="native-library">
       <div className="native-library-heading">
         <div>
           <div className="native-eyebrow">VIEWERS TUBE ORIGINAL LIBRARY</div>
@@ -159,7 +161,7 @@ export default function NativeVideoCarousel({
                   <div className="native-thumb">
                     {video.thumbnail ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={video.thumbnail} alt="" draggable={false} />
+                      <img src={video.thumbnail} alt="" width={310} height={210} loading={offset === 0 ? "eager" : "lazy"} decoding="async" draggable={false} />
                     ) : <div className="native-thumb-placeholder">V</div>}
                     <span className="native-play">▶</span>
                     <span className="native-owner">{video.ownerType === "ADMIN" ? "ADMIN" : "CREATOR"}</span>
@@ -181,12 +183,11 @@ export default function NativeVideoCarousel({
                     setActive(index);
                     onSelect?.(video);
                   }}
-                  aria-label={`Select ${video.title}`}
-                >
+                      >
                   <div className="native-thumb">
                     {video.thumbnail ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={video.thumbnail} alt="" draggable={false} />
+                      <img src={video.thumbnail} alt="" width={310} height={210} loading={offset === 0 ? "eager" : "lazy"} decoding="async" draggable={false} />
                     ) : <div className="native-thumb-placeholder">V</div>}
                     <span className="native-owner">{video.ownerType === "ADMIN" ? "ADMIN" : "CREATOR"}</span>
                   </div>

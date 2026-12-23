@@ -203,14 +203,14 @@ export default function PublicPostsSection() {
                         </span>
                       ))}
                       {post.tags.length > 4 && (
-                        <span className="text-xs text-slate-500">
+                        <span className="text-xs text-slate-400">
                           +{post.tags.length - 4} more
                         </span>
                       )}
                     </div>
                   )}
 
-                  <p className="mt-4 border-t border-white/10 pt-3 text-[11px] text-slate-500">
+                  <p className="mt-4 border-t border-white/10 pt-3 text-[11px] text-slate-400">
                     {new Date(post.publishedAt).toLocaleDateString()}
                   </p>
                 </article>

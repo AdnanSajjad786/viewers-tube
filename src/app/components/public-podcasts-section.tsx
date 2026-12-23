@@ -169,13 +169,13 @@ export default function PublicPodcastsSection() {
                   {" · "}{podcast.language.toUpperCase()}
                 </p>
                 {podcast.description && (
-                  <p className="mt-1 line-clamp-1 text-xs text-slate-500">
+                  <p className="mt-1 line-clamp-1 text-xs text-slate-400">
                     {podcast.description}
                   </p>
                 )}
               </div>
 
-              <span className="shrink-0 text-[10px] text-slate-500">
+              <span className="shrink-0 text-[10px] text-slate-400">
                 {podcast.episodes.length} episodes
               </span>
             </div>

@@ -883,7 +883,9 @@ export function NativeVideoPlayer({ videoId, autoplay = false }: { videoId: stri
             aspectRatio: "1",
           }}>
             <img
-              src="/images/viewers-tube-center-play-logo.png"
+              src="/images/viewers-tube-center-play-logo.webp"
+              width={500}
+              height={500}
               alt=""
               aria-hidden="true"
               draggable={false}

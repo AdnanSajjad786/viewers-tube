@@ -33,16 +33,22 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const params = await searchParams;
   const provider = (params.provider || "").toLowerCase().trim();
+  // Prisma cuid() IDs are 25 characters and begin with "c".
+  const nativeId =
+    typeof params.id === "string" && /^c[a-z0-9]{24}$/i.test(params.id)
+      ? params.id
+      : null;
 
-  if (provider !== "viewers_tube" || !params.id) {
+  if (provider !== "viewers_tube" || !nativeId) {
     return {
+      alternates: { canonical: `${SITE_ORIGIN}/watch` },
       title: "Watch videos | Viewers Tube",
       robots: { index: false, follow: true },
     };
   }
 
   const video = await prisma.video.findUnique({
-    where: { id: params.id },
+    where: { id: nativeId },
     select: {
       title: true,
       description: true,
@@ -74,7 +80,7 @@ export async function generateMetadata({
     };
   }
 
-  const canonical = nativeWatchUrl(params.id);
+  const canonical = nativeWatchUrl(nativeId);
   const description = (video.description || `Watch ${video.title} on Viewers Tube.`).slice(0, 300);
   const image = video.thumbnailUrl
     ? video.thumbnailUrl.startsWith("/")
@@ -188,9 +194,14 @@ export default async function WatchPage({
 }) {
   const params = await searchParams;
   const provider = (params.provider || "").toLowerCase().trim();
-  const nativeVideo = provider === "viewers_tube" && params.id
+  // Prisma cuid() IDs are 25 characters and begin with "c".
+  const nativeId =
+    typeof params.id === "string" && /^c[a-z0-9]{24}$/i.test(params.id)
+      ? params.id
+      : null;
+  const nativeVideo = provider === "viewers_tube" && nativeId
     ? await prisma.video.findUnique({
-        where: { id: params.id },
+        where: { id: nativeId },
         select: {
           id: true,
           title: true,
@@ -218,7 +229,7 @@ export default async function WatchPage({
       })
     : null;
 
-  const viewerSession = (nativeVideo || (provider === "viewers_tube_live" && params.id)) ? await auth.api.getSession({ headers: await headers() }) : null;
+  const viewerSession = (nativeVideo || (provider === "viewers_tube_live" && nativeId)) ? await auth.api.getSession({ headers: await headers() }) : null;
   const viewerAccount = viewerSession?.user?.id
     ? await prisma.user.findUnique({
         where: { id: viewerSession.user.id },
@@ -243,9 +254,9 @@ export default async function WatchPage({
     viewerAge === null && !isVideoOwner && viewerAccount?.role !== "ADMIN";
   const embedBlocked = params.embed === "1" && !!nativeVideo && !nativeVideo.embeddingAllowed;
 
-  const nativeLive = provider === "viewers_tube_live" && params.id
+  const nativeLive = provider === "viewers_tube_live" && nativeId
     ? await prisma.liveStream.findUnique({
-        where: { id: params.id },
+        where: { id: nativeId },
         select: {
           id: true,
           title: true,
@@ -303,6 +314,9 @@ export default async function WatchPage({
       <Link href="/" style={{ color: "#9ba9ff", textDecoration: "none" }}>← Back to Viewers Tube</Link>
       <Link href="/library" style={{ color: "#70e5ed", textDecoration: "none", marginLeft: 18 }}>Browse Viewers Tube Library →</Link>
       <div className="watch-content" style={{ maxWidth: 1100, margin: "28px auto" }}>
+        <h1 className="watch-page-title" style={{ fontSize: "clamp(21px, 3vw, 32px)", margin: "20px 0 8px", lineHeight: 1.25 }}>
+          Watch videos
+        </h1>
         <WatchDiscoveryPanel />
         {params.familyInvite && params.stream ? (
           <FamilyLiveInvite token={params.familyInvite} streamId={params.stream} />
@@ -392,9 +406,9 @@ export default async function WatchPage({
           </>
         )}
         <section className="watch-video-information">
-          <h1 style={{ fontSize: "clamp(21px, 3vw, 32px)", margin: "24px 0 8px", lineHeight: 1.25 }}>
+          <h2 style={{ fontSize: "clamp(21px, 3vw, 32px)", margin: "24px 0 8px", lineHeight: 1.25 }}>
             {title}
-          </h1>
+          </h2>
           {creator && <p style={{ color: "#aab2c5", margin: "0 0 12px" }}>{creator}</p>}
           {nativeReady && nativeVideo && nativeVideo.collaborators.length > 0 && (
             <p style={{ color: "#aab2c5", fontSize: 13, margin: "8px 0" }}>

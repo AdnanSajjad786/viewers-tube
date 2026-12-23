@@ -1125,12 +1125,12 @@ export function AdnanAIAssistant() {
         >
           <header className="vt-adnan-header flex shrink-0 items-center gap-3 border-b border-white/10 bg-slate-900 p-3 sm:p-4">
             <Image
-              src="/assistant/adnan-sajjad-avatar.jpg"
+              src="/assistant/adnan-sajjad-avatar.webp"
               alt="Adnan Sajjad"
               width={76}
               height={96}
               className="vt-adnan-avatar h-24 w-[76px] shrink-0 rounded-xl border border-blue-400/50 bg-slate-800 object-contain"
-            />
+             unoptimized/>
             <div className="min-w-0 flex-1">
               <strong className="block text-sm sm:text-base">Adnan Sajjad AI Assistant</strong>
               <span className="vt-adnan-status mt-1 inline-flex items-center text-xs text-emerald-400">Viewers Tube Assistant</span>
@@ -1169,12 +1169,12 @@ export function AdnanAIAssistant() {
               >
                 {message.role === "assistant" && (
                   <Image
-                    src="/assistant/adnan-sajjad-avatar.jpg"
+                    src="/assistant/adnan-sajjad-avatar.webp"
                     alt="Adnan"
                     width={40}
                     height={44}
                     className="h-11 w-10 shrink-0 rounded-lg border border-white/10 bg-slate-800 object-contain"
-                  />
+                   unoptimized/>
                 )}
                 <div
                   className={`vt-adnan-bubble max-w-[82%] whitespace-pre-wrap break-words rounded-2xl px-4 py-3 text-sm leading-relaxed ${
@@ -1270,17 +1270,17 @@ export function AdnanAIAssistant() {
 
       <button
         onClick={() => setOpen((value) => !value)}
-        aria-label="Open Adnan AI Assistant"
+        aria-label="Ask Adnan AI"
         aria-expanded={open}
         className="vt-adnan-launcher ml-auto flex items-center gap-2 rounded-full border border-blue-400/60 bg-slate-950 p-2 pr-4 text-white shadow-xl hover:bg-blue-950"
       >
         <Image
-          src="/assistant/adnan-sajjad-avatar.jpg"
+          src="/assistant/adnan-sajjad-avatar.webp"
           alt=""
           width={48}
           height={48}
           className="h-12 w-12 rounded-full bg-slate-800 object-contain"
-        />
+         unoptimized/>
         <span className="text-sm font-semibold">Ask Adnan AI</span>
       </button>
     </div>

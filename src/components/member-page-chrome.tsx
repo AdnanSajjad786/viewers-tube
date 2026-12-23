@@ -18,6 +18,7 @@ export function MemberPageHeader({ variant }: { variant: Variant }) {
             width={52}
             height={52}
             priority
+            unoptimized
             className="h-11 w-11 rounded-xl object-contain"
           />
           <span className="min-w-0">

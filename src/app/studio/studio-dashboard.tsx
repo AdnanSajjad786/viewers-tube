@@ -846,7 +846,7 @@ export function StudioDashboard({ role, displayName, image }: { role: string; di
           Linktree:
           <a href="https://linktr.ee/adnansajjad786"
              target="_blank" rel="noopener noreferrer">
-            https://linktr.ee/adnansajjad786
+            Open profile
           </a>
         </p>
         <p className="studio-footer-bottom">
